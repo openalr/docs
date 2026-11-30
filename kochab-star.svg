@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 205 760 760" width="512" height="512">
+  <title>Kochab star</title>
+  <g id="star" stroke-linejoin="round">
+    <polygon points="424,585 373,463 424,223" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 424,223 478,463" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 478,463 645,350" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 645,350 545,530" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 545,530 755,582" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 755,582 545,640" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 545,640 648,830" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 648,830 478,710" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 478,710 424,960" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 424,960 373,710" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 373,710 203,830" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 203,830 305,640" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 305,640 93,582" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 93,582 305,530" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+    <polygon points="424,585 305,530 203,350" fill="#F25C0D" stroke="#F25C0D" stroke-width="0.6"/>
+    <polygon points="424,585 203,350 373,463" fill="#CF3F02" stroke="#CF3F02" stroke-width="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenALR</title>
+<meta name="description" content="OpenALR is an open format for Agent Labor Records. The documentation site opens on Tuesday, December 1, 2026.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/openalr-logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --orange: #FF6200;
+    --orange-dark: #CC4E00;
+    --bg: #FFFFFF;
+    --fg: #1F2328;
+    --muted: #59636E;
+    --rule: #E5E7EB;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1E2129;
+      --fg: #E6E8EB;
+      --muted: #A3ABB5;
+      --rule: #343944;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header { height: 0.5rem; background: var(--orange); }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4rem 1rem 3rem;
+    text-align: center;
+  }
+  main img { width: 9rem; height: auto; }
+  h1 { font-size: 2.4rem; margin: 1.25rem 0 0.5rem; letter-spacing: -0.01em; }
+  .pitch { font-size: 1.2rem; font-weight: 600; margin: 0 0 1.5rem; }
+  .about { color: var(--muted); text-align: left; margin: 0 0 2rem; }
+  .soon {
+    display: inline-block;
+    border: 2px solid var(--orange);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 0.5rem 1.4rem;
+    font-weight: 600;
+  }
+  footer a { color: inherit; }
+  footer {
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+  }
+  @media (max-width: 30em) {
+    main { padding-top: 2.5rem; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<header></header>
+<main>
+  <img src="/openalr-logo.svg" alt="OpenALR logo">
+  <h1>OpenALR</h1>
+  <p class="pitch">A record of the work your AI agents do, in the terms your accountants and managers already use.</p>
+  <p class="about">OpenALR is an open format for Agent Labor Records. Its emitter, <code>alr-emit</code>, writes one small record for every turn an agent takes: the tokens, the cost, the models, and the outcome, tagged with the project, task, client, cost center, and type of work it was for. The records stay on your machine, in a file you own, unless you send them to a destination you choose; they never hold a prompt or a reply.</p>
+  <p class="soon">The documentation site opens here on Tuesday, December 1, 2026.</p>
+</main>
+<footer>OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> &middot; &copy; 2026 Kochab Agentics LLC</footer>
+</body>
+</html>
