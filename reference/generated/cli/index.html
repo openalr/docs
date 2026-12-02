@@ -1,0 +1,2930 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/reference/generated/cli/">
+      
+      
+        <link rel="prev" href="../../record-format/">
+      
+      
+        <link rel="next" href="../slash-commands/">
+      
+      
+      <link rel="icon" href="../../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>CLI Reference - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="CLI Reference - OpenALR">
+  <meta property="og:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta property="og:url" content="https://openalr.org/reference/generated/cli/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CLI Reference - OpenALR">
+  <meta name="twitter:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alr" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-accept" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr accept
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr dashboard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-ev" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr ev
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr grade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr hook
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr journal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel-env
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel-sink
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan lists
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan new
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-revise" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan revise
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-workbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan workbook
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices import
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local rm
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices reset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices update
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr projects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-projects-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr projects check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr report
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr syslog
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-syslog-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr syslog send
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr tag
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr tail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr trust
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr turns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr uninstall
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alr" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-accept" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr accept
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr dashboard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-ev" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr ev
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-grade" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr grade
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr hook
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-install" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr install
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr journal
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel status
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-stop" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel-env
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-otel-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr otel-sink
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan lists
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan new
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-revise" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan revise
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-template" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan template
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-plan-workbook" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr plan workbook
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices import
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local add
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local list
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-local-rm" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices local rm
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-reset" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices reset
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices show
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-prices-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr prices update
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr projects
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-projects-check" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr projects check
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-report" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr report
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-syslog" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr syslog
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-syslog-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr syslog send
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr tag
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-tail" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr tail
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr trust
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr turns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-uninstall" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr uninstall
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<!-- Generated by tools/gen_docs_reference.py from the alr-emit code. Do not edit by hand. -->
+
+<h1 id="cli-reference">CLI reference<a class="headerlink" href="#cli-reference" title="Permanent link">&para;</a></h1>
+<p>Every <code>alr</code> command and subcommand, from the command's own argument parser. Every command also takes <code>-h</code> or <code>--help</code>, which prints its usage.</p>
+<p><a id="alr"></a></p>
+<h2 id="alr"><code>alr</code><a class="headerlink" href="#alr" title="Permanent link">&para;</a></h2>
+<p>Read OpenALR record files on this machine.</p>
+<div class="highlight"><pre><span></span><code>usage: alr [-h] [--version]
+           {summary,journal,turns,tail,report,dashboard,grade,tag,install,uninstall,hook,otel-sink,otel-env,otel,syslog,prices,projects,plan,accept,trust,ev,check} ...
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--version</code> (option): print OpenALR alr-emit and its version, then exit</li>
+</ul>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-accept"><code>alr accept</code></a>: accept a task of a project, or --withdraw an acceptance</li>
+<li><a href="#alr-check"><code>alr check</code></a>: list lines and documents the viewer could not use, and whether Hermes can load the alr-emit plugin</li>
+<li><a href="#alr-dashboard"><code>alr dashboard</code></a>: write the static dashboard to a directory</li>
+<li><a href="#alr-ev"><code>alr ev</code></a>: earned value per plan: BAC, EV, AC, PV, CPI, SPI (SPEC section 9.3; read-only)</li>
+<li><a href="#alr-grade"><code>alr grade</code></a>: grade a request 1 (worst) to 5 (best)</li>
+<li><a href="#alr-hook"><code>alr hook</code></a>: what an installed hook runs (hands the event on)</li>
+<li><a href="#alr-install"><code>alr install</code></a>: wire the emitters into a harness (shows a preview first)</li>
+<li><a href="#alr-journal"><code>alr journal</code></a>: a balanced journal CSV for a period, from resolved records</li>
+<li><a href="#alr-otel"><code>alr otel</code></a>: start, stop or check alr otel-sink and Claude Code's telemetry settings for it</li>
+<li><a href="#alr-otel-env"><code>alr otel-env</code></a>: write Claude Code's telemetry settings for alr otel-sink (its token included) to a private file to source; the token is never printed</li>
+<li><a href="#alr-otel-sink"><code>alr otel-sink</code></a>: listen on loopback for Claude Code's OpenTelemetry events, so each turn carries the cost Claude Code itself reports</li>
+<li><a href="#alr-plan"><code>alr plan</code></a>: write or show a plan (a project's budget, SPEC section 9); alone, on a terminal, it asks for one; plan files are JSON, CSV, TOML or .xlsx</li>
+<li><a href="#alr-prices"><code>alr prices</code></a>: the price book used for estimates, and your local rates</li>
+<li><a href="#alr-projects"><code>alr projects</code></a>: the project list (alr-projects.csv) against the records</li>
+<li><a href="#alr-report"><code>alr report</code></a>: write a single-file HTML report</li>
+<li><a href="#alr-summary"><code>alr summary</code></a>: tokens and cost by day, model, harness, agent, tag or a reserved tag key</li>
+<li><a href="#alr-syslog"><code>alr syslog</code></a>: forward records already on disk to a syslog receiver</li>
+<li><a href="#alr-tag"><code>alr tag</code></a>: add (or --remove, --move) a tag on a request after the fact</li>
+<li><a href="#alr-tail"><code>alr tail</code></a>: the newest records; -f follows the file</li>
+<li><a href="#alr-trust"><code>alr trust</code></a>: trust a repository's project settings (.alr/config.toml) by their SHA-256, or --revoke or --list the trusted ones</li>
+<li><a href="#alr-turns"><code>alr turns</code></a>: the records of one session, in order</li>
+<li><a href="#alr-uninstall"><code>alr uninstall</code></a>: remove what install added (shows a preview first; records are kept)</li>
+</ul>
+<p><a id="alr-accept"></a></p>
+<h2 id="alr-accept"><code>alr accept</code><a class="headerlink" href="#alr-accept" title="Permanent link">&para;</a></h2>
+<p>accept a task of a project, or --withdraw an acceptance</p>
+<div class="highlight"><pre><span></span><code>usage: alr accept [-h] [--project PROJECT] --task TASK [--withdraw]
+                  [--grade 1-5] [--evidence EVIDENCE] [--reason REASON]
+                  [--by BY] [--file FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--project PROJECT</code> (option): the project: the value of its project: tag (default: the project key)</li>
+<li><code>--task TASK</code> (option, required): the task: the value of its task: tag</li>
+<li><code>--withdraw</code> (option): withdraw the task's acceptance (needs --reason; no --grade)</li>
+<li><code>--grade 1-5</code> (option): the accepting principal's grade of the task. Choices: <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>.</li>
+<li><code>--evidence EVIDENCE</code> (option): where the accepted work can be found or checked</li>
+<li><code>--reason REASON</code> (option): why the task is accepted or withdrawn</li>
+<li><code>--by BY</code> (option): who accepts (default: $ALR_PRINCIPAL; required)</li>
+<li><code>--file FILE</code> (option): the sink to append to (default: the emitters' record file)</li>
+</ul>
+<p><a id="alr-check"></a></p>
+<h2 id="alr-check"><code>alr check</code><a class="headerlink" href="#alr-check" title="Permanent link">&para;</a></h2>
+<p>list lines and documents the viewer could not use, and whether Hermes can load the alr-emit plugin</p>
+<div class="highlight"><pre><span></span><code>usage: alr check [-h] [--tz {local,utc}] [--home DIR] [--hermes-home DIR]
+                 [--json]
+                 [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--home DIR</code> (option): for Hermes: the home its settings are under (default: the OS user home, %USERPROFILE% on Windows)</li>
+<li><code>--hermes-home DIR</code> (option): the Hermes directory to check (default: Hermes's own)</li>
+<li><code>--json</code> (option): machine-readable output</li>
+</ul>
+<p><a id="alr-dashboard"></a></p>
+<h2 id="alr-dashboard"><code>alr dashboard</code><a class="headerlink" href="#alr-dashboard" title="Permanent link">&para;</a></h2>
+<p>write the static dashboard to a directory</p>
+<div class="highlight"><pre><span></span><code>usage: alr dashboard [-h] [--tz {local,utc}] --out DIR [--price-book FILE]
+                     [--include-synthetic] [--redact] [--redact-key-file FILE]
+                     [--open]
+                     [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--out DIR</code> (option, required): directory to write (new, empty, or holding only a previous dashboard)</li>
+<li><code>--price-book FILE</code> (option)</li>
+<li><code>--include-synthetic</code> (option)</li>
+<li><code>--redact</code> (option): replace tag values, agent and session ids, task classes, credentials, file names and request ids with keyed hashes (a random key per build)</li>
+<li><code>--redact-key-file FILE</code> (option): with --redact: derive the hashes from this file's content, so the same inputs redact the same way in every build. Use random bytes, at least 16, for example: head -c 32 /dev/urandom &gt; FILE (a shorter file is refused; a short or chosen key can be guessed, and whoever holds the file can test guesses; keep it private)</li>
+<li><code>--open</code> (option): open the built index.html in the default browser (no server)</li>
+</ul>
+<p><a id="alr-ev"></a></p>
+<h2 id="alr-ev"><code>alr ev</code><a class="headerlink" href="#alr-ev" title="Permanent link">&para;</a></h2>
+<p>earned value per plan: BAC, EV, AC, PV, CPI, SPI (SPEC section 9.3; read-only)</p>
+<div class="highlight"><pre><span></span><code>usage: alr ev [-h] [--project PROJECT] [--as-of TIMESTAMP] [--json] [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--project PROJECT</code> (option): one project's plans only (default: the project key, else every project)</li>
+<li><code>--as-of TIMESTAMP</code> (option): the instant to report (RFC 3339 with an offset; default: now), shown in UTC to the second; a plan's planned days are UTC days</li>
+<li><code>--json</code> (option): machine-readable output</li>
+</ul>
+<p><a id="alr-grade"></a></p>
+<h2 id="alr-grade"><code>alr grade</code><a class="headerlink" href="#alr-grade" title="Permanent link">&para;</a></h2>
+<p>grade a request 1 (worst) to 5 (best)</p>
+<div class="highlight"><pre><span></span><code>usage: alr grade [-h] [--comment COMMENT] [--grader GRADER] [--file FILE]
+                 request GRADE
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>request</code> (positional, required): request id, record id, a unique prefix, or 'last'</li>
+<li><code>GRADE</code> (positional, required). Choices: <code>1</code>, <code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>.</li>
+<li><code>--comment COMMENT</code> (option)</li>
+<li><code>--grader GRADER</code> (option): who grades (default: $ALR_GRADER, else your user name)</li>
+<li><code>--file FILE</code> (option): record file (default: the emitters' file)</li>
+</ul>
+<p><a id="alr-hook"></a></p>
+<h2 id="alr-hook"><code>alr hook</code><a class="headerlink" href="#alr-hook" title="Permanent link">&para;</a></h2>
+<p>what an installed hook runs (hands the event on)</p>
+<div class="highlight"><pre><span></span><code>usage: alr hook [-h] harness ...
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>harness</code> (positional, required)</li>
+<li><code>...</code> (positional)</li>
+</ul>
+<p><a id="alr-install"></a></p>
+<h2 id="alr-install"><code>alr install</code><a class="headerlink" href="#alr-install" title="Permanent link">&para;</a></h2>
+<p>wire the emitters into a harness (shows a preview first)</p>
+<div class="highlight"><pre><span></span><code>usage: alr install [-h] [--yes] [--home DIR] [--hermes-home DIR] [--wheel FILE]
+                   harness
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>harness</code> (positional, required): claude-code, grok (Grok Build), hermes, or claude-sdk (the Anthropic SDK)</li>
+<li><code>--yes</code> (option): apply these changes</li>
+<li><code>--home DIR</code> (option): the home to install into: where the harness reads its settings (default: the OS user home, %USERPROFILE% on Windows)</li>
+<li><code>--hermes-home DIR</code> (option): hermes only: the Hermes directory to use (default: Hermes's own, ~/.hermes; on Windows %LOCALAPPDATA%\hermes)</li>
+<li><code>--wheel FILE</code> (option): hermes only: the alr-emit wheel Hermes's package manager installs (default: the one a former install kept, else the one this alr was installed from; with none, Hermes's package manager installs alr-emit==\&lt;this version&gt; from PyPI)</li>
+</ul>
+<p><a id="alr-journal"></a></p>
+<h2 id="alr-journal"><code>alr journal</code><a class="headerlink" href="#alr-journal" title="Permanent link">&para;</a></h2>
+<p>a balanced journal CSV for a period, from resolved records</p>
+<div class="highlight"><pre><span></span><code>usage: alr journal [-h] --period START..END --map FILE [--profile {generic,qbo}]
+                   [--out FILE] [--split]
+                   [--date-format {YYYY-MM-DD,MM/DD/YYYY,DD/MM/YYYY}]
+                   [--delimiter {comma,semicolon}] [--tz {local,utc}]
+                   [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--period START..END</code> (option, required): ISO dates, both days included</li>
+<li><code>--map FILE</code> (option, required): GL-mapping file (TOML)</li>
+<li><code>--profile {generic,qbo}</code> (option): journal layout (default: generic). Choices: <code>generic</code>, <code>qbo</code>. Default: <code>generic</code>.</li>
+<li><code>--out FILE</code> (option): file to write (default: standard output)</li>
+<li><code>--split</code> (option): qbo only: write numbered files of at most 998 rows, each whole entries, each balanced (needs --out)</li>
+<li><code>--date-format {YYYY-MM-DD,MM/DD/YYYY,DD/MM/YYYY}</code> (option): how the entry date is written (default: YYYY-MM-DD). Choices: <code>YYYY-MM-DD</code>, <code>MM/DD/YYYY</code>, <code>DD/MM/YYYY</code>. Default: <code>YYYY-MM-DD</code>.</li>
+<li><code>--delimiter {comma,semicolon}</code> (option): the cell separator (default: comma). Choices: <code>comma</code>, <code>semicolon</code>. Default: <code>comma</code>.</li>
+<li><code>--tz {local,utc}</code> (option): time zone for cutting the period (default: utc). Choices: <code>local</code>, <code>utc</code>. Default: <code>utc</code>.</li>
+</ul>
+<p><a id="alr-otel"></a></p>
+<h2 id="alr-otel"><code>alr otel</code><a class="headerlink" href="#alr-otel" title="Permanent link">&para;</a></h2>
+<p>start, stop or check alr otel-sink and Claude Code's telemetry settings for it</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel [-h] {start,stop,status} ...
+</code></pre></div>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-otel-start"><code>alr otel start</code></a>: run the sink in the background and set Claude Code's telemetry settings for it in your user settings file</li>
+<li><a href="#alr-otel-status"><code>alr otel status</code></a>: the sink, each setting and what overrides it; read-only</li>
+<li><a href="#alr-otel-stop"><code>alr otel stop</code></a>: stop that sink and remove the settings alr set, where unchanged</li>
+</ul>
+<p><a id="alr-otel-start"></a></p>
+<h2 id="alr-otel-start"><code>alr otel start</code><a class="headerlink" href="#alr-otel-start" title="Permanent link">&para;</a></h2>
+<p>run the sink in the background and set Claude Code's telemetry settings for it in your user settings file</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel start [-h] [--home DIR] [--port PORT]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+<li><code>--port PORT</code> (option): the sink's port (default: 4318). Default: <code>4318</code>.</li>
+</ul>
+<p><a id="alr-otel-status"></a></p>
+<h2 id="alr-otel-status"><code>alr otel status</code><a class="headerlink" href="#alr-otel-status" title="Permanent link">&para;</a></h2>
+<p>the sink, each setting and what overrides it; read-only</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel status [-h] [--home DIR]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+</ul>
+<p><a id="alr-otel-stop"></a></p>
+<h2 id="alr-otel-stop"><code>alr otel stop</code><a class="headerlink" href="#alr-otel-stop" title="Permanent link">&para;</a></h2>
+<p>stop that sink and remove the settings alr set, where unchanged</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel stop [-h] [--home DIR]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+</ul>
+<p><a id="alr-otel-env"></a></p>
+<h2 id="alr-otel-env"><code>alr otel-env</code><a class="headerlink" href="#alr-otel-env" title="Permanent link">&para;</a></h2>
+<p>write Claude Code's telemetry settings for alr otel-sink (its token included) to a private file to source; the token is never printed</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel-env [-h] [--file FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--file FILE</code> (option): the file to write (default: otel.env beside the sink's token file)</li>
+</ul>
+<p><a id="alr-otel-sink"></a></p>
+<h2 id="alr-otel-sink"><code>alr otel-sink</code><a class="headerlink" href="#alr-otel-sink" title="Permanent link">&para;</a></h2>
+<p>listen on loopback for Claude Code's OpenTelemetry events, so each turn carries the cost Claude Code itself reports</p>
+<div class="highlight"><pre><span></span><code>usage: alr otel-sink [-h] [--host HOST] [--port PORT]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--host HOST</code> (option): loopback address (default: localhost). Default: <code>localhost</code>.</li>
+<li><code>--port PORT</code> (option): port (default: 4318). Default: <code>4318</code>.</li>
+</ul>
+<p><a id="alr-plan"></a></p>
+<h2 id="alr-plan"><code>alr plan</code><a class="headerlink" href="#alr-plan" title="Permanent link">&para;</a></h2>
+<p>write or show a plan (a project's budget, SPEC section 9); alone, on a terminal, it asks for one; plan files are JSON, CSV, TOML or .xlsx</p>
+<p>Write or show a plan: a project's budget, task by task (SPEC section 9). With no subcommand, on a terminal, alr plan asks for the plan one question at a time, saves it as a plan file (plan.json) and can issue it. A plan file for --from is JSON, CSV (one row per task and baseline role) or an .xlsx workbook (its Plan tab; alr plan workbook writes one) on every Python, or TOML on Python 3.11+; alr plan template --format json|toml|csv prints each.</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan [-h] [--by NAME] [--file FILE]
+                {new,revise,show,workbook,lists,template} ...
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--by NAME</code> (option): alr plan alone: who issues it (default: $ALR_PRINCIPAL, else it asks)</li>
+<li><code>--file FILE</code> (option): alr plan alone: the sink to issue it to (default: the emitters' record file)</li>
+</ul>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-plan-lists"><code>alr plan lists</code></a>: the values a task's client, cost_center and work_type may take</li>
+<li><a href="#alr-plan-new"><code>alr plan new</code></a>: issue version 1 of a plan</li>
+<li><a href="#alr-plan-revise"><code>alr plan revise</code></a>: issue the next version of a plan</li>
+<li><a href="#alr-plan-show"><code>alr plan show</code></a>: the latest version of a project's plans</li>
+<li><a href="#alr-plan-template"><code>alr plan template</code></a>: print an example plan file: JSON, TOML and CSV</li>
+<li><a href="#alr-plan-workbook"><code>alr plan workbook</code></a>: write the planning workbook (.xlsx): a Plan tab and its Lists</li>
+</ul>
+<p><a id="alr-plan-lists"></a></p>
+<h2 id="alr-plan-lists"><code>alr plan lists</code><a class="headerlink" href="#alr-plan-lists" title="Permanent link">&para;</a></h2>
+<p>the values a task's client, cost_center and work_type may take</p>
+<p>The values a plan task's client, cost_center and work_type may take (the client and cost-center list files' codes with their names, the config lists, the starter work types), numbered as alr plan offers them, and the project's default client and cost center from the project list. Read-only.</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan lists [-h] [--project PROJECT] [--json] [--clients FILE]
+                      [--cost-centers FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--project PROJECT</code> (option): the project whose defaults to name (default: the project key)</li>
+<li><code>--json</code> (option): machine-readable output</li>
+<li><code>--clients FILE</code> (option): the client list, alr-clients.csv (default: $ALR_CLIENTS, else the OpenALR home's)</li>
+<li><code>--cost-centers FILE</code> (option): the cost-center list, alr-cost-centers.csv (default: $ALR_COST_CENTERS, else the OpenALR home's)</li>
+</ul>
+<p><a id="alr-plan-new"></a></p>
+<h2 id="alr-plan-new"><code>alr plan new</code><a class="headerlink" href="#alr-plan-new" title="Permanent link">&para;</a></h2>
+<p>issue version 1 of a plan</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan new [-h] [--project PROJECT] --basis {metered,api-equivalent}
+                    [--from FILE] [--by BY] [--file FILE] [--clients FILE]
+                    [--cost-centers FILE] [--reason REASON]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--project PROJECT</code> (option): the project: the value of its project: tag (default: the project key)</li>
+<li><code>--basis {metered,api-equivalent}</code> (option, required): the cost basis the budget is stated in. Choices: <code>metered</code>, <code>api-equivalent</code>.</li>
+<li><code>--from FILE</code> (option): the plan file: .json, .csv or .xlsx, or .toml on Python 3.11+ (alr plan template prints each, alr plan workbook writes the .xlsx); a planned date is a UTC day</li>
+<li><code>--by BY</code> (option): who issues it (default: $ALR_PRINCIPAL; required)</li>
+<li><code>--file FILE</code> (option): the sink to append to (default: the emitters' record file)</li>
+<li><code>--clients FILE</code> (option): the client list, alr-clients.csv (default: $ALR_CLIENTS, else the OpenALR home's)</li>
+<li><code>--cost-centers FILE</code> (option): the cost-center list, alr-cost-centers.csv (default: $ALR_COST_CENTERS, else the OpenALR home's)</li>
+<li><code>--reason REASON</code> (option): why this plan is issued</li>
+</ul>
+<p><a id="alr-plan-revise"></a></p>
+<h2 id="alr-plan-revise"><code>alr plan revise</code><a class="headerlink" href="#alr-plan-revise" title="Permanent link">&para;</a></h2>
+<p>issue the next version of a plan</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan revise [-h] [--project PROJECT] --basis {metered,api-equivalent}
+                       [--from FILE] [--by BY] [--file FILE] [--clients FILE]
+                       [--cost-centers FILE] --reason REASON
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--project PROJECT</code> (option): the project: the value of its project: tag (default: the project key)</li>
+<li><code>--basis {metered,api-equivalent}</code> (option, required): the cost basis the budget is stated in. Choices: <code>metered</code>, <code>api-equivalent</code>.</li>
+<li><code>--from FILE</code> (option): the plan file: .json, .csv or .xlsx, or .toml on Python 3.11+ (alr plan template prints each, alr plan workbook writes the .xlsx); a planned date is a UTC day</li>
+<li><code>--by BY</code> (option): who issues it (default: $ALR_PRINCIPAL; required)</li>
+<li><code>--file FILE</code> (option): the sink to append to (default: the emitters' record file)</li>
+<li><code>--clients FILE</code> (option): the client list, alr-clients.csv (default: $ALR_CLIENTS, else the OpenALR home's)</li>
+<li><code>--cost-centers FILE</code> (option): the cost-center list, alr-cost-centers.csv (default: $ALR_COST_CENTERS, else the OpenALR home's)</li>
+<li><code>--reason REASON</code> (option, required): why this version is issued</li>
+</ul>
+<p><a id="alr-plan-show"></a></p>
+<h2 id="alr-plan-show"><code>alr plan show</code><a class="headerlink" href="#alr-plan-show" title="Permanent link">&para;</a></h2>
+<p>the latest version of a project's plans</p>
+<p>The latest version of a project's plan in each basis, and every version number of that plan the files read hold (the files hold versions 1, 2); a version missing below the latest is listed apart.</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan show [-h] [--tz {local,utc}] [--project PROJECT]
+                     [--basis {metered,api-equivalent}] [--json]
+                     [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--project PROJECT</code> (option): the project (default: the project key)</li>
+<li><code>--basis {metered,api-equivalent}</code> (option): one basis only (default: each basis, never added). Choices: <code>metered</code>, <code>api-equivalent</code>.</li>
+<li><code>--json</code> (option): machine-readable output</li>
+</ul>
+<p><a id="alr-plan-template"></a></p>
+<h2 id="alr-plan-template"><code>alr plan template</code><a class="headerlink" href="#alr-plan-template" title="Permanent link">&para;</a></h2>
+<p>print an example plan file: JSON, TOML and CSV</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan template [-h] [--format {csv,json,toml}]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--format {csv,json,toml}</code> (option): print only this form, ready to save (default: all three, labelled). Choices: <code>csv</code>, <code>json</code>, <code>toml</code>.</li>
+</ul>
+<p><a id="alr-plan-workbook"></a></p>
+<h2 id="alr-plan-workbook"><code>alr plan workbook</code><a class="headerlink" href="#alr-plan-workbook" title="Permanent link">&para;</a></h2>
+<p>write the planning workbook (.xlsx): a Plan tab and its Lists</p>
+<p>Write the planning workbook: a Plan tab whose columns are a CSV plan's, with drop-downs for client, cost_center, work_type, baseline_method, change and dropped, and a Lists tab they read, filled from your client and cost-center list files and config lists. alr plan new|revise --from plan.xlsx reads its Plan tab. Standard library only; no macros.</p>
+<div class="highlight"><pre><span></span><code>usage: alr plan workbook [-h] [--out FILE] [--clients FILE]
+                         [--cost-centers FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--out FILE</code> (option): the file to write (default: plan.xlsx; never overwritten)</li>
+<li><code>--clients FILE</code> (option): the client list, alr-clients.csv (default: $ALR_CLIENTS, else the OpenALR home's)</li>
+<li><code>--cost-centers FILE</code> (option): the cost-center list, alr-cost-centers.csv (default: $ALR_COST_CENTERS, else the OpenALR home's)</li>
+</ul>
+<p><a id="alr-prices"></a></p>
+<h2 id="alr-prices"><code>alr prices</code><a class="headerlink" href="#alr-prices" title="Permanent link">&para;</a></h2>
+<p>the price book used for estimates, and your local rates</p>
+<p>The price book used for estimates. 'update' fetches a newer book over https only, with its detached signature (URL.sig); 'import' stores one from a local file with its signature (FILE.sig). Both store a book only when its signature verifies with the key built into this release (or the one organization key your own user config trusts, price_book_keys), it is a valid book and it is newer than the one in use (an equal book is already current and is not stored). 'update --dry-run' runs the same fetch and checks and stores nothing. 'reset' removes the stored books (each book and its .sig, nothing else), so the bundled book is used again. Without a signature, use a book for one run with --price-book FILE on the command that estimates; it is never stored. 'show' names the book in use, its source and its signing key. 'local' keeps your own rates, never signed: a local rate prices only a metered figure you declare you pay (--paid), shown beside the estimate as local rate. An api-equivalent figure is valued at API list prices, so a local rate never changes it.</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices [-h] {show,update,import,reset,local} ...
+</code></pre></div>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-prices-import"><code>alr prices import</code></a>: store a signed price book from a local file (no network)</li>
+<li><a href="#alr-prices-local"><code>alr prices local</code></a>: your own rates (a negotiated rate, a discount, a model the book does not list), read over the signed book</li>
+<li><a href="#alr-prices-reset"><code>alr prices reset</code></a>: remove the stored price books, so the bundled one is used again (no network)</li>
+<li><a href="#alr-prices-show"><code>alr prices show</code></a>: which price book is in use, its source (bundled, stored or --price-book) and its signing key's id (the built-in key, or your organization key by its name)</li>
+<li><a href="#alr-prices-update"><code>alr prices update</code></a>: fetch a newer signed price book over https (uses the network)</li>
+</ul>
+<p><a id="alr-prices-import"></a></p>
+<h2 id="alr-prices-import"><code>alr prices import</code><a class="headerlink" href="#alr-prices-import" title="Permanent link">&para;</a></h2>
+<p>store a signed price book from a local file (no network)</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices import [-h] [--sig SIGFILE] FILE
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>FILE</code> (positional, required): the price book</li>
+<li><code>--sig SIGFILE</code> (option): its signature (default: FILE.sig)</li>
+</ul>
+<p><a id="alr-prices-local"></a></p>
+<h2 id="alr-prices-local"><code>alr prices local</code><a class="headerlink" href="#alr-prices-local" title="Permanent link">&para;</a></h2>
+<p>your own rates (a negotiated rate, a discount, a model the book does not list), read over the signed book</p>
+<p>Your local rates file (the user config's local_rates, default \&lt;alr home&gt;/local-rates.json), never signed. A local rate prices ONLY a metered figure (money charged), and only from an entry you declare you pay (--paid); it is shown beside the list-price estimate, labelled local rate. An api-equivalent figure is valued at API list prices, so a local rate never changes it. local_rates is an absolute path or ~/...; a relative one is refused.</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices local [-h] {add,list,rm} ...
+</code></pre></div>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-prices-local-add"><code>alr prices local add</code></a>: add a rate or a discount for a model or a provider</li>
+<li><a href="#alr-prices-local-list"><code>alr prices local list</code></a>: each local entry and the file it is in</li>
+<li><a href="#alr-prices-local-rm"><code>alr prices local rm</code></a>: remove entry N, as list numbers it</li>
+</ul>
+<p><a id="alr-prices-local-add"></a></p>
+<h2 id="alr-prices-local-add"><code>alr prices local add</code><a class="headerlink" href="#alr-prices-local-add" title="Permanent link">&para;</a></h2>
+<p>add a rate or a discount for a model or a provider</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices local add [-h] [--provider VENDOR] [--vendor VENDOR]
+                            [--input USD] [--output USD] [--cache-read USD]
+                            [--cache-write USD] [--discount PERCENT] [--paid]
+                            [--effective-from YYYY-MM-DD] [--dry-run]
+                            [--confirm DIGEST] [--interview]
+                            [MODEL]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[MODEL]</code> (positional): the model id a harness records</li>
+<li><code>--provider VENDOR</code> (option): a discount for every model of this provider (instead of MODEL)</li>
+<li><code>--vendor VENDOR</code> (option): the model's vendor (a rate entry)</li>
+<li><code>--input USD</code> (option): input rate, USD per million tokens</li>
+<li><code>--output USD</code> (option): output rate, USD per million tokens</li>
+<li><code>--cache-read USD</code> (option): cache read rate, USD per million tokens</li>
+<li><code>--cache-write USD</code> (option): cache write rate, USD per million tokens</li>
+<li><code>--discount PERCENT</code> (option): percent off the signed book's entry (more than 0, at most 100)</li>
+<li><code>--paid</code> (option): you declare this is the rate you pay; without it the entry prices nothing</li>
+<li><code>--effective-from YYYY-MM-DD</code> (option): the UTC date the rate takes effect (default: always)</li>
+<li><code>--dry-run</code> (option): check the entry as the save does and show it as it would be saved, with its entry digest; write nothing</li>
+<li><code>--confirm DIGEST</code> (option): save only if this is the entry digest the --dry-run preview printed for this exact entry; else refuse and write nothing</li>
+<li><code>--interview</code> (option): the form an agent interview (/alr-prices) runs: its save refuses without --confirm</li>
+</ul>
+<p><a id="alr-prices-local-list"></a></p>
+<h2 id="alr-prices-local-list"><code>alr prices local list</code><a class="headerlink" href="#alr-prices-local-list" title="Permanent link">&para;</a></h2>
+<p>each local entry and the file it is in</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices local list [-h]
+</code></pre></div>
+<p><a id="alr-prices-local-rm"></a></p>
+<h2 id="alr-prices-local-rm"><code>alr prices local rm</code><a class="headerlink" href="#alr-prices-local-rm" title="Permanent link">&para;</a></h2>
+<p>remove entry N, as list numbers it</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices local rm [-h] N
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>N</code> (positional, required)</li>
+</ul>
+<p><a id="alr-prices-reset"></a></p>
+<h2 id="alr-prices-reset"><code>alr prices reset</code><a class="headerlink" href="#alr-prices-reset" title="Permanent link">&para;</a></h2>
+<p>remove the stored price books, so the bundled one is used again (no network)</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices reset [-h]
+</code></pre></div>
+<p><a id="alr-prices-show"></a></p>
+<h2 id="alr-prices-show"><code>alr prices show</code><a class="headerlink" href="#alr-prices-show" title="Permanent link">&para;</a></h2>
+<p>which price book is in use, its source (bundled, stored or --price-book) and its signing key's id (the built-in key, or your organization key by its name)</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices show [-h] [--price-book FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--price-book FILE</code> (option): show this book (unsigned, for this run) instead</li>
+</ul>
+<p><a id="alr-prices-update"></a></p>
+<h2 id="alr-prices-update"><code>alr prices update</code><a class="headerlink" href="#alr-prices-update" title="Permanent link">&para;</a></h2>
+<p>fetch a newer signed price book over https (uses the network)</p>
+<div class="highlight"><pre><span></span><code>usage: alr prices update [-h] [--url URL] [--dry-run]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>--url URL</code> (option): https URL of the book; its signature is URL.sig (default: $ALR_EMIT_PRICES_URL, else the public price list)</li>
+<li><code>--dry-run</code> (option): fetch and check the book as update does, show the version available against the one in use, and store nothing</li>
+</ul>
+<p><a id="alr-projects"></a></p>
+<h2 id="alr-projects"><code>alr projects</code><a class="headerlink" href="#alr-projects" title="Permanent link">&para;</a></h2>
+<p>the project list (alr-projects.csv) against the records</p>
+<div class="highlight"><pre><span></span><code>usage: alr projects [-h] {check} ...
+</code></pre></div>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-projects-check"><code>alr projects check</code></a>: project codes in the records but not in the list, list rows never seen, and the list's problems; exit 1 when codes are missing or the list has problems</li>
+</ul>
+<p><a id="alr-projects-check"></a></p>
+<h2 id="alr-projects-check"><code>alr projects check</code><a class="headerlink" href="#alr-projects-check" title="Permanent link">&para;</a></h2>
+<p>project codes in the records but not in the list, list rows never seen, and the list's problems; exit 1 when codes are missing or the list has problems</p>
+<div class="highlight"><pre><span></span><code>usage: alr projects check [-h] [--tz {local,utc}] [--projects FILE]
+                          [--include-synthetic] [--price-book FILE] [--json]
+                          [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--projects FILE</code> (option): the project list (default: $ALR_PROJECTS, else alr-projects.csv in the state directory)</li>
+<li><code>--include-synthetic</code> (option)</li>
+<li><code>--price-book FILE</code> (option): price book (the summary it reads needs one)</li>
+<li><code>--json</code> (option): machine-readable output</li>
+</ul>
+<p><a id="alr-report"></a></p>
+<h2 id="alr-report"><code>alr report</code><a class="headerlink" href="#alr-report" title="Permanent link">&para;</a></h2>
+<p>write a single-file HTML report</p>
+<div class="highlight"><pre><span></span><code>usage: alr report [-h] [--tz {local,utc}] --html OUT [--price-book FILE]
+                  [--include-synthetic]
+                  [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--html OUT</code> (option, required): file to write</li>
+<li><code>--price-book FILE</code> (option)</li>
+<li><code>--include-synthetic</code> (option)</li>
+</ul>
+<p><a id="alr-summary"></a></p>
+<h2 id="alr-summary"><code>alr summary</code><a class="headerlink" href="#alr-summary" title="Permanent link">&para;</a></h2>
+<p>tokens and cost by day, model, harness, agent, tag or a reserved tag key</p>
+<div class="highlight"><pre><span></span><code>usage: alr summary [-h] [--tz {local,utc}] [--by KEY] [--price-book FILE]
+                   [--include-synthetic] [--json] [--clients FILE]
+                   [--cost-centers FILE]
+                   [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+<li><code>--by KEY</code> (option): what to group by: day, model, harness, agent, tag, project, task, client, cost_center, work_type (default: day). Choices: <code>day</code>, <code>model</code>, <code>harness</code>, <code>agent</code>, <code>tag</code>, <code>project</code>, <code>task</code>, <code>client</code>, <code>cost_center</code>, <code>work_type</code>. Default: <code>day</code>.</li>
+<li><code>--price-book FILE</code> (option): price book for estimates</li>
+<li><code>--include-synthetic</code> (option)</li>
+<li><code>--json</code> (option): machine-readable output</li>
+<li><code>--clients FILE</code> (option): the client list, alr-clients.csv (default: $ALR_CLIENTS, else the OpenALR home's)</li>
+<li><code>--cost-centers FILE</code> (option): the cost-center list, alr-cost-centers.csv (default: $ALR_COST_CENTERS, else the OpenALR home's)</li>
+</ul>
+<p><a id="alr-syslog"></a></p>
+<h2 id="alr-syslog"><code>alr syslog</code><a class="headerlink" href="#alr-syslog" title="Permanent link">&para;</a></h2>
+<p>forward records already on disk to a syslog receiver</p>
+<div class="highlight"><pre><span></span><code>usage: alr syslog [-h] {send} ...
+</code></pre></div>
+<p>Subcommands:</p>
+<ul>
+<li><a href="#alr-syslog-send"><code>alr syslog send</code></a>: send each record as one RFC 5424 message over TCP or TLS</li>
+</ul>
+<p><a id="alr-syslog-send"></a></p>
+<h2 id="alr-syslog-send"><code>alr syslog send</code><a class="headerlink" href="#alr-syslog-send" title="Permanent link">&para;</a></h2>
+<p>send each record as one RFC 5424 message over TCP or TLS</p>
+<div class="highlight"><pre><span></span><code>usage: alr syslog send [-h] --to URL [--ca-file FILE] [--facility N]
+                       [--hostname NAME] [--dry-run]
+                       [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--to URL</code> (option, required): tcp://HOST:PORT or tls://HOST:PORT (UDP is not offered)</li>
+<li><code>--ca-file FILE</code> (option): tls only: trust this CA bundle instead of the system store</li>
+<li><code>--facility N</code> (option): syslog facility 0 to 23 (default: 1, user). Default: <code>1</code>.</li>
+<li><code>--hostname NAME</code> (option): HOSTNAME to send (default: none; the machine's name stays here)</li>
+<li><code>--dry-run</code> (option): print the frames to stdout; no network, no cursor</li>
+</ul>
+<p><a id="alr-tag"></a></p>
+<h2 id="alr-tag"><code>alr tag</code><a class="headerlink" href="#alr-tag" title="Permanent link">&para;</a></h2>
+<p>add (or --remove, --move) a tag on a request after the fact</p>
+<div class="highlight"><pre><span></span><code>usage: alr tag [-h] [--remove] [--move OLD NEW] [--session] [--turns N[-M]]
+               [--from-now] [--reason REASON] [--by BY] [--file FILE]
+               request [tag]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>request</code> (positional, required): request id, record id, a unique prefix, or 'last'; with --session, a session id or 'last'</li>
+<li><code>[tag]</code> (positional): one tag, matching ^[A-Za-z0-9:_.-]{1,128}$ (not with --move)</li>
+<li><code>--remove</code> (option): remove the tag instead</li>
+<li><code>--move OLD NEW</code> (option): move a tag on turns already done: for each target a remove of OLD and an add of NEW (one key; any other tag stays), written together and linked by one x_move id, and the same for the subagent records each target started (one without OLD is skipped); all or nothing: refused when a target does not carry OLD; a target already carrying NEW is left alone (no lines), and refused when every one does (with --from-now, when the tags in force change, it writes only the session event); needs --reason; moving back restores the turns exactly (not a started record that carried NEW but not OLD: it is moved back)</li>
+<li><code>--session</code> (option): tag every request of a session</li>
+<li><code>--turns N[-M]</code> (option): with --session: only turns N to M, the numbers alr turns shows (each is that turn's record)</li>
+<li><code>--from-now</code> (option): with --move and --session: also change the session's tags in force from its next turn (a session event); without it they stay</li>
+<li><code>--reason REASON</code> (option): why (required with --move)</li>
+<li><code>--by BY</code> (option): who tags (default: $ALR_TAGGER, else your user name)</li>
+<li><code>--file FILE</code> (option): record file (default: the emitters' file)</li>
+</ul>
+<p><a id="alr-tail"></a></p>
+<h2 id="alr-tail"><code>alr tail</code><a class="headerlink" href="#alr-tail" title="Permanent link">&para;</a></h2>
+<p>the newest records; -f follows the file</p>
+<div class="highlight"><pre><span></span><code>usage: alr tail [-h] [-n N] [-f] [--tz {local,utc}] [FILE]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE]</code> (positional)</li>
+<li><code>-n N, --lines N</code> (option). Default: <code>10</code>.</li>
+<li><code>-f, --follow</code> (option)</li>
+<li><code>--tz {local,utc}</code> (option). Choices: <code>local</code>, <code>utc</code>. Default: <code>local</code>.</li>
+</ul>
+<p><a id="alr-trust"></a></p>
+<h2 id="alr-trust"><code>alr trust</code><a class="headerlink" href="#alr-trust" title="Permanent link">&para;</a></h2>
+<p>trust a repository's project settings (.alr/config.toml) by their SHA-256, or --revoke or --list the trusted ones</p>
+<p>Trust a repository's project file (.alr/config.toml): its project facts apply only while its bytes keep the SHA-256 recorded here. PATH is the repository (default: the one you are in).</p>
+<div class="highlight"><pre><span></span><code>usage: alr trust [-h] [--revoke PATH] [--list] [--yes] [PATH]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[PATH]</code> (positional): the repository directory or its .alr/config.toml</li>
+<li><code>--revoke PATH</code> (option): remove the trust record of PATH</li>
+<li><code>--list</code> (option): list the trusted project files</li>
+<li><code>--yes</code> (option): trust without asking</li>
+</ul>
+<p><a id="alr-turns"></a></p>
+<h2 id="alr-turns"><code>alr turns</code><a class="headerlink" href="#alr-turns" title="Permanent link">&para;</a></h2>
+<p>the records of one session, in order</p>
+<div class="highlight"><pre><span></span><code>usage: alr turns [-h] [--tz {local,utc}] [--price-book FILE] [--json]
+                 session [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>session</code> (positional, required): session id, request id, a unique prefix, or 'last'</li>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--tz {local,utc}</code> (option): time zone for days and clocks (default: local). Choices: <code>local</code>, <code>utc</code>.</li>
+<li><code>--price-book FILE</code> (option)</li>
+<li><code>--json</code> (option): machine-readable output</li>
+</ul>
+<p><a id="alr-uninstall"></a></p>
+<h2 id="alr-uninstall"><code>alr uninstall</code><a class="headerlink" href="#alr-uninstall" title="Permanent link">&para;</a></h2>
+<p>remove what install added (shows a preview first; records are kept)</p>
+<div class="highlight"><pre><span></span><code>usage: alr uninstall [-h] [--yes] [--home DIR] [--hermes-home DIR] [--purge]
+                     harness
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>harness</code> (positional, required): claude-code, grok (Grok Build), hermes, or claude-sdk (the Anthropic SDK)</li>
+<li><code>--yes</code> (option): apply these changes</li>
+<li><code>--home DIR</code> (option): the home to install into: where the harness reads its settings (default: the OS user home, %USERPROFILE% on Windows); --purge also looks there for the record file (default: alr's own home, $HOME, else %USERPROFILE%)</li>
+<li><code>--hermes-home DIR</code> (option): hermes only: the Hermes directory to use (default: Hermes's own, ~/.hermes; on Windows %LOCALAPPDATA%\hermes)</li>
+<li><code>--purge</code> (option): also delete the harness's records from the record file (the file and its lock go only when nothing else is left)</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20CLI%20Reference&amp;body=Page%3A%20https%3A//openalr.org/reference/generated/cli/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../../javascripts/tworow.js"></script>
+      
+        <script src="../../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

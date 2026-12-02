@@ -1,0 +1,3079 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/reference/generated/environment/">
+      
+      
+        <link rel="prev" href="../../environment-guide/">
+      
+      
+        <link rel="next" href="../../../releases/">
+      
+      
+      <link rel="icon" href="../../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>Environment Variables - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="Environment Variables - OpenALR">
+  <meta property="og:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta property="og:url" content="https://openalr.org/reference/generated/environment/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Environment Variables - OpenALR">
+  <meta name="twitter:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#environment-variables" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Environment Variables
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alrs-own-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr's own variables
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="alr's own variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alr_clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CLIENTS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_cost_centers" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_COST_CENTERS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_KIND
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_LABEL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_destination" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_DESTINATION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_agent_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_AGENT_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_cost_allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_COST_ALLOCATION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_cost_basis" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_COST_BASIS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_harness_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HARNESS_VERSION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_hermes_turn_ttl_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HERMES_TURN_TTL_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_lock_timeout_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_LOCK_TIMEOUT_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_prices_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PRICES_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_prices_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PRICES_URL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_probe_plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PROBE_PLUGIN
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_project_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PROJECT_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_settle_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_SETTLE_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_SINK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_grader" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_GRADER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_local_rates" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_LOCAL_RATES
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_log_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_LOG_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_plan_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PLAN_FILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_price_book_keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PRICE_BOOK_KEYS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PRINCIPAL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROFILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_project" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECTS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_project_rates_paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECT_RATES_PAID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROVIDER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_rates_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RATES_FILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_rates_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RATES_SHA256
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_record_file_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RECORD_FILE_MODE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_repo_settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_REPO_SETTINGS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tagger" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAGGER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAGS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tag_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAG_CHECKS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_task_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TASK_CLASS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_transmit" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TRANSMIT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_work_types" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_WORK_TYPES
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables-a-harness-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variables a harness sets
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variables a harness sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude_code_enable_telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CODE_ENABLE_TELEMETRY
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude_code_use_" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CODE_USE_*
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude_config_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CONFIG_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_hook_event" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_HOOK_EVENT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_session_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_SESSION_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hermes_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      HERMES_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otel_" class="md-nav__link">
+    <span class="md-ellipsis">
+      OTEL_*
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-system-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Standard system variables
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standard system variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#home" class="md-nav__link">
+    <span class="md-ellipsis">
+      HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localappdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      LOCALAPPDATA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path" class="md-nav__link">
+    <span class="md-ellipsis">
+      PATH
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tz" class="md-nav__link">
+    <span class="md-ellipsis">
+      TZ
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userprofile" class="md-nav__link">
+    <span class="md-ellipsis">
+      USERPROFILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xdg_config_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      XDG_CONFIG_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xdg_state_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      XDG_STATE_HOME
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-uses-of-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Other uses of the environment
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#alrs-own-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr's own variables
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="alr's own variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alr_clients" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CLIENTS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_cost_centers" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_COST_CENTERS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_kind" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_KIND
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_credential_label" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_CREDENTIAL_LABEL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_destination" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_DESTINATION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_agent_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_AGENT_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_cost_allocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_COST_ALLOCATION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_cost_basis" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_COST_BASIS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_harness_version" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HARNESS_VERSION
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_hermes_turn_ttl_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HERMES_TURN_TTL_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_lock_timeout_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_LOCK_TIMEOUT_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_prices_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PRICES_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_prices_url" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PRICES_URL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_probe_plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PROBE_PLUGIN
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_project_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_PROJECT_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_settle_s" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_SETTLE_S
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_emit_sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_EMIT_SINK
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_grader" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_GRADER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_local_rates" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_LOCAL_RATES
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_log_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_LOG_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_plan_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PLAN_FILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_price_book_keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PRICE_BOOK_KEYS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_principal" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PRINCIPAL
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROFILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_project" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECTS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_project_rates_paid" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROJECT_RATES_PAID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_PROVIDER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_rates_file" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RATES_FILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_rates_sha256" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RATES_SHA256
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_record_file_mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_RECORD_FILE_MODE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_repo_settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_REPO_SETTINGS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tagger" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAGGER
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAGS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_tag_checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TAG_CHECKS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_task_class" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TASK_CLASS
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_transmit" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_TRANSMIT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#alr_work_types" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_WORK_TYPES
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#variables-a-harness-sets" class="md-nav__link">
+    <span class="md-ellipsis">
+      Variables a harness sets
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Variables a harness sets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#claude_code_enable_telemetry" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CODE_ENABLE_TELEMETRY
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude_code_use_" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CODE_USE_*
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude_config_dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      CLAUDE_CONFIG_DIR
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_hook_event" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_HOOK_EVENT
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grok_session_id" class="md-nav__link">
+    <span class="md-ellipsis">
+      GROK_SESSION_ID
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hermes_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      HERMES_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#otel_" class="md-nav__link">
+    <span class="md-ellipsis">
+      OTEL_*
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#standard-system-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      Standard system variables
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Standard system variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#home" class="md-nav__link">
+    <span class="md-ellipsis">
+      HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#localappdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      LOCALAPPDATA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#path" class="md-nav__link">
+    <span class="md-ellipsis">
+      PATH
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tz" class="md-nav__link">
+    <span class="md-ellipsis">
+      TZ
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#userprofile" class="md-nav__link">
+    <span class="md-ellipsis">
+      USERPROFILE
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xdg_config_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      XDG_CONFIG_HOME
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#xdg_state_home" class="md-nav__link">
+    <span class="md-ellipsis">
+      XDG_STATE_HOME
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#other-uses-of-the-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Other uses of the environment
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<!-- Generated by tools/gen_docs_reference.py from the alr-emit code. Do not edit by hand. -->
+
+<h1 id="environment-variables">Environment variables<a class="headerlink" href="#environment-variables" title="Permanent link">&para;</a></h1>
+<p>Every environment variable alr reads, found by walking the code: each read of the process environment, with the variable's name taken from the code.</p>
+<p>Groups:</p>
+<ul>
+<li><a href="#vars-alr">alr's own variables</a></li>
+<li><a href="#vars-harness">Variables a harness sets</a></li>
+<li><a href="#vars-system">Standard system variables</a></li>
+</ul>
+<p><a id="vars-alr"></a></p>
+<h2 id="alrs-own-variables">alr's own variables<a class="headerlink" href="#alrs-own-variables" title="Permanent link">&para;</a></h2>
+<p>Variables only alr uses.</p>
+<ul>
+<li><a href="#env-alr-clients"><code>ALR_CLIENTS</code></a></li>
+<li><a href="#env-alr-cost-centers"><code>ALR_COST_CENTERS</code></a></li>
+<li><a href="#env-alr-credential-id"><code>ALR_CREDENTIAL_ID</code></a></li>
+<li><a href="#env-alr-credential-kind"><code>ALR_CREDENTIAL_KIND</code></a></li>
+<li><a href="#env-alr-credential-label"><code>ALR_CREDENTIAL_LABEL</code></a></li>
+<li><a href="#env-alr-destination"><code>ALR_DESTINATION</code></a></li>
+<li><a href="#env-alr-emit-agent-id"><code>ALR_EMIT_AGENT_ID</code></a></li>
+<li><a href="#env-alr-emit-cost-allocation"><code>ALR_EMIT_COST_ALLOCATION</code></a></li>
+<li><a href="#env-alr-emit-cost-basis"><code>ALR_EMIT_COST_BASIS</code></a></li>
+<li><a href="#env-alr-emit-harness-version"><code>ALR_EMIT_HARNESS_VERSION</code></a></li>
+<li><a href="#env-alr-emit-hermes-turn-ttl-s"><code>ALR_EMIT_HERMES_TURN_TTL_S</code></a></li>
+<li><a href="#env-alr-emit-home"><code>ALR_EMIT_HOME</code></a></li>
+<li><a href="#env-alr-emit-lock-timeout-s"><code>ALR_EMIT_LOCK_TIMEOUT_S</code></a></li>
+<li><a href="#env-alr-emit-prices-dir"><code>ALR_EMIT_PRICES_DIR</code></a></li>
+<li><a href="#env-alr-emit-prices-url"><code>ALR_EMIT_PRICES_URL</code></a></li>
+<li><a href="#env-alr-emit-probe-plugin"><code>ALR_EMIT_PROBE_PLUGIN</code></a></li>
+<li><a href="#env-alr-emit-project-dir"><code>ALR_EMIT_PROJECT_DIR</code></a></li>
+<li><a href="#env-alr-emit-settle-s"><code>ALR_EMIT_SETTLE_S</code></a></li>
+<li><a href="#env-alr-emit-sink"><code>ALR_EMIT_SINK</code></a></li>
+<li><a href="#env-alr-grader"><code>ALR_GRADER</code></a></li>
+<li><a href="#env-alr-local-rates"><code>ALR_LOCAL_RATES</code></a></li>
+<li><a href="#env-alr-log-dir"><code>ALR_LOG_DIR</code></a></li>
+<li><a href="#env-alr-plan-file"><code>ALR_PLAN_FILE</code></a></li>
+<li><a href="#env-alr-price-book-keys"><code>ALR_PRICE_BOOK_KEYS</code></a></li>
+<li><a href="#env-alr-principal"><code>ALR_PRINCIPAL</code></a></li>
+<li><a href="#env-alr-profile"><code>ALR_PROFILE</code></a></li>
+<li><a href="#env-alr-project"><code>ALR_PROJECT</code></a></li>
+<li><a href="#env-alr-projects"><code>ALR_PROJECTS</code></a></li>
+<li><a href="#env-alr-project-rates-paid"><code>ALR_PROJECT_RATES_PAID</code></a></li>
+<li><a href="#env-alr-provider"><code>ALR_PROVIDER</code></a></li>
+<li><a href="#env-alr-rates-file"><code>ALR_RATES_FILE</code></a></li>
+<li><a href="#env-alr-rates-sha256"><code>ALR_RATES_SHA256</code></a></li>
+<li><a href="#env-alr-record-file-mode"><code>ALR_RECORD_FILE_MODE</code></a></li>
+<li><a href="#env-alr-repo-settings"><code>ALR_REPO_SETTINGS</code></a></li>
+<li><a href="#env-alr-tagger"><code>ALR_TAGGER</code></a></li>
+<li><a href="#env-alr-tags"><code>ALR_TAGS</code></a></li>
+<li><a href="#env-alr-tag-checks"><code>ALR_TAG_CHECKS</code></a></li>
+<li><a href="#env-alr-task-class"><code>ALR_TASK_CLASS</code></a></li>
+<li><a href="#env-alr-transmit"><code>ALR_TRANSMIT</code></a></li>
+<li><a href="#env-alr-work-types"><code>ALR_WORK_TYPES</code></a></li>
+</ul>
+<p><a id="env-alr-clients"></a></p>
+<h3 id="alr_clients"><code>ALR_CLIENTS</code><a class="headerlink" href="#alr_clients" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.tag_lists</code></li>
+<li>From the code: The client list file (CSV, alr-clients.csv) read when --clients does not name one.</li>
+</ul>
+<p><a id="env-alr-cost-centers"></a></p>
+<h3 id="alr_cost_centers"><code>ALR_COST_CENTERS</code><a class="headerlink" href="#alr_cost_centers" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.tag_lists</code></li>
+<li>From the code: The cost-center list (alr-cost-centers.csv) read when --cost-centers names none.</li>
+</ul>
+<p><a id="env-alr-credential-id"></a></p>
+<h3 id="alr_credential_id"><code>ALR_CREDENTIAL_ID</code><a class="headerlink" href="#alr_credential_id" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-credential-id"><code>credential_id</code></a></li>
+</ul>
+<p><a id="env-alr-credential-kind"></a></p>
+<h3 id="alr_credential_kind"><code>ALR_CREDENTIAL_KIND</code><a class="headerlink" href="#alr_credential_kind" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-credential-kind"><code>credential_kind</code></a></li>
+</ul>
+<p><a id="env-alr-credential-label"></a></p>
+<h3 id="alr_credential_label"><code>ALR_CREDENTIAL_LABEL</code><a class="headerlink" href="#alr_credential_label" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-credential-label"><code>credential_label</code></a></li>
+</ul>
+<p><a id="env-alr-destination"></a></p>
+<h3 id="alr_destination"><code>ALR_DESTINATION</code><a class="headerlink" href="#alr_destination" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-destination"><code>destination</code></a></li>
+</ul>
+<p><a id="env-alr-emit-agent-id"></a></p>
+<h3 id="alr_emit_agent_id"><code>ALR_EMIT_AGENT_ID</code><a class="headerlink" href="#alr_emit_agent_id" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.claude_code</code></li>
+<li>From the code: The agent id on each record, in place of the OS user name.</li>
+</ul>
+<p><a id="env-alr-emit-cost-allocation"></a></p>
+<h3 id="alr_emit_cost_allocation"><code>ALR_EMIT_COST_ALLOCATION</code><a class="headerlink" href="#alr_emit_cost_allocation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.claude_code</code></li>
+<li>From the code: Set to off (or 0, no) to keep a session's cost on the session record, never shared over its turns. "off": never share a session cost over its turns</li>
+</ul>
+<p><a id="env-alr-emit-cost-basis"></a></p>
+<h3 id="alr_emit_cost_basis"><code>ALR_EMIT_COST_BASIS</code><a class="headerlink" href="#alr_emit_cost_basis" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.costmap</code>, <code>alr_emit.viewer.plan_cli</code></li>
+<li>From the code: The cost basis a record's cost is reported on (metered or api-equivalent), when no flag gives it.</li>
+</ul>
+<p><a id="env-alr-emit-harness-version"></a></p>
+<h3 id="alr_emit_harness_version"><code>ALR_EMIT_HARNESS_VERSION</code><a class="headerlink" href="#alr_emit_harness_version" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.grok_tui</code></li>
+<li>From the code: The Grok version written on each record, when --harness-version does not give it.</li>
+</ul>
+<p><a id="env-alr-emit-hermes-turn-ttl-s"></a></p>
+<h3 id="alr_emit_hermes_turn_ttl_s"><code>ALR_EMIT_HERMES_TURN_TTL_S</code><a class="headerlink" href="#alr_emit_hermes_turn_ttl_s" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.hermes</code></li>
+<li>From the code: Idle seconds after which an open turn is flushed as an orphan.</li>
+</ul>
+<p><a id="env-alr-emit-home"></a></p>
+<h3 id="alr_emit_home"><code>ALR_EMIT_HOME</code><a class="headerlink" href="#alr_emit_home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.paths</code></li>
+<li>From the code: One directory that holds all of alr's own files: state, the record file, kit state.</li>
+</ul>
+<p><a id="env-alr-emit-lock-timeout-s"></a></p>
+<h3 id="alr_emit_lock_timeout_s"><code>ALR_EMIT_LOCK_TIMEOUT_S</code><a class="headerlink" href="#alr_emit_lock_timeout_s" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.claude_code</code></li>
+<li>From the code: Hooks run inside the user's session, so their wait for the sink lock is bounded; backfill, an operator command, waits without a limit.</li>
+</ul>
+<p><a id="env-alr-emit-prices-dir"></a></p>
+<h3 id="alr_emit_prices_dir"><code>ALR_EMIT_PRICES_DIR</code><a class="headerlink" href="#alr_emit_prices_dir" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.pricebook</code></li>
+<li>From the code: The directory alr prices update stores price books in (default: \&lt;alr home&gt;/prices).</li>
+</ul>
+<p><a id="env-alr-emit-prices-url"></a></p>
+<h3 id="alr_emit_prices_url"><code>ALR_EMIT_PRICES_URL</code><a class="headerlink" href="#alr_emit_prices_url" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.prices_update</code></li>
+<li>From the code: The URL alr prices update fetches the price book from, in place of the default.</li>
+</ul>
+<p><a id="env-alr-emit-probe-plugin"></a></p>
+<h3 id="alr_emit_probe_plugin"><code>ALR_EMIT_PROBE_PLUGIN</code><a class="headerlink" href="#alr_emit_probe_plugin" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.kit</code></li>
+<li>From the code: The installed plugin directory the probe loads (set by <code>probe</code>).</li>
+</ul>
+<p><a id="env-alr-emit-project-dir"></a></p>
+<h3 id="alr_emit_project_dir"><code>ALR_EMIT_PROJECT_DIR</code><a class="headerlink" href="#alr_emit_project_dir" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.hermes</code></li>
+<li>From the code: The project directory for Hermes when the session gives none (its project config and tags).</li>
+</ul>
+<p><a id="env-alr-emit-settle-s"></a></p>
+<h3 id="alr_emit_settle_s"><code>ALR_EMIT_SETTLE_S</code><a class="headerlink" href="#alr_emit_settle_s" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.claude_code</code></li>
+<li>From the code: Seconds a Stop hook waits for its turn's last transcript line (default 3; 0 turns the wait off).</li>
+</ul>
+<p><a id="env-alr-emit-sink"></a></p>
+<h3 id="alr_emit_sink"><code>ALR_EMIT_SINK</code><a class="headerlink" href="#alr_emit_sink" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code>, <code>alr_emit.kit</code>, <code>alr_emit.sink</code></li>
+<li>From the code: The record file itself (a path), above log_dir and every config layer. earlier releases' record-file variable (alr_emit.sink)</li>
+<li>From the code: The record file the emitters append to (a path), above log_dir and the default.</li>
+</ul>
+<p><a id="env-alr-grader"></a></p>
+<h3 id="alr_grader"><code>ALR_GRADER</code><a class="headerlink" href="#alr_grader" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.cli</code></li>
+</ul>
+<p><a id="env-alr-local-rates"></a></p>
+<h3 id="alr_local_rates"><code>ALR_LOCAL_RATES</code><a class="headerlink" href="#alr_local_rates" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-log-dir"></a></p>
+<h3 id="alr_log_dir"><code>ALR_LOG_DIR</code><a class="headerlink" href="#alr_log_dir" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-log-dir"><code>log_dir</code></a></li>
+</ul>
+<p><a id="env-alr-plan-file"></a></p>
+<h3 id="alr_plan_file"><code>ALR_PLAN_FILE</code><a class="headerlink" href="#alr_plan_file" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-plan-file"><code>plan_file</code></a></li>
+</ul>
+<p><a id="env-alr-price-book-keys"></a></p>
+<h3 id="alr_price_book_keys"><code>ALR_PRICE_BOOK_KEYS</code><a class="headerlink" href="#alr_price_book_keys" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-principal"></a></p>
+<h3 id="alr_principal"><code>ALR_PRINCIPAL</code><a class="headerlink" href="#alr_principal" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.plan_cli</code></li>
+<li>From the code: Who issues a plan or accepts a task, when --by does not say.</li>
+</ul>
+<p><a id="env-alr-profile"></a></p>
+<h3 id="alr_profile"><code>ALR_PROFILE</code><a class="headerlink" href="#alr_profile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-project"></a></p>
+<h3 id="alr_project"><code>ALR_PROJECT</code><a class="headerlink" href="#alr_project" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code>, <code>alr_emit.viewer.plan_cli</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-project"><code>project</code></a></li>
+<li>From the code: The project the alr plan interview offers as its first answer.</li>
+</ul>
+<p><a id="env-alr-projects"></a></p>
+<h3 id="alr_projects"><code>ALR_PROJECTS</code><a class="headerlink" href="#alr_projects" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.projects</code></li>
+<li>From the code: The project list file (CSV) alr projects reads, when --projects does not name one.</li>
+</ul>
+<p><a id="env-alr-project-rates-paid"></a></p>
+<h3 id="alr_project_rates_paid"><code>ALR_PROJECT_RATES_PAID</code><a class="headerlink" href="#alr_project_rates_paid" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-provider"></a></p>
+<h3 id="alr_provider"><code>ALR_PROVIDER</code><a class="headerlink" href="#alr_provider" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-provider"><code>provider</code></a></li>
+</ul>
+<p><a id="env-alr-rates-file"></a></p>
+<h3 id="alr_rates_file"><code>ALR_RATES_FILE</code><a class="headerlink" href="#alr_rates_file" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-rates-sha256"></a></p>
+<h3 id="alr_rates_sha256"><code>ALR_RATES_SHA256</code><a class="headerlink" href="#alr_rates_sha256" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-record-file-mode"></a></p>
+<h3 id="alr_record_file_mode"><code>ALR_RECORD_FILE_MODE</code><a class="headerlink" href="#alr_record_file_mode" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-repo-settings"></a></p>
+<h3 id="alr_repo_settings"><code>ALR_REPO_SETTINGS</code><a class="headerlink" href="#alr_repo_settings" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-tagger"></a></p>
+<h3 id="alr_tagger"><code>ALR_TAGGER</code><a class="headerlink" href="#alr_tagger" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.cli</code></li>
+</ul>
+<p><a id="env-alr-tags"></a></p>
+<h3 id="alr_tags"><code>ALR_TAGS</code><a class="headerlink" href="#alr_tags" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.commands</code></li>
+<li>From the code: Tags added to every record, separated by commas or spaces.</li>
+</ul>
+<p><a id="env-alr-tag-checks"></a></p>
+<h3 id="alr_tag_checks"><code>ALR_TAG_CHECKS</code><a class="headerlink" href="#alr_tag_checks" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-alr-task-class"></a></p>
+<h3 id="alr_task_class"><code>ALR_TASK_CLASS</code><a class="headerlink" href="#alr_task_class" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-task-class"><code>task_class</code></a></li>
+</ul>
+<p><a id="env-alr-transmit"></a></p>
+<h3 id="alr_transmit"><code>ALR_TRANSMIT</code><a class="headerlink" href="#alr_transmit" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+<li>Sets the configuration key <a href="../config-keys/#key-transmit"><code>transmit</code></a></li>
+</ul>
+<p><a id="env-alr-work-types"></a></p>
+<h3 id="alr_work_types"><code>ALR_WORK_TYPES</code><a class="headerlink" href="#alr_work_types" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="vars-harness"></a></p>
+<h2 id="variables-a-harness-sets">Variables a harness sets<a class="headerlink" href="#variables-a-harness-sets" title="Permanent link">&para;</a></h2>
+<p>Variables a harness, or its user, sets for the harness itself; alr reads them to follow it.</p>
+<ul>
+<li><a href="#env-claude-code-enable-telemetry"><code>CLAUDE_CODE_ENABLE_TELEMETRY</code></a></li>
+<li><a href="#env-claude-code-use"><code>CLAUDE_CODE_USE_*</code></a></li>
+<li><a href="#env-claude-config-dir"><code>CLAUDE_CONFIG_DIR</code></a></li>
+<li><a href="#env-grok-home"><code>GROK_HOME</code></a></li>
+<li><a href="#env-grok-hook-event"><code>GROK_HOOK_EVENT</code></a></li>
+<li><a href="#env-grok-session-id"><code>GROK_SESSION_ID</code></a></li>
+<li><a href="#env-hermes-home"><code>HERMES_HOME</code></a></li>
+<li><a href="#env-otel"><code>OTEL_*</code></a></li>
+</ul>
+<p><a id="env-claude-code-enable-telemetry"></a></p>
+<h3 id="claude_code_enable_telemetry"><code>CLAUDE_CODE_ENABLE_TELEMETRY</code><a class="headerlink" href="#claude_code_enable_telemetry" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.otel_ctl</code></li>
+<li>From the code: The variable that turns Claude Code's telemetry on; with the <code>OTEL_*</code> family it is what a shell can set beside the settings file (<code>shell_telemetry</code>).</li>
+</ul>
+<p><a id="env-claude-code-use"></a></p>
+<h3 id="claude_code_use_"><code>CLAUDE_CODE_USE_*</code><a class="headerlink" href="#claude_code_use_" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Every variable whose name starts with <code>CLAUDE_CODE_USE_</code>; the code names <code>CLAUDE_CODE_USE_BEDROCK</code>, <code>CLAUDE_CODE_USE_VERTEX</code></li>
+<li>Read by: <code>alr_emit.billing</code></li>
+</ul>
+<p><a id="env-claude-config-dir"></a></p>
+<h3 id="claude_config_dir"><code>CLAUDE_CONFIG_DIR</code><a class="headerlink" href="#claude_config_dir" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.otel_ctl</code></li>
+<li>From the code: The variable that moves Claude Code's user settings directory (its <code>settings.json</code> is then <code>$CLAUDE_CONFIG_DIR/settings.json</code>).</li>
+</ul>
+<p><a id="env-grok-home"></a></p>
+<h3 id="grok_home"><code>GROK_HOME</code><a class="headerlink" href="#grok_home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.grok_tui</code>, <code>alr_emit.kit</code></li>
+<li>From the code: Grok's own home, where its session journals are read (default ~/.grok).</li>
+</ul>
+<p><a id="env-grok-hook-event"></a></p>
+<h3 id="grok_hook_event"><code>GROK_HOOK_EVENT</code><a class="headerlink" href="#grok_hook_event" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.grok_tui</code></li>
+</ul>
+<p><a id="env-grok-session-id"></a></p>
+<h3 id="grok_session_id"><code>GROK_SESSION_ID</code><a class="headerlink" href="#grok_session_id" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.adapters.grok_tui</code></li>
+</ul>
+<p><a id="env-hermes-home"></a></p>
+<h3 id="hermes_home"><code>HERMES_HOME</code><a class="headerlink" href="#hermes_home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.kit</code></li>
+</ul>
+<p><a id="env-otel"></a></p>
+<h3 id="otel_"><code>OTEL_*</code><a class="headerlink" href="#otel_" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.otel_ctl</code></li>
+</ul>
+<p><a id="vars-system"></a></p>
+<h2 id="standard-system-variables">Standard system variables<a class="headerlink" href="#standard-system-variables" title="Permanent link">&para;</a></h2>
+<p>Variables the operating system or the user's shell sets.</p>
+<ul>
+<li><a href="#env-home"><code>HOME</code></a></li>
+<li><a href="#env-localappdata"><code>LOCALAPPDATA</code></a></li>
+<li><a href="#env-path"><code>PATH</code></a></li>
+<li><a href="#env-tz"><code>TZ</code></a></li>
+<li><a href="#env-userprofile"><code>USERPROFILE</code></a></li>
+<li><a href="#env-xdg-config-home"><code>XDG_CONFIG_HOME</code></a></li>
+<li><a href="#env-xdg-state-home"><code>XDG_STATE_HOME</code></a></li>
+</ul>
+<p><a id="env-home"></a></p>
+<h3 id="home"><code>HOME</code><a class="headerlink" href="#home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.dashboard.builder</code>, <code>alr_emit.paths</code>, <code>alr_emit.viewer.local_rates</code></li>
+</ul>
+<p><a id="env-localappdata"></a></p>
+<h3 id="localappdata"><code>LOCALAPPDATA</code><a class="headerlink" href="#localappdata" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.kit</code></li>
+</ul>
+<p><a id="env-path"></a></p>
+<h3 id="path"><code>PATH</code><a class="headerlink" href="#path" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.kit</code></li>
+</ul>
+<p><a id="env-tz"></a></p>
+<h3 id="tz"><code>TZ</code><a class="headerlink" href="#tz" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.viewer.render</code></li>
+</ul>
+<p><a id="env-userprofile"></a></p>
+<h3 id="userprofile"><code>USERPROFILE</code><a class="headerlink" href="#userprofile" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.dashboard.builder</code>, <code>alr_emit.paths</code>, <code>alr_emit.viewer.local_rates</code></li>
+</ul>
+<p><a id="env-xdg-config-home"></a></p>
+<h3 id="xdg_config_home"><code>XDG_CONFIG_HOME</code><a class="headerlink" href="#xdg_config_home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.config</code></li>
+</ul>
+<p><a id="env-xdg-state-home"></a></p>
+<h3 id="xdg_state_home"><code>XDG_STATE_HOME</code><a class="headerlink" href="#xdg_state_home" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.paths</code></li>
+</ul>
+<p><a id="vars-other"></a></p>
+<h2 id="other-uses-of-the-environment">Other uses of the environment<a class="headerlink" href="#other-uses-of-the-environment" title="Permanent link">&para;</a></h2>
+<p>Some code copies the whole environment, to hand it to its own helpers or to a command it starts; a copy is not a read, and the variables the helpers read are listed above: <code>alr_emit.dashboard.builder</code>, <code>alr_emit.kit</code>, <code>alr_emit.otel_ctl</code>, <code>alr_emit.viewer.cli</code>.</p>
+<p>The Python standard library also reads variables for alr: <code>getpass.getuser()</code> (the default name of a grader or a tagger) reads <code>LOGNAME</code>, <code>USER</code>, <code>LNAME</code> and <code>USERNAME</code>, and <code>Path.home()</code> reads <code>HOME</code> (<code>USERPROFILE</code> on Windows).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20Environment%20Variables&amp;body=Page%3A%20https%3A//openalr.org/reference/generated/environment/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../../javascripts/tworow.js"></script>
+      
+        <script src="../../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

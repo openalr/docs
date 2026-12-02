@@ -1,84 +1,3669 @@
+
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenALR</title>
-<meta name="description" content="OpenALR is an open format for Agent Labor Records. The documentation site opens on Tuesday, December 1, 2026.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/openalr-logo.svg" type="image/svg+xml">
-<style>
-  :root {
-    --orange: #FF6200;
-    --orange-dark: #CC4E00;
-    --bg: #FFFFFF;
-    --fg: #1F2328;
-    --muted: #59636E;
-    --rule: #E5E7EB;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1E2129;
-      --fg: #E6E8EB;
-      --muted: #A3ABB5;
-      --rule: #343944;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  header { height: 0.5rem; background: var(--orange); }
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 4rem 1rem 3rem;
-    text-align: center;
-  }
-  main img { width: 9rem; height: auto; }
-  h1 { font-size: 2.4rem; margin: 1.25rem 0 0.5rem; letter-spacing: -0.01em; }
-  .pitch { font-size: 1.2rem; font-weight: 600; margin: 0 0 1.5rem; }
-  .about { color: var(--muted); text-align: left; margin: 0 0 2rem; }
-  .soon {
-    display: inline-block;
-    border: 2px solid var(--orange);
-    color: var(--fg);
-    border-radius: 999px;
-    padding: 0.5rem 1.4rem;
-    font-weight: 600;
-  }
-  footer a { color: inherit; }
-  footer {
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 0.85rem;
-    text-align: center;
-    padding: 1rem;
-  }
-  @media (max-width: 30em) {
-    main { padding-top: 2.5rem; }
-    h1 { font-size: 2rem; }
-  }
-</style>
-</head>
-<body>
-<header></header>
-<main>
-  <img src="/openalr-logo.svg" alt="OpenALR logo">
-  <h1>OpenALR</h1>
-  <p class="pitch">A record of the work your AI agents do, in the terms your accountants and managers already use.</p>
-  <p class="about">OpenALR is an open format for Agent Labor Records: one small record for every turn an agent takes, holding the tokens, the cost, the models, and the outcome, tagged with the project, task, client, cost center, and type of work it was for. The records stay on your machine, in a file you own, unless you send them to a destination you choose; they never hold a prompt or a reply.</p>
-  <p class="soon">The documentation site opens here on Tuesday, December 1, 2026.</p>
-</main>
-<footer>OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> &middot; &copy; 2026 Kochab Agentics LLC</footer>
-</body>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/reference/record-format/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../generated/cli/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>Record Format - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="Record Format - OpenALR">
+  <meta property="og:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta property="og:url" content="https://openalr.org/reference/record-format/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Record Format - OpenALR">
+  <meta name="twitter:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#record-format" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Record Format
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-short-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Short Version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-field-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to Read the Field Tables
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-alr01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Record (alr/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Record (alr/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tags
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      Credential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parents-and-children" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parents and Children
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grade-alr-grade01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grade (alr-grade/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Grade (alr-grade/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag-alr-tag01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tag (alr-tag/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tag (alr-tag/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-correction-alr-cost01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cost Correction (alr-cost/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cost Correction (alr-cost/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-event-alr-session01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session Event (alr-session/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session Event (alr-session/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-alr-plan01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plan (alr-plan/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plan (alr-plan/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task" class="md-nav__link">
+    <span class="md-ellipsis">
+      Task
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceptance-alr-acceptance01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acceptance (alr-acceptance/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acceptance (alr-acceptance/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-amendments-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Amendments Apply
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Amendments Apply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-records-a-tag-event-reaches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which Records a Tag Event Reaches
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-event-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which Event Wins
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-value-and-many-value-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      One-Value and Many-Value Tags
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-a-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      Moving a Tag
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extension-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      Extension Fields
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versioning
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-prompts-or-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      No Prompts or Replies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-record-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Checking a Record File
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-short-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Short Version
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-read-the-field-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      How to Read the Field Tables
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-alr01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Record (alr/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Record (alr/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tokens
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tags
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#credential" class="md-nav__link">
+    <span class="md-ellipsis">
+      Credential
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#parents-and-children" class="md-nav__link">
+    <span class="md-ellipsis">
+      Parents and Children
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#example" class="md-nav__link">
+    <span class="md-ellipsis">
+      Example
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grade-alr-grade01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grade (alr-grade/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Grade (alr-grade/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tag-alr-tag01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Tag (alr-tag/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Tag (alr-tag/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost-correction-alr-cost01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Cost Correction (alr-cost/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Cost Correction (alr-cost/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#session-event-alr-session01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session Event (alr-session/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Session Event (alr-session/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#plan-alr-plan01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Plan (alr-plan/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Plan (alr-plan/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#task" class="md-nav__link">
+    <span class="md-ellipsis">
+      Task
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#acceptance-alr-acceptance01" class="md-nav__link">
+    <span class="md-ellipsis">
+      Acceptance (alr-acceptance/0.1)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Acceptance (alr-acceptance/0.1)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#written-by-alr-emit-01_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Written by alr-emit 0.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#defined-by-the-standard-alr-emit-01-does-not-write-it_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      Defined by the Standard; alr-emit 0.1 Does Not Write It
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-amendments-apply" class="md-nav__link">
+    <span class="md-ellipsis">
+      How Amendments Apply
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How Amendments Apply">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-records-a-tag-event-reaches" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which Records a Tag Event Reaches
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-event-wins" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which Event Wins
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#one-value-and-many-value-tags" class="md-nav__link">
+    <span class="md-ellipsis">
+      One-Value and Many-Value Tags
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-a-tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      Moving a Tag
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#extension-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      Extension Fields
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      Versioning
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-prompts-or-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      No Prompts or Replies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-record-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      Checking a Record File
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="record-format">Record Format<a class="headerlink" href="#record-format" title="Permanent link">&para;</a></h1>
+<p>This page is a guide to the OpenALR 0.1 record format: what each kind of record is
+for, when it is written, and what its fields mean. Every example line below was
+written by <code>alr-emit</code> 0.1.0 from synthetic data.</p>
+<div class="admonition note">
+<p class="admonition-title">The Schemas and the Specification Are Normative</p>
+<p>The JSON Schemas and the published specification in the
+<a href="https://github.com/openalr/openalr">openalr/openalr repository</a> define the
+format. This page is a guide to them. Where this page and a schema differ, the
+schema is right.</p>
+</div>
+<h2 id="the-short-version">The Short Version<a class="headerlink" href="#the-short-version" title="Permanent link">&para;</a></h2>
+<p>An OpenALR record file is a text file with one JSON object per line. Each line is
+one document. A record says what one agent request or task used: its tokens, its
+cost, its models, its turns, and how it ended. Beside the records, a few smaller
+documents amend or explain them. They add a grade, a tag, or a corrected cost, or
+they describe a plan or an acceptance.</p>
+<p>Every line names its own kind in an <code>alr_schema</code> field, such as <code>alr/0.1</code> or
+<code>alr-grade/0.1</code>. A reader picks the schema to check a line against from that value,
+never from the file's name or place.</p>
+<table>
+<thead>
+<tr>
+<th><code>alr_schema</code></th>
+<th>What It Is</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr/0.1</code></td>
+<td>The record of one request or task</td>
+<td>The emitters</td>
+</tr>
+<tr>
+<td><code>alr-grade/0.1</code></td>
+<td>A quality grade for a request</td>
+<td><code>alr grade</code>, <code>/alr-grade</code></td>
+</tr>
+<tr>
+<td><code>alr-tag/0.1</code></td>
+<td>One tag added to or removed from a request</td>
+<td><code>alr tag</code>, <code>/alr-tag</code></td>
+</tr>
+<tr>
+<td><code>alr-cost/0.1</code></td>
+<td>A corrected cost for a request or record</td>
+<td>Your own code (see <a href="#cost-correction-alr-cost01">Cost Correction</a>)</td>
+</tr>
+<tr>
+<td><code>alr-session/0.1</code></td>
+<td>A change to a session's tags or metering</td>
+<td><code>/alr-tag</code>, <code>/alr-ctl</code></td>
+</tr>
+<tr>
+<td><code>alr-plan/0.1</code></td>
+<td>A project's budget, task by task</td>
+<td><code>alr plan</code></td>
+</tr>
+<tr>
+<td><code>alr-acceptance/0.1</code></td>
+<td>A task accepted, or an acceptance withdrawn</td>
+<td><code>alr accept</code></td>
+</tr>
+</tbody>
+</table>
+<p>Grades, tags, and corrected costs are called amendments. They never edit a record.
+They are new lines added after it, and a reader applies them when it reads (see
+<a href="#how-amendments-apply">How Amendments Apply</a>).</p>
+<h2 id="how-to-read-the-field-tables">How to Read the Field Tables<a class="headerlink" href="#how-to-read-the-field-tables" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Type</strong> is the JSON type. A type that lists <code>null</code> means the field may hold
+  <code>null</code>. An optional field that holds <code>null</code> means the same as an omitted one.</li>
+<li><strong>Required</strong> says whether a line without the field is invalid. Every field not
+  marked required is optional.</li>
+<li>Timestamps are RFC 3339 date-times with an offset, such as
+  <code>2026-11-28T20:30:08Z</code> or <code>2026-11-28T20:30:08+01:00</code>. A timestamp with no offset
+  is invalid.</li>
+<li>Every schema is open. A line may carry fields the schema does not name, and a
+  reader ignores them (see <a href="#extension-fields">Extension Fields</a>).</li>
+</ul>
+<h2 id="record-alr01">Record (<code>alr/0.1</code>)<a class="headerlink" href="#record-alr01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> One record describes one executed agent request or task, as
+metadata only. It holds counts, ids, and figures. It never holds what was asked or
+answered (see <a href="#no-prompts-or-replies">No Prompts or Replies</a>).</p>
+<p><strong>When it is written.</strong> The emitters write it when the work ends. For Claude Code,
+a hook writes one record per turn and one record for the session. A turn's record
+is first written with no cost. Claude Code reports its cost once, when the session
+ends, so at that point the turn's record is written again, with its share of the
+cost, and the new line names the old one in <code>supersedes</code>. If you run <code>alr
+otel-sink</code>, each turn's record carries its own cost when the turn ends.</p>
+<h3 id="written-by-alr-emit-01">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01" title="Permanent link">&para;</a></h3>
+<p>Every field here is one the emitters write when they know it. An optional field
+appears on a line only when it has a value.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The unique id of this record. A record set that repeats an <code>alr_id</code> is invalid.</td>
+</tr>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The unique id of the request or task that was executed.</td>
+</tr>
+<tr>
+<td><code>agent_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>A stable name for the agent that did the work.</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>How the work ended: <code>ok</code>, <code>error</code>, <code>timeout</code>, <code>blocked</code>, <code>hitl_escalated</code>, or <code>interrupted</code>. A human escalation is its own outcome, not an error. <code>interrupted</code> means the operator stopped the work after it had used resources.</td>
+</tr>
+<tr>
+<td><code>emitted_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When this record was written.</td>
+</tr>
+<tr>
+<td><code>finished_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the work ended.</td>
+</tr>
+<tr>
+<td><code>tokens</code></td>
+<td>object</td>
+<td>Yes</td>
+<td>The token counts (see <a href="#tokens">Tokens</a>).</td>
+</tr>
+<tr>
+<td><code>cost_usd</code></td>
+<td>number or null</td>
+<td>Yes</td>
+<td>The cost in US dollars. <code>null</code> means the cost is honestly unknown. A cost is never invented.</td>
+</tr>
+<tr>
+<td><code>cost_is_partial</code></td>
+<td>boolean</td>
+<td>Yes</td>
+<td><code>true</code> when the cost is known to be incomplete.</td>
+</tr>
+<tr>
+<td><code>pricing_source</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>How the cost was obtained: <code>harness_reported</code>, <code>computed</code>, or <code>unknown</code>. <code>unknown</code> goes with a <code>cost_usd</code> of <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>synthetic</code></td>
+<td>boolean</td>
+<td>Yes</td>
+<td><code>true</code> keeps benchmark and test work out of totals.</td>
+</tr>
+<tr>
+<td><code>runtime</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>A free-form class of runtime, such as <code>cli</code>. It is not a fixed list.</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The main model used.</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>array of strings or null</td>
+<td>No</td>
+<td>Every model used.</td>
+</tr>
+<tr>
+<td><code>harness</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The program that ran the work, such as <code>claude-code</code>.</td>
+</tr>
+<tr>
+<td><code>harness_version</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The version of that program, so costs can be compared by version.</td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The service that served and billed the model calls, such as <code>anthropic</code>, <code>openai</code>, <code>x_ai</code>, <code>aws.bedrock</code>, or <code>gcp.vertex_ai</code>. It should be an OpenTelemetry <code>gen_ai.provider.name</code> value when one applies. It is not the same as the harness or the model.</td>
+</tr>
+<tr>
+<td><code>started_at</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>When the work began.</td>
+</tr>
+<tr>
+<td><code>wall_ms</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>Elapsed time in milliseconds (0 or more).</td>
+</tr>
+<tr>
+<td><code>llm_calls</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The number of model calls (0 or more).</td>
+</tr>
+<tr>
+<td><code>turns</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The number of agent turns (0 or more).</td>
+</tr>
+<tr>
+<td><code>tool_call_count</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The number of tool calls (0 or more).</td>
+</tr>
+<tr>
+<td><code>tool_calls</code></td>
+<td>array or null</td>
+<td>No</td>
+<td>Detail for each tool. The shape of an item is up to the emitter.</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The harness's id for the session.</td>
+</tr>
+<tr>
+<td><code>task_class</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>A label for the kind of task. It matches <code>^[a-z0-9][a-z0-9._:-]{0,63}$</code>.</td>
+</tr>
+<tr>
+<td><code>tags</code></td>
+<td>array of strings or null</td>
+<td>No</td>
+<td>Labels from whoever started the work (see <a href="#tags">Tags</a>).</td>
+</tr>
+<tr>
+<td><code>origin_kind</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Who started the request: <code>human</code>, <code>agent</code>, or <code>system</code>.</td>
+</tr>
+<tr>
+<td><code>cost_basis</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>What <code>cost_usd</code> is. <code>metered</code> is money charged. <code>api-equivalent</code> is a valuation at API list prices, where no money changed hands. Never add the two together.</td>
+</tr>
+<tr>
+<td><code>cost_allocation</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Set when the cost on this record is its share of a figure obtained for a larger unit of work, such as a session total split over turns. It names the method, for example <code>price-weighted</code> or <code>token-weighted</code>. Compare it for equality only. It needs a <code>cost_usd</code> or a <code>cost_share_usd</code> on the same record.</td>
+</tr>
+<tr>
+<td><code>cost_share_usd</code></td>
+<td>number or null</td>
+<td>No</td>
+<td>Only on a <code>cost_in_parent</code> record. This record's share of its parent's cost, 0 or more. It is a breakdown and is never added to any total.</td>
+</tr>
+<tr>
+<td><code>attempt</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The 1-based order of this record among the emitter's records for the same <code>request_id</code>. It orders records and never means one replaces another.</td>
+</tr>
+<tr>
+<td><code>supersedes</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The <code>alr_id</code> of the record this one replaces. It must be the same <code>request_id</code> and <code>agent_id</code>, and never the record's own id.</td>
+</tr>
+<tr>
+<td><code>turn_index</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The 1-based number of this record's turn within its <code>session_id</code> and <code>agent_id</code>. It is fixed when the record is written and kept by a restatement.</td>
+</tr>
+<tr>
+<td><code>turn_index_space</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>How <code>turn_index</code> was numbered. <code>eager</code> means numbered when the turn starts, and shared with session events. Never compare a <code>turn_index</code> across records of different spaces.</td>
+</tr>
+<tr>
+<td><code>parent_request_id</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The <code>request_id</code> of the work that started this work. It is a request id, never an <code>alr_id</code>.</td>
+</tr>
+<tr>
+<td><code>parent_inclusion</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>How this record's figures relate to its parent's: <code>separate</code>, <code>cost_in_parent</code>, or <code>included_in_parent</code> (see <a href="#parents-and-children">Parents and Children</a>).</td>
+</tr>
+<tr>
+<td><code>credential</code></td>
+<td>object or null</td>
+<td>No</td>
+<td>A reference to the billing credential the provider charged: named, never held. It is never the secret itself (see <a href="#credential">Credential</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>The Hermes adapter fills <code>tool_calls</code> and <code>task_class</code>. No other adapter does.</p>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it" title="Permanent link">&para;</a></h3>
+<p>The standard defines these fields. They are all optional, and <code>alr-emit</code> 0.1 never
+writes them. A reader may meet them on a line from another producer.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chain_id</code></td>
+<td>string or null</td>
+<td>The id of a multi-hop chain this work belongs to.</td>
+</tr>
+<tr>
+<td><code>conversation_id</code></td>
+<td>string or null</td>
+<td>The id of the wider conversation or thread.</td>
+</tr>
+<tr>
+<td><code>assigned_at</code></td>
+<td>string or null</td>
+<td>When the request was assigned or queued.</td>
+</tr>
+<tr>
+<td><code>notional_value_usd</code></td>
+<td>number or null</td>
+<td>The shadow price of the work: what it was worth, as distinct from what it cost. It is an estimate that someone supplies, and it is never a cost.</td>
+</tr>
+<tr>
+<td><code>billing_basis</code></td>
+<td>string or null</td>
+<td>Free text about the commercial arrangement, such as <code>api-key</code>. It is not a key to group by. Use <code>cost_basis</code> for that.</td>
+</tr>
+<tr>
+<td><code>pricing_version</code></td>
+<td>string or null</td>
+<td>An opaque reference to the price book used. Compare it for equality, and never parse it.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tokens">Tokens<a class="headerlink" href="#tokens" title="Permanent link">&para;</a></h3>
+<p>Every key is optional, and a missing key means 0, not unknown. Each is an integer of
+0 or more.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input</code></td>
+<td>Input tokens, not counting cached ones.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>Output tokens.</td>
+</tr>
+<tr>
+<td><code>cache_read</code></td>
+<td>Input tokens read from a cache.</td>
+</tr>
+<tr>
+<td><code>cache_write</code></td>
+<td>Input tokens written to a cache.</td>
+</tr>
+<tr>
+<td><code>reasoning</code></td>
+<td>Reasoning tokens. This is a breakdown of <code>output</code>. It is never added to it.</td>
+</tr>
+</tbody>
+</table>
+<p><code>input</code>, <code>cache_read</code>, and <code>cache_write</code> do not overlap, so they add up. A producer
+whose provider reports one total for the prompt subtracts the cache counts to get
+<code>input</code>.</p>
+<h3 id="tags">Tags<a class="headerlink" href="#tags" title="Permanent link">&para;</a></h3>
+<p><code>tags</code> is a list. Each tag is a string that matches <code>^[A-Za-z0-9:_.-]{1,128}$</code>.
+Tags are compared byte by byte, and case matters. The text before the first <code>:</code> is
+the tag's key.</p>
+<p>Five keys are reserved: <code>project:</code>, <code>task:</code>, <code>client:</code>, <code>cost_center:</code>, and
+<code>work_type:</code>. A record carries at most one tag for each reserved key. Any other tag
+may appear more than once. See <a href="#one-value-and-many-value-tags">One-Value and Many-Value Tags</a>.</p>
+<h3 id="credential">Credential<a class="headerlink" href="#credential" title="Permanent link">&para;</a></h3>
+<p><code>credential</code> is a reference to a credential: the key, workspace, or plan the provider
+charged. It is never the secret itself. It must not carry key material or any value
+made from it, such as a hash, a prefix, or a suffix. It must have an <code>id</code> or a
+<code>label</code>. <code>alr-emit</code> drops any member that looks like key material, with a warning,
+and writes <code>kind</code>, <code>id</code>, and <code>label</code> only from your configuration.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kind</code></td>
+<td>string or null</td>
+<td><code>api_key</code>, <code>subscription</code>, <code>workspace</code>, or <code>other</code>. <code>null</code> or missing means not stated.</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>string or null</td>
+<td>An identifier from the provider that is not secret. An id that identifies an account is opt-in only.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td>string or null</td>
+<td>A name you chose, such as <code>team-a-prod</code>. A label alone is always acceptable.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="parents-and-children">Parents and Children<a class="headerlink" href="#parents-and-children" title="Permanent link">&para;</a></h3>
+<p>Work can start other work, such as a subagent, or a turn inside a session. A child
+names its parent in <code>parent_request_id</code>, and <code>parent_inclusion</code> says how to count it.</p>
+<table>
+<thead>
+<tr>
+<th><code>parent_inclusion</code></th>
+<th>Tokens</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>separate</code></td>
+<td>Added</td>
+<td>Added</td>
+</tr>
+<tr>
+<td><code>cost_in_parent</code></td>
+<td>Added</td>
+<td>Never added. The parent's cost already includes it.</td>
+</tr>
+<tr>
+<td><code>included_in_parent</code></td>
+<td>Never added</td>
+<td>Never added</td>
+</tr>
+</tbody>
+</table>
+<p>With no <code>parent_request_id</code>, the value is ignored and the record counts as
+<code>separate</code>, so a record with no parent link never drops out of a total.</p>
+<p>A <code>cost_in_parent</code> record has a <code>cost_usd</code> of <code>null</code>. Its <code>cost_share_usd</code>, when
+known, is its share of the parent's cost. The share is only a breakdown, and the
+rest of the cost stays with the parent. <code>cost_share_usd</code> is only for a
+<code>cost_in_parent</code> record.</p>
+<p>For Claude Code, each turn's record is a <code>cost_in_parent</code> child of the session's
+record. The session's record has the session id as its <code>request_id</code> and holds the
+session's own cost.</p>
+<h3 id="example">Example<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
+<p>One turn of a Claude Code session, as the emitter wrote it when the session ended.
+It restates the turn's earlier record (<code>supersedes</code>) and now carries the turn's
+share of the session's cost.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_id"</span><span class="p">:</span><span class="s2">"2ef9147c-27ea-5395-af6b-0f8147dfa30e"</span><span class="p">,</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr/0.1"</span><span class="p">,</span><span class="nt">"request_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c:t0001"</span><span class="p">,</span><span class="nt">"agent_id"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"outcome"</span><span class="p">:</span><span class="s2">"ok"</span><span class="p">,</span><span class="nt">"emitted_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:29:25.086377+00:00"</span><span class="p">,</span><span class="nt">"finished_at"</span><span class="p">:</span><span class="s2">"2026-10-14T02:56:22.538000+00:00"</span><span class="p">,</span><span class="nt">"tokens"</span><span class="p">:{</span><span class="nt">"input"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"output"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span><span class="nt">"cache_read"</span><span class="p">:</span><span class="mi">14124</span><span class="p">,</span><span class="nt">"cache_write"</span><span class="p">:</span><span class="mi">6067</span><span class="p">},</span><span class="nt">"cost_usd"</span><span class="p">:</span><span class="kc">null</span><span class="p">,</span><span class="nt">"cost_is_partial"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"pricing_source"</span><span class="p">:</span><span class="s2">"harness_reported"</span><span class="p">,</span><span class="nt">"synthetic"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"runtime"</span><span class="p">:</span><span class="s2">"cli"</span><span class="p">,</span><span class="nt">"model"</span><span class="p">:</span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span><span class="nt">"models"</span><span class="p">:[</span><span class="s2">"claude-opus-5-5"</span><span class="p">],</span><span class="nt">"harness"</span><span class="p">:</span><span class="s2">"claude-code"</span><span class="p">,</span><span class="nt">"harness_version"</span><span class="p">:</span><span class="s2">"2.1.296"</span><span class="p">,</span><span class="nt">"started_at"</span><span class="p">:</span><span class="s2">"2026-10-14T02:56:19.767000+00:00"</span><span class="p">,</span><span class="nt">"wall_ms"</span><span class="p">:</span><span class="mi">2771</span><span class="p">,</span><span class="nt">"llm_calls"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"turns"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"tool_call_count"</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">"session_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c"</span><span class="p">,</span><span class="nt">"origin_kind"</span><span class="p">:</span><span class="s2">"human"</span><span class="p">,</span><span class="nt">"attempt"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"supersedes"</span><span class="p">:</span><span class="s2">"a24e7ebf-1c14-582e-ab94-a60799010e4b"</span><span class="p">,</span><span class="nt">"turn_index"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"parent_request_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c"</span><span class="p">,</span><span class="nt">"parent_inclusion"</span><span class="p">:</span><span class="s2">"cost_in_parent"</span><span class="p">,</span><span class="nt">"provider"</span><span class="p">:</span><span class="s2">"anthropic"</span><span class="p">,</span><span class="nt">"cost_share_usd"</span><span class="p">:</span><span class="mf">0.0628165417845475</span><span class="p">,</span><span class="nt">"cost_allocation"</span><span class="p">:</span><span class="s2">"price-weighted"</span><span class="p">,</span><span class="nt">"claude_code_usage"</span><span class="p">:{</span><span class="nt">"cache_write_5m"</span><span class="p">:</span><span class="mi">6067</span><span class="p">,</span><span class="nt">"cache_write_1h"</span><span class="p">:</span><span class="mi">0</span><span class="p">},</span><span class="nt">"turn_index_space"</span><span class="p">:</span><span class="s2">"eager"</span><span class="p">}</span>
+</code></pre></div>
+<p>The <code>claude_code_usage</code> member is an extension field (see
+<a href="#extension-fields">Extension Fields</a>).</p>
+<h2 id="grade-alr-grade01">Grade (<code>alr-grade/0.1</code>)<a class="headerlink" href="#grade-alr-grade01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> A quality grade, from 1 (worst) to 5 (best), for one request.</p>
+<p><strong>When it is written.</strong> When you run <code>alr grade</code> or <code>/alr-grade</code>. To change a grade,
+write a new one. The latest grade for a request wins.</p>
+<h3 id="written-by-alr-emit-01_1">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-grade/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>grade_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The unique id of this grade.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The request being graded.</td>
+</tr>
+<tr>
+<td><code>grade</code></td>
+<td>integer</td>
+<td>Yes</td>
+<td>The grade, 1 to 5.</td>
+</tr>
+<tr>
+<td><code>grader</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Who graded: a person or an agent.</td>
+</tr>
+<tr>
+<td><code>graded_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the grade was given.</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The reason, in free text. It may be sensitive. Remove it before you publish a record outside your organization.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_1">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_1" title="Permanent link">&para;</a></h3>
+<p>None. <code>alr-emit</code> 0.1 writes every field of this type.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-grade/0.1"</span><span class="p">,</span><span class="nt">"grade_id"</span><span class="p">:</span><span class="s2">"134c283d-77ef-4750-a6bd-5f9c57d3c096"</span><span class="p">,</span><span class="nt">"request_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c:t0001"</span><span class="p">,</span><span class="nt">"grade"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span><span class="nt">"grader"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"graded_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:29:31.976578+00:00"</span><span class="p">,</span><span class="nt">"comment"</span><span class="p">:</span><span class="s2">"regraded after review"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="tag-alr-tag01">Tag (<code>alr-tag/0.1</code>)<a class="headerlink" href="#tag-alr-tag01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> Adds or removes one tag on the records of a request, after the
+records were written.</p>
+<p><strong>When it is written.</strong> When you run <code>alr tag</code>, or <code>/alr-tag</code> in a session. A tag
+added from the shell to a whole session, or to some of its turns, writes one event
+for each request. A move writes two lines for each (see <a href="#moving-a-tag">Moving a Tag</a>).</p>
+<h3 id="written-by-alr-emit-01_2">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-tag/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>tag_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The unique id of this tag event.</td>
+</tr>
+<tr>
+<td><code>tag</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>One tag, in the same form as a record's tags. Compared byte by byte, with case.</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>string</td>
+<td>Yes</td>
+<td><code>add</code> or <code>remove</code>.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The request whose records the event applies to.</td>
+</tr>
+<tr>
+<td><code>tagged_by</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Who made the change.</td>
+</tr>
+<tr>
+<td><code>tagged_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the event was made.</td>
+</tr>
+<tr>
+<td><code>alr_id</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Limits the event to the lineage of this one record (see <a href="#how-amendments-apply">How Amendments Apply</a>). It must name a record of the same <code>request_id</code>. <code>null</code> is the same as omitted: every record of the request.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The reason, in free text. It may be sensitive.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_2">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_2" title="Permanent link">&para;</a></h3>
+<p>None. <code>alr-emit</code> 0.1 writes every field of this type.</p>
+<p>This line is the add half of a move. It carries the extension field <code>x_move</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-tag/0.1"</span><span class="p">,</span><span class="nt">"tag_id"</span><span class="p">:</span><span class="s2">"87da7ef9-d5b9-4bff-9400-06d540236a67"</span><span class="p">,</span><span class="nt">"tag"</span><span class="p">:</span><span class="s2">"task:writing"</span><span class="p">,</span><span class="nt">"action"</span><span class="p">:</span><span class="s2">"add"</span><span class="p">,</span><span class="nt">"request_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c:t0001"</span><span class="p">,</span><span class="nt">"tagged_by"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"tagged_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:29:31.376449+00:00"</span><span class="p">,</span><span class="nt">"alr_id"</span><span class="p">:</span><span class="s2">"2ef9147c-27ea-5395-af6b-0f8147dfa30e"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"the task was renamed"</span><span class="p">,</span><span class="nt">"x_move"</span><span class="p">:</span><span class="s2">"4d5fea95-fefe-497e-acb2-897bbec0745a"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="cost-correction-alr-cost01">Cost Correction (<code>alr-cost/0.1</code>)<a class="headerlink" href="#cost-correction-alr-cost01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> A corrected cost for a request, or for one record of it. For
+example, an invoice shows a figure that differs from the one the harness reported.</p>
+<p><strong>When it is written.</strong> Only by code you write. <code>alr-emit</code> reads these lines and
+applies them in its reports, but no <code>alr</code> command writes one. The package builds the
+line for you with <code>alr_emit.build_cost_correction</code>.</p>
+<h3 id="written-by-alr-emit-01_3">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-cost/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>correction_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The unique id of this correction.</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The request whose cost is corrected.</td>
+</tr>
+<tr>
+<td><code>cost_usd</code></td>
+<td>number</td>
+<td>Yes</td>
+<td>The corrected cost. It is never <code>null</code>, because a correction always knows its figure.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Why the correction was made.</td>
+</tr>
+<tr>
+<td><code>occurred_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the correction was made.</td>
+</tr>
+<tr>
+<td><code>source</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Where the figure came from.</td>
+</tr>
+<tr>
+<td><code>alr_id</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The one record, of the same <code>request_id</code>, whose cost this replaces. Without it the correction covers the request's current records written at or before <code>occurred_at</code>.</td>
+</tr>
+<tr>
+<td><code>cost_basis</code></td>
+<td>string or null</td>
+<td>No</td>
+<td><code>metered</code> or <code>api-equivalent</code>: the basis of the corrected figure. Without it, the basis of the record or records corrected.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_3">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_3" title="Permanent link">&para;</a></h3>
+<p>None. The package builds every field of this type.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-cost/0.1"</span><span class="p">,</span><span class="nt">"correction_id"</span><span class="p">:</span><span class="s2">"0e081587-c340-45ef-a072-30425dafd1f8"</span><span class="p">,</span><span class="nt">"request_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c"</span><span class="p">,</span><span class="nt">"cost_usd"</span><span class="p">:</span><span class="mf">0.17</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"the invoice shows a different figure"</span><span class="p">,</span><span class="nt">"occurred_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:30:23.591552+00:00"</span><span class="p">,</span><span class="nt">"source"</span><span class="p">:</span><span class="s2">"invoice"</span><span class="p">,</span><span class="nt">"alr_id"</span><span class="p">:</span><span class="s2">"14d73742-62df-5e2e-bd1c-c124bcde34f6"</span><span class="p">,</span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="s2">"api-equivalent"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="session-event-alr-session01">Session Event (<code>alr-session/0.1</code>)<a class="headerlink" href="#session-event-alr-session01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> A change to the state of one harness session: the tags in force,
+the <code>task_class</code>, or whether turns are metered. It does not change any record. It
+tells a reader which tags and which metering applied from which turn on, and it
+shows a gap when metering was stopped.</p>
+<p><strong>When it is written.</strong> When a command in the session changes that state, such as
+<code>/alr-tag add</code>, <code>/alr-tag move ... from-now</code>, or <code>/alr-ctl stop</code>. In 0.1.0 these
+events are kept in the session's own outbox file, <code>changes.jsonl</code> in the state
+directory, and nothing sends them on.</p>
+<h3 id="written-by-alr-emit-01_4">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_4" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-session/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>session_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The session the event belongs to. It is the <code>session_id</code> of its records.</td>
+</tr>
+<tr>
+<td><code>agent_id</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The agent whose turns the event governs. Turns are counted for each <code>session_id</code> and <code>agent_id</code>.</td>
+</tr>
+<tr>
+<td><code>harness</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The program that ran the session.</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>integer</td>
+<td>Yes</td>
+<td>The event's place in the session's events, 1 or more. With <code>session_id</code> it is the event's key.</td>
+</tr>
+<tr>
+<td><code>prev_seq</code></td>
+<td>integer or null</td>
+<td>Yes</td>
+<td>The <code>seq</code> of the event this one follows. <code>null</code> only on the first. It is less than <code>seq</code>. A <code>prev_seq</code> the reader does not hold is a gap, which is reported and not refused.</td>
+</tr>
+<tr>
+<td><code>effective_from_turn</code></td>
+<td>integer</td>
+<td>Yes</td>
+<td>The first turn, in the <code>eager</code> numbering, that the new state applies to.</td>
+</tr>
+<tr>
+<td><code>from</code></td>
+<td>object</td>
+<td>Yes</td>
+<td>The state before the change (see below).</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>object</td>
+<td>Yes</td>
+<td>The state from <code>effective_from_turn</code> on.</td>
+</tr>
+<tr>
+<td><code>cause</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>What made the change, such as <code>command</code>, <code>door_verb</code>, or <code>config</code>. A producer may add values, and a reader treats an unknown one as an unspecified cause.</td>
+</tr>
+<tr>
+<td><code>changed_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the change was made.</td>
+</tr>
+<tr>
+<td><code>changed_by</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Who made it.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The reason, in free text. It may be sensitive.</td>
+</tr>
+</tbody>
+</table>
+<p><code>alr-emit</code> 0.1 writes the <code>cause</code> values <code>command</code> and <code>config</code>. It does not write
+<code>door_verb</code>.</p>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_4">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_4" title="Permanent link">&para;</a></h3>
+<p>None. <code>alr-emit</code> 0.1 writes every field of this type.</p>
+<p><code>from</code> and <code>to</code> each hold the whole state, not a difference.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tags</code></td>
+<td>array of strings</td>
+<td>Yes</td>
+<td>Every tag in force. The same form as a record's tags, with no repeats and one value for each reserved key.</td>
+</tr>
+<tr>
+<td><code>emitting</code></td>
+<td>boolean</td>
+<td>Yes</td>
+<td>Whether the session's turns are metered.</td>
+</tr>
+<tr>
+<td><code>task_class</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The <code>task_class</code> in force. <code>null</code> or missing means none.</td>
+</tr>
+</tbody>
+</table>
+<p>This event moved a session's tags from <code>task:docs</code> to <code>task:writing</code>. The member
+<code>x_command</code> is an extension field, and so is <code>x_move</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-session/0.1"</span><span class="p">,</span><span class="nt">"session_id"</span><span class="p">:</span><span class="s2">"a166a7f5-0707-4ae9-a747-0d3556628c3c"</span><span class="p">,</span><span class="nt">"agent_id"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"harness"</span><span class="p">:</span><span class="s2">"claude-code"</span><span class="p">,</span><span class="nt">"seq"</span><span class="p">:</span><span class="mi">2</span><span class="p">,</span><span class="nt">"prev_seq"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"effective_from_turn"</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span><span class="nt">"from"</span><span class="p">:{</span><span class="nt">"tags"</span><span class="p">:[</span><span class="s2">"project:demo-app"</span><span class="p">,</span><span class="s2">"task:docs"</span><span class="p">],</span><span class="nt">"task_class"</span><span class="p">:</span><span class="s2">"interactive"</span><span class="p">,</span><span class="nt">"emitting"</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span><span class="nt">"to"</span><span class="p">:{</span><span class="nt">"tags"</span><span class="p">:[</span><span class="s2">"project:demo-app"</span><span class="p">,</span><span class="s2">"task:writing"</span><span class="p">],</span><span class="nt">"task_class"</span><span class="p">:</span><span class="s2">"interactive"</span><span class="p">,</span><span class="nt">"emitting"</span><span class="p">:</span><span class="kc">true</span><span class="p">},</span><span class="nt">"cause"</span><span class="p">:</span><span class="s2">"command"</span><span class="p">,</span><span class="nt">"changed_by"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"changed_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:29:31.385Z"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"the task was renamed"</span><span class="p">,</span><span class="nt">"x_command"</span><span class="p">:</span><span class="s2">"move task:docs task:writing"</span><span class="p">,</span><span class="nt">"x_move"</span><span class="p">:</span><span class="s2">"4d5fea95-fefe-497e-acb2-897bbec0745a"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="plan-alr-plan01">Plan (<code>alr-plan/0.1</code>)<a class="headerlink" href="#plan-alr-plan01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> The budget for one project in one cost basis, task by task. A
+plan is what a reader compares the records' costs against. Earned value (EV, PV,
+CPI, and SPI) is worked out by readers from plans, acceptances, and records. It is
+never stored in a plan.</p>
+<p><strong>When it is written.</strong> When you run <code>alr plan new</code> (version 1) or <code>alr plan
+revise</code> (the next version). A new version replaces earlier ones from its
+<code>issued_at</code>, and the earlier versions are kept.</p>
+<p>A plan is identified by <code>project</code>, <code>cost_basis</code>, and <code>plan_version</code>.</p>
+<h3 id="written-by-alr-emit-01_5">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_5" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-plan/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The value of the <code>project:</code> tag the plan covers, without the key. 1 to 120 characters from <code>A-Za-z0-9:_.-</code>.</td>
+</tr>
+<tr>
+<td><code>cost_basis</code></td>
+<td>string</td>
+<td>Yes</td>
+<td><code>metered</code> or <code>api-equivalent</code>: the basis the budget is stated in. Never <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>plan_version</code></td>
+<td>integer</td>
+<td>Yes</td>
+<td>The version, 1 or more. Versions are ordered by this number, never by <code>issued_at</code>.</td>
+</tr>
+<tr>
+<td><code>issued_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When this version was issued.</td>
+</tr>
+<tr>
+<td><code>issued_by</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Who issued it.</td>
+</tr>
+<tr>
+<td><code>tasks</code></td>
+<td>array</td>
+<td>Yes</td>
+<td>The plan's tasks, at least one. The budget at completion is the sum of their <code>budget_usd</code>.</td>
+</tr>
+<tr>
+<td><code>dropped_tasks</code></td>
+<td>array or null</td>
+<td>No</td>
+<td>Tasks of the previous version that this version no longer holds.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Why this version was issued. It may be sensitive.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_5">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_5" title="Permanent link">&para;</a></h3>
+<p>None. <code>alr-emit</code> 0.1 writes every field of this type.</p>
+<p>Version 1 has no <code>change</code> on any task and no <code>dropped_tasks</code>.</p>
+<h3 id="task">Task<a class="headerlink" href="#task" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The value of the task's <code>task:</code> tag, without the key. 1 to 123 characters from <code>A-Za-z0-9:_.-</code>. No two tasks of a plan share one.</td>
+</tr>
+<tr>
+<td><code>budget_usd</code></td>
+<td>number</td>
+<td>Yes</td>
+<td>The task's budget in the plan's cost basis, 0 or more.</td>
+</tr>
+<tr>
+<td><code>planned_start</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The planned start: a full date such as <code>2026-10-13</code>, or a date-time with an offset. A full date covers its whole UTC day.</td>
+</tr>
+<tr>
+<td><code>planned_finish</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>The planned finish, in the same forms. It is not before <code>planned_start</code>.</td>
+</tr>
+<tr>
+<td><code>human_baseline</code></td>
+<td>array or null</td>
+<td>No</td>
+<td>What the task would cost if people did it, one item for each role (see below). Its value is the sum of <code>hours</code> times <code>rate_usd</code>. An empty list says the task has no human effort of its own, with a value of 0. A missing or <code>null</code> baseline means not stated.</td>
+</tr>
+<tr>
+<td><code>baseline_method</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>How the baseline was reached: <code>estimate</code>, <code>historical</code>, <code>quote</code>, or <code>measured</code>. It is required whenever <code>human_baseline</code> is present.</td>
+</tr>
+<tr>
+<td><code>baseline_note</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Free text about the baseline. It is required, and not blank, when <code>human_baseline</code> is an empty list. It may be sensitive.</td>
+</tr>
+<tr>
+<td><code>change</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Why the task differs from the previous version: <code>scope</code>, <code>re_estimate</code>, <code>basis</code>, or <code>schedule</code>. <code>schedule</code> means no money moved.</td>
+</tr>
+</tbody>
+</table>
+<p><code>planned_start</code> and <code>planned_finish</code> go together: give both or neither.</p>
+<p><code>alr-emit</code> also writes three extension fields on a task when the plan gives them:
+<code>client</code>, <code>cost_center</code>, and <code>work_type</code>. Each holds the value of the matching tag,
+without the key (see <a href="#extension-fields">Extension Fields</a>).</p>
+<p>Each item of <code>human_baseline</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>role</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The role, in your own words. It may be sensitive.</td>
+</tr>
+<tr>
+<td><code>hours</code></td>
+<td>number</td>
+<td>Yes</td>
+<td>The hours this role would take, 0 or more.</td>
+</tr>
+<tr>
+<td><code>rate_usd</code></td>
+<td>number</td>
+<td>Yes</td>
+<td>The hourly rate for the role in US dollars, 0 or more.</td>
+</tr>
+</tbody>
+</table>
+<p>Each item of <code>dropped_tasks</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The dropped task.</td>
+</tr>
+<tr>
+<td><code>change</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Why it was dropped: <code>scope</code>, <code>re_estimate</code>, or <code>basis</code>. Never <code>schedule</code>, because dropping a task moves money.</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-plan/0.1"</span><span class="p">,</span><span class="nt">"project"</span><span class="p">:</span><span class="s2">"demo-app"</span><span class="p">,</span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="s2">"api-equivalent"</span><span class="p">,</span><span class="nt">"plan_version"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"issued_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:30:08Z"</span><span class="p">,</span><span class="nt">"issued_by"</span><span class="p">:</span><span class="s2">"demo-dev"</span><span class="p">,</span><span class="nt">"tasks"</span><span class="p">:[{</span><span class="nt">"task"</span><span class="p">:</span><span class="s2">"docs"</span><span class="p">,</span><span class="nt">"budget_usd"</span><span class="p">:</span><span class="mf">2.00</span><span class="p">,</span><span class="nt">"planned_start"</span><span class="p">:</span><span class="s2">"2026-10-13"</span><span class="p">,</span><span class="nt">"planned_finish"</span><span class="p">:</span><span class="s2">"2026-10-16"</span><span class="p">,</span><span class="nt">"human_baseline"</span><span class="p">:[{</span><span class="nt">"role"</span><span class="p">:</span><span class="s2">"technical writer"</span><span class="p">,</span><span class="nt">"hours"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nt">"rate_usd"</span><span class="p">:</span><span class="mi">90</span><span class="p">}],</span><span class="nt">"baseline_method"</span><span class="p">:</span><span class="s2">"estimate"</span><span class="p">,</span><span class="nt">"baseline_note"</span><span class="p">:</span><span class="s2">"four hours of writing at the usual rate"</span><span class="p">},{</span><span class="nt">"task"</span><span class="p">:</span><span class="s2">"review"</span><span class="p">,</span><span class="nt">"budget_usd"</span><span class="p">:</span><span class="mf">1.00</span><span class="p">,</span><span class="nt">"planned_start"</span><span class="p">:</span><span class="s2">"2026-10-14"</span><span class="p">,</span><span class="nt">"planned_finish"</span><span class="p">:</span><span class="s2">"2026-10-15"</span><span class="p">,</span><span class="nt">"human_baseline"</span><span class="p">:[],</span><span class="nt">"baseline_method"</span><span class="p">:</span><span class="s2">"estimate"</span><span class="p">,</span><span class="nt">"baseline_note"</span><span class="p">:</span><span class="s2">"the reviewer's time is counted in the docs task"</span><span class="p">}],</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"first plan"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="acceptance-alr-acceptance01">Acceptance (<code>alr-acceptance/0.1</code>)<a class="headerlink" href="#acceptance-alr-acceptance01" title="Permanent link">&para;</a></h2>
+<p><strong>What it is for.</strong> Says that a task of a project is accepted, or that an earlier
+acceptance is withdrawn. A reader counts a task's human baseline only once the task
+is accepted.</p>
+<p><strong>When it is written.</strong> When you run <code>alr accept</code>, or <code>alr accept --withdraw</code>.</p>
+<p>A task's acceptances are identified by <code>project</code>, <code>task</code>, and <code>seq</code>. The one with
+the greatest <code>seq</code> decides the task's state, not the one with the latest
+<code>accepted_at</code>.</p>
+<h3 id="written-by-alr-emit-01_6">Written by alr-emit 0.1<a class="headerlink" href="#written-by-alr-emit-01_6" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr_schema</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Always <code>alr-acceptance/0.1</code>.</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The value of the <code>project:</code> tag, without the key, as in the plan.</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>The value of the <code>task:</code> tag, without the key, as in the plan.</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>integer</td>
+<td>Yes</td>
+<td>The place in the acceptances of this project and task, 1 or more.</td>
+</tr>
+<tr>
+<td><code>accepted_at</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>When the task was accepted or the acceptance withdrawn.</td>
+</tr>
+<tr>
+<td><code>accepted_by</code></td>
+<td>string</td>
+<td>Yes</td>
+<td>Who accepted. It should differ from whoever did the work.</td>
+</tr>
+<tr>
+<td><code>withdrawn</code></td>
+<td>boolean</td>
+<td>Yes</td>
+<td><code>false</code> for an acceptance. <code>true</code> for a withdrawal, after which the task is no longer accepted.</td>
+</tr>
+<tr>
+<td><code>grade</code></td>
+<td>integer or null</td>
+<td>No</td>
+<td>The accepting person's grade for the task, 1 to 5. It is a grade of the task, not of any request. It is <code>null</code> or missing on a withdrawal.</td>
+</tr>
+<tr>
+<td><code>evidence</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Where the accepted work can be found or checked, such as a link or a commit. It may be sensitive.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string or null</td>
+<td>No</td>
+<td>Why the task was accepted or withdrawn. It may be sensitive.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="defined-by-the-standard-alr-emit-01-does-not-write-it_6">Defined by the Standard; alr-emit 0.1 Does Not Write It<a class="headerlink" href="#defined-by-the-standard-alr-emit-01-does-not-write-it_6" title="Permanent link">&para;</a></h3>
+<p>None. <code>alr-emit</code> 0.1 writes every field of this type.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="s2">"alr-acceptance/0.1"</span><span class="p">,</span><span class="nt">"project"</span><span class="p">:</span><span class="s2">"demo-app"</span><span class="p">,</span><span class="nt">"task"</span><span class="p">:</span><span class="s2">"docs"</span><span class="p">,</span><span class="nt">"seq"</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">"accepted_at"</span><span class="p">:</span><span class="s2">"2026-11-28T20:30:08Z"</span><span class="p">,</span><span class="nt">"accepted_by"</span><span class="p">:</span><span class="s2">"demo-reviewer"</span><span class="p">,</span><span class="nt">"withdrawn"</span><span class="p">:</span><span class="kc">false</span><span class="p">,</span><span class="nt">"grade"</span><span class="p">:</span><span class="mi">4</span><span class="p">,</span><span class="nt">"evidence"</span><span class="p">:</span><span class="s2">"commit 1a2b3c4"</span><span class="p">,</span><span class="nt">"reason"</span><span class="p">:</span><span class="s2">"reviewed and merged"</span><span class="p">}</span>
+</code></pre></div>
+<h2 id="how-amendments-apply">How Amendments Apply<a class="headerlink" href="#how-amendments-apply" title="Permanent link">&para;</a></h2>
+<p>A reader never edits a line. It reads every line, then works out the current picture
+in a fixed order.</p>
+<ol>
+<li><strong>Replace records that were restated.</strong> A record with <code>supersedes</code> replaces the
+   record it names. A link is ignored when it points at the record itself, at a
+   record of another <code>request_id</code>, at a record of another <code>agent_id</code>, or when the
+   links form a loop. Records that share a <code>request_id</code> with no link between them
+   are separate work, and they are added together. Of a chain of restatements, the
+   latest <code>emitted_at</code> is current. The records that are current are the ones the
+   steps below act on.</li>
+<li><strong>Apply tags.</strong> Start from the record's own <code>tags</code>. Then apply the tag events
+   that target it (see below).</li>
+<li><strong>Apply grades.</strong> For each request, the grade with the latest <code>graded_at</code> wins.
+   If two share a time, the greater <code>grade_id</code> wins.</li>
+<li><strong>Apply cost corrections.</strong> A correction with an <code>alr_id</code> replaces the cost of
+   that record, if it is current. A correction without one covers the request's
+   current records written at or before its <code>occurred_at</code>. The latest correction
+   wins. A correction that shares only some of its records with a later one is not
+   applied and is reported. Totals are kept for each <code>cost_basis</code>, and bases are
+   never added together. A record whose cost is inside its parent's is never
+   corrected, and a correction that names only such records is ignored and
+   reported.</li>
+</ol>
+<p>Plans, acceptances, and session events change no record and no total. Readers use
+them alongside the records.</p>
+<h3 id="which-records-a-tag-event-reaches">Which Records a Tag Event Reaches<a class="headerlink" href="#which-records-a-tag-event-reaches" title="Permanent link">&para;</a></h3>
+<ul>
+<li>With no <code>alr_id</code>, the event applies to every record of its <code>request_id</code>.</li>
+<li>With an <code>alr_id</code>, the event applies to that record's lineage: the record and every
+  record it replaces or is replaced by. This keeps a tag on a turn when the turn's
+  record is restated.</li>
+<li>An event that matches no record is kept and reported, never applied or dropped.
+  This happens when the <code>alr_id</code> is not held, names a record of another request, or
+  when no record of the <code>request_id</code> is held.</li>
+</ul>
+<h3 id="which-event-wins">Which Event Wins<a class="headerlink" href="#which-event-wins" title="Permanent link">&para;</a></h3>
+<p>Tag events decide each tag on their own. For one record and one tag, the event with
+the latest <code>tagged_at</code> wins. If two share a time, the greater <code>tag_id</code> wins, compared
+byte by byte. An <code>add</code> that wins puts the tag on the record, and a <code>remove</code> that wins
+takes it off. Tags the events never name stay as the record had them.</p>
+<h3 id="one-value-and-many-value-tags">One-Value and Many-Value Tags<a class="headerlink" href="#one-value-and-many-value-tags" title="Permanent link">&para;</a></h3>
+<p>A reserved key (<code>project:</code>, <code>task:</code>, <code>client:</code>, <code>cost_center:</code>, <code>work_type:</code>) holds
+one value for a record. An <code>add</code> of a reserved-key tag also removes every other tag
+with that key, so adding <code>task:writing</code> replaces <code>task:docs</code>. A tag with any other
+key, or with no key, is many-value: adding it keeps the others, and only a <code>remove</code>
+takes it away.</p>
+<p>Keys are compared byte by byte, so <code>Project:x</code> is an ordinary tag and not the
+reserved <code>project:</code>. If a record still ends up with two values for one reserved key,
+for example because two sources set it, the key is ambiguous. A reader reports the
+ambiguity. It does not give the record to either value and does not split it. A
+required key that is ambiguous still counts as present.</p>
+<h3 id="moving-a-tag">Moving a Tag<a class="headerlink" href="#moving-a-tag" title="Permanent link">&para;</a></h3>
+<p><code>alr tag --move OLD NEW</code> and <code>/alr-tag move</code> change a tag on turns already done.
+For each turn, the move writes two <code>alr-tag/0.1</code> lines: a <code>remove</code> of the old tag,
+then an <code>add</code> of the new one. Each names the turn's record in <code>alr_id</code>. Every line
+of one move carries the same reason and the same <code>x_move</code> id, and the lines are
+written together in one append. A move also covers the records that each turn
+started, such as a subagent's.</p>
+<p>A move keeps the key: <code>OLD</code> and <code>NEW</code> must share the text before the first <code>:</code>. It
+is all or nothing. If a turn does not carry the old tag, nothing is written. A turn
+that already carries the new tag is left alone, so moving back restores the turns
+exactly.</p>
+<p>A reader that ignores <code>x_move</code> still applies both lines and gets the same tags. The
+id only lets a tool show the two lines as one move. With <code>--from-now</code>, the move
+also writes one session event, with the same <code>x_move</code>, for the tags in force from
+the next turn.</p>
+<h2 id="extension-fields">Extension Fields<a class="headerlink" href="#extension-fields" title="Permanent link">&para;</a></h2>
+<p>Every schema is open: <code>additionalProperties</code> is <code>true</code> in all of them. A producer
+may add fields to any line at any time without changing the version, and a reader
+must ignore the fields it does not know. This holds at every version.</p>
+<p>OpenALR reserves one prefix for itself, <code>alr_</code>. A field you add should not start with
+it. <code>alr-emit</code> names most of its own extension fields with an <code>x_</code> prefix.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>On</th>
+<th>What It Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>x_move</code></td>
+<td>Tag events and session events</td>
+<td>The id shared by every line of one move.</td>
+</tr>
+<tr>
+<td><code>x_command</code></td>
+<td>Session events</td>
+<td>The command that made the change.</td>
+</tr>
+<tr>
+<td><code>x_undoes</code></td>
+<td>Session events</td>
+<td>The event an undo reverted.</td>
+</tr>
+<tr>
+<td><code>x_grok_turn_number</code></td>
+<td>Grok Build records</td>
+<td>Grok Build's own number for the turn.</td>
+</tr>
+<tr>
+<td><code>x_grok_pairing</code></td>
+<td>Grok Build records</td>
+<td>A note on a turn that could not be paired cleanly.</td>
+</tr>
+<tr>
+<td><code>x_grok_cancelled_turns</code></td>
+<td>Grok Build records</td>
+<td>The usage of cancelled turns a record carries.</td>
+</tr>
+<tr>
+<td><code>client</code>, <code>cost_center</code>, <code>work_type</code></td>
+<td>Plan tasks</td>
+<td>The value of the task's <code>client:</code>, <code>cost_center:</code>, or <code>work_type:</code> tag, without the key.</td>
+</tr>
+<tr>
+<td><code>claude_code_usage</code></td>
+<td>Claude Code records</td>
+<td>How the cache-write tokens split between the 5-minute and 1-hour caches.</td>
+</tr>
+</tbody>
+</table>
+<p>A reader may rely on the fields the schema names. It must not rely on an extension
+field being there.</p>
+<h2 id="versioning">Versioning<a class="headerlink" href="#versioning" title="Permanent link">&para;</a></h2>
+<p>Every record and amendment names its schema in <code>alr_schema</code>, such as <code>alr/0.1</code>,
+<code>alr-grade/0.1</code>, or <code>alr-cost/0.1</code>. A reader chooses the schema to check a line
+against by reading that value. It does not guess, and it does not go by the file's
+place.</p>
+<p>While OpenALR is before 1.0:</p>
+<ul>
+<li>A minor revision, such as <code>alr/0.1</code> to <code>alr/0.2</code>, may add new optional fields.</li>
+<li>A minor revision must not rename, remove, or change the type of any field,
+  required or optional.</li>
+<li>Any change that would break an existing reader must change the schema string,
+  even before 1.0. That includes renaming, removing, or retyping a field, and
+  changing whether a field is required.</li>
+<li>Unknown fields are always legal, at every version.</li>
+</ul>
+<p>The <code>alr/0.1</code> specification froze on 2026-11-06. Until 2026-12-01, only fixes to
+wording, and to how readers are told to read the format, are admitted. No new
+fields, events, enum values, or schema strings are. From 2026-12-01 on, every change
+follows the rules above, and a new optional field needs a new minor schema string,
+such as <code>alr/0.2</code>.</p>
+<h2 id="no-prompts-or-replies">No Prompts or Replies<a class="headerlink" href="#no-prompts-or-replies" title="Permanent link">&para;</a></h2>
+<p>A record never holds a prompt or a reply. It holds counts, ids, names, times, and
+figures. The fields that carry free text are the ones you write yourself: a grade's
+<code>comment</code>, a tag's or a session event's <code>reason</code>, an acceptance's <code>evidence</code>, a
+plan's <code>baseline_note</code> and role names. These may be sensitive. Check them before
+you share records outside your organization.</p>
+<h2 id="checking-a-record-file">Checking a Record File<a class="headerlink" href="#checking-a-record-file" title="Permanent link">&para;</a></h2>
+<p><code>alr check</code> lists the lines and documents the viewer could not use. To test whether
+a line is valid, check it against its JSON Schema.</p>
+<p>For the words used to describe a record's cost, see
+<a href="../../concepts/costing/">How Costs Are Computed</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20Record%20Format&amp;body=Page%3A%20https%3A//openalr.org/reference/record-format/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
 </html>

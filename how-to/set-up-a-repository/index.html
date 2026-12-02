@@ -1,0 +1,1851 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/how-to/set-up-a-repository/">
+      
+      
+        <link rel="prev" href="../grade-and-accept-work/">
+      
+      
+        <link rel="next" href="../command-examples/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>Set Up a Repository - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="Set Up a Repository - OpenALR">
+  <meta property="og:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta property="og:url" content="https://openalr.org/how-to/set-up-a-repository/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Set Up a Repository - OpenALR">
+  <meta name="twitter:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#set-up-a-repositorys-config" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Set Up a Repository
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-write-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Write the File
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-each-developer-trusts-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Each Developer Trusts the File
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-check-that-it-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Check That It Applies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-optional-route-records-from-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Optional: Route Records From the Repository
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-repository-cannot-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      What a Repository Cannot Set
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where to Go Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-write-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Write the File
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-each-developer-trusts-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Each Developer Trusts the File
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-check-that-it-applies" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Check That It Applies
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-optional-route-records-from-the-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Optional: Route Records From the Repository
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-repository-cannot-set" class="md-nav__link">
+    <span class="md-ellipsis">
+      What a Repository Cannot Set
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-to-go-next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where to Go Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="set-up-a-repositorys-config">Set Up a Repository's Config<a class="headerlink" href="#set-up-a-repositorys-config" title="Permanent link">&para;</a></h1>
+<p>A repository can carry its own OpenALR settings, so that everyone who works in it
+tags their turns the same way. This page sets that up in four steps: write the
+file, trust it, check it applies, and, if your team wants it, route records from
+it. For why the rules are drawn where they are, see
+<a href="../../concepts/configuration/">Configuration</a>.</p>
+<h2 id="1-write-the-file">1. Write the File<a class="headerlink" href="#1-write-the-file" title="Permanent link">&para;</a></h2>
+<p>Create <code>.alr/config.toml</code> at the root of the repository, the folder that holds
+<code>.git</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">-Force</span> <span class="p">.</span><span class="n">alr</span>
+<span class="n">notepad</span> <span class="p">.</span><span class="n">alr</span><span class="p">\</span><span class="n">config</span><span class="p">.</span><span class="n">toml</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="go">mkdir -p .alr</span>
+<span class="gp">$</span>EDITOR<span class="w"> </span>.alr/config.toml
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>Put in it only keys a repository may set. This sample is valid:</p>
+<div class="highlight"><pre><span></span><code><span class="n">project</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="s2">"ACME-2026-14"</span>
+<span class="n">plan_file</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="s2">"plans/acme-2026-14.xlsx"</span>
+<span class="n">default_tags</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"client:acme"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cost_center:eng-310"</span><span class="p">]</span>
+<span class="n">required_tags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"project"</span><span class="p">,</span><span class="w"> </span><span class="s2">"task"</span><span class="p">]</span>
+<span class="n">work_types</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pairing"</span><span class="p">]</span>
+<span class="n">clients</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"acme"</span><span class="p">]</span>
+<span class="n">cost_centers</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"eng-310"</span><span class="p">]</span>
+<span class="n">tag_checks</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">"warn"</span>
+<span class="n">task_class</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">"interactive"</span>
+</code></pre></div>
+<ul>
+<li><strong><code>project</code></strong> is the project's code. It is the default <code>project:</code> tag and the
+  default <code>--project</code> of <code>alr plan</code>, <code>alr ev</code>, and <code>alr accept</code>.</li>
+<li><strong><code>plan_file</code></strong> is the project's plan file. It is a path relative to the
+  repository root and never leaves it.</li>
+<li><strong><code>default_tags</code></strong> are tags every record from this repository carries. They may
+  be free tags or tags keyed <code>project:</code>, <code>task:</code>, <code>client:</code>, or <code>cost_center:</code>.</li>
+<li><strong><code>required_tags</code></strong> are tag keys every record should carry: <code>project</code>, <code>task</code>,
+  <code>client</code>, or <code>cost_center</code>. A record without one is counted and reported,
+  never dropped.</li>
+<li><strong><code>work_types</code>, <code>clients</code>, and <code>cost_centers</code></strong> add values to your lists. A
+  repository can add and never remove.</li>
+<li><strong><code>tag_checks</code></strong> is <code>warn</code> or <code>refuse</code>. A repository can raise it from <code>warn</code>
+  to <code>refuse</code> and never lower it.</li>
+<li><strong><code>task_class</code></strong> classes the work. A value the record format does not accept is
+  refused, for that key only.</li>
+</ul>
+<p>You do not need every key. Keep the file to what the whole team shares. Commit
+it like any other file:</p>
+<div class="highlight"><pre><span></span><code><span class="go">git add .alr/config.toml</span>
+<span class="go">git commit -m "Add OpenALR project config"</span>
+</code></pre></div>
+<p>Under the <code>managed</code> profile, the organization's provisioned config decides
+<code>work_types</code>, <code>clients</code>, <code>cost_centers</code>, and <code>tag_checks</code>, and the repository's
+values for them are ignored and listed.</p>
+<p>The file may also name a rates file with <code>rates_file</code> and <code>rates_sha256</code>. The
+sample leaves them out. They apply only on a developer's machine whose own
+<code>alr trust</code> record holds the file, and <code>rates_sha256</code> must be the SHA-256 of the
+rates file's bytes.</p>
+<h2 id="2-each-developer-trusts-the-file">2. Each Developer Trusts the File<a class="headerlink" href="#2-each-developer-trusts-the-file" title="Permanent link">&para;</a></h2>
+<p>A file in a cloned repository does not apply until the developer who cloned it
+says so. Under the default setting, <code>repo_settings = "ask"</code>, each developer runs
+this once, in the repository:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr trust</span>
+</code></pre></div>
+<p>The command shows the file's path and what it would set, and lists any key a
+repository may not set. Then it asks <code>Trust it (sha256 ...)? [y/N]</code>. Answer <code>y</code>.
+It records the SHA-256 of the file's bytes in a <code>[trusted_projects]</code> table in the
+developer's own user config. It never writes into the repository.</p>
+<ul>
+<li><strong>Another path.</strong> <code>alr trust PATH</code> takes the repository folder or its
+  <code>.alr/config.toml</code>. With no path, it uses the file found from the folder you
+  are in.</li>
+<li><strong>No terminal.</strong> Without a terminal the command refuses unless you add <code>--yes</code>,
+  which trusts without asking.</li>
+<li><strong>A changed file.</strong> The trust holds only while the file's bytes keep the
+  recorded SHA-256. Edit the file, or pull a change to it, and its settings stop
+  applying until the developer runs <code>alr trust</code> again. <code>alr check</code> then names the
+  keys added, removed, and changed since the trusted copy.</li>
+<li><strong>See the state.</strong> <code>alr trust --list</code> shows every trusted file with its hash,
+  the time it was trusted, and whether it is <code>trusted</code>, <code>changed</code>, or <code>missing</code>.</li>
+<li><strong>Withdraw trust.</strong> <code>alr trust --revoke PATH</code> removes the record for that
+  repository. The file's settings stop applying.</li>
+</ul>
+<p>Tell the team to run <code>alr trust</code> again after every change to the file. See
+<a href="../../for/managers/#2-give-the-team-lead-the-repository-config">Give the Team Lead the Repository Config</a>
+for who commits it.</p>
+<p>Two other values of <code>repo_settings</code> exist, and only your own user config sets
+them. <code>"trusted"</code> applies every project file without a record, though rates and
+routes still need one. <code>"off"</code> never reads a project file.</p>
+<h2 id="3-check-that-it-applies">3. Check That It Applies<a class="headerlink" href="#3-check-that-it-applies" title="Permanent link">&para;</a></h2>
+<p>Inside a harness session, list the settings:</p>
+<div class="highlight"><pre><span></span><code>/alr-ctl config
+</code></pre></div>
+<p>Each setting shows the layer it came from. A value from the file reads
+<code>repo (trusted)</code>. The listing ends with a line like
+<code>project file &lt;path&gt;: trusted</code>, and a key the file tried and was refused is listed with its reason.</p>
+<p>From a terminal, run:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr check</span>
+</code></pre></div>
+<p>For a trusted file it prints a line like this:</p>
+<div class="highlight"><pre><span></span><code>config: project file /src/web/.alr/config.toml: repo (trusted)
+</code></pre></div>
+<p>For a file that is not trusted, it prints a warning that the file is <code>untrusted</code>
+or <code>changed since it was trusted</code>, says its settings are ignored, and ends with
+<code>Use them? Run: alr trust &lt;repository&gt;</code>. A refused key is named in one warning
+line. The refused key is ignored, and the file's other keys still apply.</p>
+<h2 id="4-optional-route-records-from-the-repository">4. Optional: Route Records From the Repository<a class="headerlink" href="#4-optional-route-records-from-the-repository" title="Permanent link">&para;</a></h2>
+<p>By default, a repository cannot say where your records go. A team that has no
+central provisioning can let the repository supply <code>log_dir</code>, <code>transmit</code>, or
+<code>destination</code>, but only where each developer's own user config says so, in a
+<code>[routing]</code> table:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[routing]</span>
+<span class="n">transmit</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s2">"from_project_file"</span>
+<span class="n">destination</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"from_project_file"</span>
+<span class="n">allow_destinations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"syslog+tls://*.corp.example:6514"</span><span class="p">]</span>
+</code></pre></div>
+<p>The repository's own <code>.alr/config.toml</code> then sets <code>transmit</code> and <code>destination</code>.
+These limits hold:</p>
+<ul>
+<li><strong>The developer trusts the file.</strong> A route needs the developer's own <code>alr trust</code>
+  record. <code>repo_settings = "trusted"</code> alone never supplies one.</li>
+<li><strong>A destination must match <code>allow_destinations</code>.</strong> An empty list allows nothing.</li>
+<li><strong>A <code>log_dir</code> must be absolute.</strong> It must match <code>allow_log_dirs</code> and never be
+  inside the repository.</li>
+</ul>
+<p><code>alr trust</code> lists the routes a file would take before you trust it. Everything
+else about routing is on the concept page, under
+<a href="../../concepts/configuration/#routing-from-a-project">Routing from a Project</a>.</p>
+<h2 id="what-a-repository-cannot-set">What a Repository Cannot Set<a class="headerlink" href="#what-a-repository-cannot-set" title="Permanent link">&para;</a></h2>
+<p>A repository's file cannot set any key outside the list in step 1. These are the
+ones that matter most:</p>
+<ul>
+<li><strong>Who paid.</strong> <code>provider</code> and the <code>credential_*</code> keys.</li>
+<li><strong>The profile and the trust rule.</strong> <code>profile</code> and <code>repo_settings</code>.</li>
+<li><strong>Prices.</strong> <code>price_book_keys</code>, <code>local_rates</code>, and <code>project_rates_paid</code>.</li>
+<li><strong>The record file's mode.</strong> <code>record_file_mode</code>.</li>
+<li><strong>Names.</strong> The names shown for projects, clients, and cost centers come from
+  your own <code>[projects]</code> table and CSV files.</li>
+<li><strong>Where records go.</strong> <code>log_dir</code>, <code>transmit</code>, and <code>destination</code>, except as step 4
+  allows.</li>
+</ul>
+<p>A refused key does not turn off the rest of the file. It is ignored, your own
+value stays in force, and the attempt is listed in <code>alr check</code> and
+<code>/alr-ctl config</code>.</p>
+<h2 id="where-to-go-next">Where to Go Next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../../concepts/configuration/">Configuration</a> explains the layers and why the
+  line is drawn where it is.</li>
+<li><a href="../../reference/generated/config-keys/">Configuration Keys</a> lists every key.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20Set%20Up%20a%20Repository&amp;body=Page%3A%20https%3A//openalr.org/how-to/set-up-a-repository/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

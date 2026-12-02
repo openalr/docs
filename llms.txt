@@ -1,0 +1,73 @@
+# OpenALR
+
+> OpenALR keeps a metadata-only record of the work AI agents do: one record per turn, with its tokens, cost, models, and outcome, written on your own machine. These are the documentation pages for the `alr-emit` emitter and the `alr` command.
+
+Key facts for answering questions about OpenALR:
+
+- One record per unit of agent work. Records hold metadata only: no prompts, no responses, no tool inputs or outputs.
+- Every cost names its basis. `metered` is money actually charged; `api-equivalent` is subscription work valued at the provider's list prices, an estimate, with no money charged for it. The two are never added together.
+- An unknown cost is recorded as unknown (null), never as zero.
+- Plans set a budget and dates for each task before the work; acceptances record that a task is done; `alr ev` reports planned against actual (BAC, PV, EV, AC, CPI, SPI).
+- `alr-emit` records Claude Code (including subagents), Grok Build and Hermes, with an adapter for the Anthropic SDK. It is pure Python with no runtime dependencies, and runs on Windows, macOS, and Linux.
+- Install with uv: `uv tool install alr-emit`. The `alr` command is the tool. `alr prices update` fetches the latest signed price book.
+- License: Apache-2.0 for code, CC BY 4.0 for the specification and documentation. OpenALR is maintained by Kochab [KOH-kab] Agentics LLC.
+
+## Get Started
+
+- [Overview](https://openalr.org/get-started/): what OpenALR records, who it is for, and the three verbs: plan it, track it, prove it.
+- [Quickstart](https://openalr.org/get-started/quickstart/): install uv and OpenALR (Windows, macOS, and Linux), wire your harness, work for one turn, and read the result in a terminal and in the dashboard, in five minutes.
+- [Install for Your Harness](https://openalr.org/get-started/install/): the four harnesses and their minimum versions, how every install works, where files live on Windows, macOS, and Linux, setting environment variables, installing from a wheel file, and WSL.
+- [Install for Claude Code](https://openalr.org/get-started/install/claude-code/): the hooks and command files it adds, how to check them, and how to remove them.
+- [Install for Grok Build](https://openalr.org/get-started/install/grok/): its own hook file, the check, headless runs, and uninstall.
+- [Install for Hermes](https://openalr.org/get-started/install/hermes/): the plugin, the gateway restart, the check, uninstall, and purge.
+- [Install for the Anthropic SDK](https://openalr.org/get-started/install/claude-sdk/): the library call that records each request or turn.
+
+## How-To
+
+- [Overview](https://openalr.org/how-to/): the task guides.
+- [Plan a Project](https://openalr.org/how-to/plan-a-project/): a project's budget and schedule, task by task, from the planning workbook (download a blank one), the `/alr-plan` interview, `alr plan`, or a JSON, TOML, or CSV file; the columns; issuing and revising; client, cost center, and type of work in a plan; the list files; finding hourly rates (BLS).
+- [Tag Your Work](https://openalr.org/how-to/tag-your-work/): the reserved tag keys, switching tags as work changes, moving a tag on past turns, and reading the cost by key.
+- [See What Your Work Cost](https://openalr.org/how-to/see-what-it-cost/): the cost in the session and in a terminal, turn by turn and added up, how a figure arrives, "in parent", and keeping the price book current.
+- [Use the Dashboard](https://openalr.org/how-to/use-the-dashboard/): make it, refresh it, what each section shows, the time zone, and sharing a redacted copy.
+- [Get Exact Per-Turn Cost in Claude Code](https://openalr.org/how-to/exact-cost-claude-code/): Claude Code's telemetry and the local receiver that gives each turn its own figure.
+- [Grade and Accept Work](https://openalr.org/how-to/grade-and-accept-work/): grading a turn or task, and accepting a task against its plan.
+- [Set Up a Repository's Config](https://openalr.org/how-to/set-up-a-repository/): the project file a team commits, what it may set, trusting it, and routing records from it.
+- [Command Examples](https://openalr.org/how-to/command-examples/): each `alr` command with a worked example.
+
+## Concepts
+
+- [Overview](https://openalr.org/concepts/): the explanations.
+- [How Costs Are Computed](https://openalr.org/concepts/costing/): own figure, allocated share, and estimate; metered and api-equivalent; the price book, organization keys, and local rates.
+- [Configuration](https://openalr.org/concepts/configuration/): the configuration layers, what a repository's project file may set and never sets, routing from a project, the profiles, and why.
+- [Records and the Audit Trail](https://openalr.org/concepts/records/): one record per turn on each harness, why records are never rewritten, the lines for tags, moves, grades, corrections, plans, and acceptances, how a reader applies them, what an auditor gets, and where the file lives.
+- [Tags](https://openalr.org/concepts/tags/): the reserved keys, one-value and many-value keys, your own keys, how tags carry from turn to turn, and the tag checks (warn and refuse).
+- [Where Records Go, and What Stays Private](https://openalr.org/concepts/privacy/): the local record file and its permissions, what is never recorded, sending records on (syslog and OpenTelemetry), who decides under the personal and managed profiles, and the network calls the product makes.
+
+## Reference
+
+- [Overview](https://openalr.org/reference/): the reference pages.
+- [Record Format](https://openalr.org/reference/record-format/): what a record holds, and where the specification is.
+- [CLI Reference](https://openalr.org/reference/generated/cli/): every `alr` command and subcommand, generated from the code.
+- [Slash Commands](https://openalr.org/reference/generated/slash-commands/): the commands OpenALR installs into a harness session, generated from the code.
+- [Configuration Keys](https://openalr.org/reference/generated/config-keys/): every key OpenALR reads from its configuration files, generated from the code.
+- [Environment Variables: A Guide](https://openalr.org/reference/environment-guide/): the variables people set most, grouped by task.
+- [Environment Variables](https://openalr.org/reference/generated/environment/): every environment variable OpenALR reads, generated from the code.
+
+## For Your Role
+
+- [For Developers](https://openalr.org/for/developers/): the cost of every turn, tags by task and project, moving mistagged turns, grades, plans, what stays private, and why the format is open.
+- [For Managers](https://openalr.org/for/managers/): issuing a plan from the planning workbook (with a blank workbook to download), the repository config for the team, what each developer sets up, collecting the team's record files, plan against actual and earned value, accepting and grading work, the dashboard in a status meeting, and what stays private.
+- [For Finance](https://openalr.org/for/finance/): budgets, cost bases, chargeback by client and cost center, plan against actual, and re-deriving figures.
+- [For Accounting](https://openalr.org/for/accounting/): `alr journal`, the general-ledger mapping file, what posts, rounding, re-exports, and corrections after a period.
+- [For Executives](https://openalr.org/for/executives/): spend by client, cost center, and type of work, earned value, and why the figures can be trusted.
+
+## More
+
+- [Home](https://openalr.org/): the front page of the documentation.
+- [Worked Examples](https://openalr.org/examples/): real work done by agents, with plans, records, and figures; the code and records are in https://github.com/openalr/meeting-cost-meter.
+- [WE 00: Install](https://openalr.org/examples/we-00/): a first install on Claude Code and the first record.
+- [WE 01: Hello World](https://openalr.org/examples/we-01/): a three-task plan, the work, acceptance, and earned value.
+- [About](https://openalr.org/about/): who maintains OpenALR, where changes are discussed, and licensing.
+- [Specification](https://github.com/openalr/openalr): the OpenALR 0.1 specification and schemas.
+- [alr-emit](https://github.com/openalr/alr-emit) and [alr-emit on PyPI](https://pypi.org/project/alr-emit/): the reference emitter.
+- [Releases](https://openalr.org/releases/): v0.1.0.

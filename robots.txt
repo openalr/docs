@@ -1,0 +1,8 @@
+# openalr.org
+# Search engines and AI search and answer crawlers: allowed.
+User-agent: *
+Allow: /
+
+# AI training crawlers are allowed deliberately; do not add blocks.
+
+Sitemap: https://openalr.org/sitemap.xml

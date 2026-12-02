@@ -1,84 +1,2041 @@
+
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenALR</title>
-<meta name="description" content="OpenALR is an open format for Agent Labor Records. The documentation site opens on Tuesday, December 1, 2026.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/openalr-logo.svg" type="image/svg+xml">
-<style>
-  :root {
-    --orange: #FF6200;
-    --orange-dark: #CC4E00;
-    --bg: #FFFFFF;
-    --fg: #1F2328;
-    --muted: #59636E;
-    --rule: #E5E7EB;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1E2129;
-      --fg: #E6E8EB;
-      --muted: #A3ABB5;
-      --rule: #343944;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  header { height: 0.5rem; background: var(--orange); }
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 4rem 1rem 3rem;
-    text-align: center;
-  }
-  main img { width: 9rem; height: auto; }
-  h1 { font-size: 2.4rem; margin: 1.25rem 0 0.5rem; letter-spacing: -0.01em; }
-  .pitch { font-size: 1.2rem; font-weight: 600; margin: 0 0 1.5rem; }
-  .about { color: var(--muted); text-align: left; margin: 0 0 2rem; }
-  .soon {
-    display: inline-block;
-    border: 2px solid var(--orange);
-    color: var(--fg);
-    border-radius: 999px;
-    padding: 0.5rem 1.4rem;
-    font-weight: 600;
-  }
-  footer a { color: inherit; }
-  footer {
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 0.85rem;
-    text-align: center;
-    padding: 1rem;
-  }
-  @media (max-width: 30em) {
-    main { padding-top: 2.5rem; }
-    h1 { font-size: 2rem; }
-  }
-</style>
-</head>
-<body>
-<header></header>
-<main>
-  <img src="/openalr-logo.svg" alt="OpenALR logo">
-  <h1>OpenALR</h1>
-  <p class="pitch">A record of the work your AI agents do, in the terms your accountants and managers already use.</p>
-  <p class="about">OpenALR is an open format for Agent Labor Records: one small record for every turn an agent takes, holding the tokens, the cost, the models, and the outcome, tagged with the project, task, client, cost center, and type of work it was for. The records stay on your machine, in a file you own, unless you send them to a destination you choose; they never hold a prompt or a reply.</p>
-  <p class="soon">The documentation site opens here on Tuesday, December 1, 2026.</p>
-</main>
-<footer>OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> &middot; &copy; 2026 Kochab Agentics LLC</footer>
-</body>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/concepts/costing/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>How Costs Are Computed - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="How Costs Are Computed - OpenALR">
+  <meta property="og:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta property="og:url" content="https://openalr.org/concepts/costing/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Costs Are Computed - OpenALR">
+  <meta name="twitter:description" content="OpenALR records the work your AI agents do: what each turn cost, what it was for, and whether it was accepted. An open format; records stay local.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-costs-are-computed" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How Costs Are Computed
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-separate-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Two Separate Questions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-these-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why These Words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-session-total-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Session Total (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-task-without-telemetry-allocated-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per Task Without Telemetry (Allocated Share)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-task-with-telemetry-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per Task With Telemetry (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grok-build-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grok Build (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hermes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hermes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-remainder-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Remainder Row
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-session-per-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      One Session per Task
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-price-book-an-estimate-not-a-bill" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Price Book (an Estimate, Not a Bill)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organization-price-books" class="md-nav__link">
+    <span class="md-ellipsis">
+      Organization Price Books
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-rates-your-own-rates-shown-as-a-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local Rates (Your Own Rates, Shown as a View)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      Planned Value
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#two-separate-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Two Separate Questions
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-these-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why These Words
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-session-total-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Session Total (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-task-without-telemetry-allocated-share" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per Task Without Telemetry (Allocated Share)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-task-with-telemetry-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Per Task With Telemetry (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grok-build-own-figure" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grok Build (Own Figure)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hermes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Hermes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-remainder-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Remainder Row
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-session-per-task" class="md-nav__link">
+    <span class="md-ellipsis">
+      One Session per Task
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-price-book-an-estimate-not-a-bill" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Price Book (an Estimate, Not a Bill)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#organization-price-books" class="md-nav__link">
+    <span class="md-ellipsis">
+      Organization Price Books
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-rates-your-own-rates-shown-as-a-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      Local Rates (Your Own Rates, Shown as a View)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#planned-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      Planned Value
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="how-costs-are-computed">How Costs Are Computed<a class="headerlink" href="#how-costs-are-computed" title="Permanent link">&para;</a></h1>
+<p>OpenALR records cost; it does not invent it. Every dollar figure below is either
+a cost the harness itself reported, a share of such a cost, or an estimate from
+the price book, and each record says which.</p>
+<h2 id="two-separate-questions">Two Separate Questions<a class="headerlink" href="#two-separate-questions" title="Permanent link">&para;</a></h2>
+<p>Every cost figure answers two questions, and OpenALR keeps the answers apart.</p>
+<p><strong>How was the figure obtained?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Own figure</strong></td>
+<td>The figure belongs to that unit itself: a session's own total, a task built from its own turns' costs (Claude Code with telemetry or Grok Build), or a task that had a session to itself.</td>
+</tr>
+<tr>
+<td><strong>Allocated share</strong></td>
+<td>The figure was split out of a larger total, in proportion to tokens.</td>
+</tr>
+<tr>
+<td><strong>Estimate</strong></td>
+<td>No cost was reported, so OpenALR priced the tokens from the price book.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What kind of dollars?</strong> This is the record's <code>cost_basis</code> field:</p>
+<table>
+<thead>
+<tr>
+<th><code>cost_basis</code></th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metered</code></td>
+<td>Money charged for the work, for example on an API key.</td>
+</tr>
+<tr>
+<td><code>api-equivalent</code></td>
+<td>What the work would have cost at API list prices, for example on a subscription, where no money changes hands per call.</td>
+</tr>
+</tbody>
+</table>
+<p>A figure is described with both: "own figure, metered" or "own figure,
+api-equivalent". OpenALR never adds figures of different bases together.</p>
+<p><strong>Measured does not mean "your bill".</strong> The token counts are measured. The
+dollars are the harness's own figure, or OpenALR's estimate at list price, and
+neither knows your discounts, credits, batch pricing, or contract terms.</p>
+<h2 id="why-these-words">Why These Words<a class="headerlink" href="#why-these-words" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Two axes, two vocabularies.</strong> How a figure was obtained and what kind of
+  dollars it is are different questions. Using one word for both would make a
+  figure read one way in the prose and another way in the record.</li>
+<li><strong>Not "metered" for session totals.</strong> <code>metered</code> is already the <code>cost_basis</code>
+  word for money actually charged. A subscription session would have read
+  "metered" in the prose and <code>cost_basis: api-equivalent</code> in the record.</li>
+<li><strong>Not "reported".</strong> It reads as second-hand, as if someone had sent a bill, and
+  it describes where a number came from rather than what it covers.</li>
+<li><strong>Not "measured" for dollars.</strong> Only the token counts are measured. A dollar
+  figure is the harness's own figure or OpenALR's estimate, and "measured" would
+  read as if it were your bill.</li>
+<li><strong>"Own figure" pairs cleanly with the basis.</strong> "Own figure, api-equivalent"
+  and "own figure, metered" each say exactly what the figure is.</li>
+<li><strong>The caveat sits beside the word.</strong> Measured tokens priced at list price are
+  still not an invoice; this page and OpenALR's output say so wherever the word
+  appears.</li>
+</ul>
+<h2 id="the-session-total-own-figure">The Session Total (Own Figure)<a class="headerlink" href="#the-session-total-own-figure" title="Permanent link">&para;</a></h2>
+<p>Claude Code reports its cost once per session, when the session ends. OpenALR writes
+that figure on the session record, with <code>pricing_source: harness_reported</code>. It is
+the authority: every per-turn figure for that session is a part of it, never added
+to it. A reported <code>0.0</code> means the harness did not meter (for example subscription
+sign-in) and is recorded as unknown, not as zero.</p>
+<h2 id="per-task-without-telemetry-allocated-share">Per Task Without Telemetry (Allocated Share)<a class="headerlink" href="#per-task-without-telemetry-allocated-share" title="Permanent link">&para;</a></h2>
+<p>A task is the value of a turn's <code>task:</code> tag, set with <code>/alr-tag add task:&lt;id&gt;</code> and
+fixed when the turn starts. Without telemetry, Claude Code gives OpenALR no per-turn
+cost, so when the session ends OpenALR divides the session total over its turns in
+proportion to each turn's <strong>price-weighted tokens</strong>: each token type (input,
+output, cache-read, cache-write) at its rate in the price book in use, for the
+turn's model on the turn's UTC date. Each turn record carries its share as
+<code>cost_share_usd</code> with <code>cost_allocation: "price-weighted"</code>, and OpenALR's reports
+label such a figure an allocation.</p>
+<p>When a turn of the session has no price in that book (a model it does not list,
+say), OpenALR divides that session by <strong>raw token count</strong> instead (the tokens added
+as they are, without pricing them), marks each share
+<code>cost_allocation: "token-weighted"</code>, and says so on stderr. Raw counts give a
+turn heavy in cache reads (cheap per token) more than it cost, and a turn heavy
+in output (dear per token) less. Either way the shares add up to the session
+total, and a task's share is an allocated share, not its own priced cost. Use
+telemetry or one session per task when each task's figure must be its own.</p>
+<h2 id="per-task-with-telemetry-own-figure">Per Task With Telemetry (Own Figure)<a class="headerlink" href="#per-task-with-telemetry-own-figure" title="Permanent link">&para;</a></h2>
+<p>Run <code>alr otel start</code>. It starts a small receiver on your own machine and sets
+the four Claude Code settings that send Claude Code's cost telemetry to it;
+<code>alr otel status</code> shows them, and <code>alr otel stop</code> removes them. Restart Claude
+Code after either. Claude Code then reports a cost for every model call, and
+OpenALR gives each turn the sum of its calls: the turn's own cost, priced by Claude Code.
+Such a share carries no <code>cost_allocation</code>. A turn the telemetry missed falls back
+to an allocated share of whatever is left of the session total.</p>
+<h2 id="grok-build-own-figure">Grok Build (Own Figure)<a class="headerlink" href="#grok-build-own-figure" title="Permanent link">&para;</a></h2>
+<p>Grok Build reports a cost for each turn. OpenALR writes that cost on the turn's
+own record, so a per-task figure is the sum of its turns' own costs. Nothing is
+allocated. When Grok Build reports no cost (for example, subscription sign-in),
+the turn's cost is unknown.</p>
+<h2 id="hermes">Hermes<a class="headerlink" href="#hermes" title="Permanent link">&para;</a></h2>
+<p>Hermes reports no cost, so a Hermes record carries <code>cost_usd: null</code>, and its cost
+is unknown. Where a price book lists the model, the dashboard and <code>alr summary</code>
+show an estimate, in its own column.</p>
+<h2 id="the-remainder-row">The Remainder Row<a class="headerlink" href="#the-remainder-row" title="Permanent link">&para;</a></h2>
+<p><code>alr summary --by task</code>, <code>alr ev</code>, and the dashboard book each turn's share under
+that turn's own task. Whatever part of the session total no turn share covers is
+booked under the session record's task, or <code>(none)</code>. It is normally small: turns
+with no tokens, turns outside the reported figure, and rounding. A turn recorded
+while metering was stopped (<code>/alr-ctl stop</code>) has no record; its share is stated on
+the session record as <code>unallocated_usd</code>, so the parts still add up to the total.</p>
+<h2 id="one-session-per-task">One Session per Task<a class="headerlink" href="#one-session-per-task" title="Permanent link">&para;</a></h2>
+<p>If each task gets its own session, every task's figure is a session total, so it
+is the task's own figure and nothing is divided. This is the simplest way to get
+each task's own figure from Claude Code without telemetry.</p>
+<h2 id="the-price-book-an-estimate-not-a-bill">The Price Book (an Estimate, Not a Bill)<a class="headerlink" href="#the-price-book-an-estimate-not-a-bill" title="Permanent link">&para;</a></h2>
+<p>When a record has no reported cost, OpenALR can <strong>estimate</strong> one at read time from a
+price book: a signed document of list prices per million tokens, per model, and
+per price period. OpenALR ships one. When you run <code>alr prices update</code>, it fetches a
+newer one over HTTPS with its detached signature; a book whose signature does not
+verify is not used. If a fetch fails, <code>alr prices update</code> says so, stores nothing,
+and OpenALR keeps using the book in use: the one that ships with OpenALR, unless you stored another with
+<code>alr prices import</code>. An estimate is a list-price figure, not what you were charged:
+it ignores discounts, credits, batch pricing, and anything the price book does not
+list. OpenALR shows estimates in their own column and never adds one to a reported
+figure. The signed price books are published in the open at
+<a href="https://github.com/openalr/prices">openalr/prices</a>.</p>
+<h2 id="organization-price-books">Organization Price Books<a class="headerlink" href="#organization-price-books" title="Permanent link">&para;</a></h2>
+<p>An organization that publishes its own price book signs it with its own Ed25519
+key. To trust that key, name it in your own user config (on a managed install,
+the provisioned config):</p>
+<div class="highlight"><pre><span></span><code><span class="n">price_book_keys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"acme:&lt;the public key: 44 characters of standard padded base64&gt;"</span><span class="p">]</span>
+</code></pre></div>
+<p>Each entry is <code>NAME:KEY</code>. NAME (1 to 32 letters, digits, <code>.</code>, <code>_</code>, or <code>-</code>,
+starting with a letter or digit) is how OpenALR names the key; KEY is the raw 32-byte
+public key in standard padded base64, the form of the built-in key. The key is
+added beside the key built into this release, never in its place: a book is
+checked against the built-in key first, then against the organization key.
+<code>alr prices import</code> and <code>alr prices update</code> store a book that either key signed,
+and refuse one signed by any other key, as before.</p>
+<p>OpenALR trusts at most two price-book keys, the built-in key included, so one
+organization key fits. With two or more configured, OpenALR says so in one line that
+names each by its name and key id, and trusts none of them; the built-in key
+still verifies. A malformed entry (not <code>NAME:KEY</code>, a key that is not 44
+characters of base64 for 32 bytes, a key or a name given twice, the built-in key
+given again) is refused with its own line; <code>alr check</code>, <code>/alr-ctl config</code>, and
+<code>alr prices show</code> list it.</p>
+<p><code>price_book_keys</code> is read from your user config only. A repository's
+<code>.alr/config.toml</code> (whatever <code>repo_settings</code> says, with or without <code>alr trust</code>),
+an <code>ALR_*</code> variable, or a flag never adds a key, and each attempt is refused and
+listed: which keys decide your money figures is yours to say, never a
+repository's. A key is shown by its name and its key id, never in full. A stored
+book is checked again whenever it is read, so once you remove the key, the books
+it signed are no longer used. <code>alr prices show</code> names the key that signed the
+book in use:</p>
+<div class="highlight"><pre><span></span><code>source: stored (by alr prices update or alr prices import)
+signing key: 21fe31dfa154a261, the organization key acme from your config (key id: the first 16 hex digits of the SHA-256 of its public key's 32 raw bytes)
+</code></pre></div>
+<h2 id="local-rates-your-own-rates-shown-as-a-view">Local Rates (Your Own Rates, Shown as a View)<a class="headerlink" href="#local-rates-your-own-rates-shown-as-a-view" title="Permanent link">&para;</a></h2>
+<p>Your own rates (a negotiated rate, a discount, a model the signed book does not
+list) go in a local rates file, never signed: <code>&lt;OpenALR home&gt;/local-rates.json</code>, or
+the file the user config's <code>local_rates</code> names (an absolute path, or one that
+starts with <code>~/</code>; a relative path is refused, because it would be read from the
+directory <code>alr</code> runs in). <code>alr prices local add</code> writes it (with <code>--dry-run</code> it
+checks the entry, shows it as it would be saved, and writes nothing),
+<code>alr prices local list</code> shows it, and <code>alr prices local rm N</code> removes entry N:</p>
+<div class="highlight"><pre><span></span><code>$ alr prices local add acme-large --vendor acme --input 1 --output 4 --paid --dry-run
+would add 1. model acme-large (acme): rate input 1, output 4, cache_read none, cache_write none USD per million tokens; paid: you pay this rate
+dry run: nothing written; without --dry-run, alr writes ~/.alr-emit/local-rates.json
+entry digest: 555dd71827d5dacd868ac985cecb069b24f3c9a5025b36dfbc1c04cc30e48147 (to save exactly this entry, run the same command without --dry-run and with --confirm 555dd71827d5dacd868ac985cecb069b24f3c9a5025b36dfbc1c04cc30e48147)
+$ alr prices local add acme-large --vendor acme --input 1 --output 4 --paid --confirm 555dd71827d5dacd868ac985cecb069b24f3c9a5025b36dfbc1c04cc30e48147
+added 1. model acme-large (acme): rate input 1, output 4, cache_read none, cache_write none USD per million tokens; paid: you pay this rate
+wrote ~/.alr-emit/local-rates.json
+$ alr prices local add --provider xai --discount 10 --paid
+added 2. provider xai: discount 10% off the signed book; paid: you pay this rate
+wrote ~/.alr-emit/local-rates.json
+$ alr prices local list
+local rates file: ~/.alr-emit/local-rates.json (yours)
+  1. model acme-large (acme): rate input 1, output 4, cache_read none, cache_write none USD per million tokens; paid: you pay this rate
+  2. provider xai: discount 10% off the signed book; paid: you pay this rate
+</code></pre></div>
+<p>The examples on this page show your home folder as <code>~</code>; OpenALR itself prints the
+full path.</p>
+<p>The preview's entry digest is the SHA-256 of the entry exactly as it would be
+saved. Given <code>--confirm DIGEST</code>, the save writes only the entry with that
+digest; any other entry is refused, and nothing is written. Without
+<code>--confirm</code>, <code>alr prices local add</code> saves as it always has.</p>
+<p>In a harness, <code>/alr-prices</code>, beside <code>/alr-plan</code>, asks for one entry, shows
+OpenALR's preview (<code>alr prices local add ... --dry-run</code>) and, on your yes, saves it
+with <code>alr prices local add</code>. It runs both steps with <code>--interview</code>, and saves
+with <code>--confirm</code> and the digest from its own preview; with <code>--interview</code>, <code>alr</code>
+refuses a save that has no <code>--confirm</code>.</p>
+<p>A local rate prices only a <code>metered</code> figure (money charged), and only from an
+entry you declare you pay (<code>--paid</code>); without it the entry prices nothing. That
+figure is shown beside the list-price estimate, labeled <code>local rate</code>, with
+<code>pricing_source</code> <code>computed</code> and a <code>pricing_version</code> of
+<code>local-rates:&lt;the file's SHA-256&gt; (&lt;its file name&gt;)</code>, and it is never added to
+the estimate or to reported cost. An <code>api-equivalent</code> figure is valued at API
+list prices, so a local rate never changes it. <code>alr prices show</code> lists your
+entries beside the signed book, and <code>alr check</code> names the rates file in use and
+each entry or setting it refused.</p>
+<p>A local rate is a view: it is shown beside the list-price figure in
+<code>alr summary</code> and <code>alr turns --json</code>, it is never written into a record, and
+<code>alr journal</code> never posts it. On a subscription a local rate changes nothing:
+a subscription's figures are valued from the signed book, and a model the book
+does not list shows its cost as unknown.</p>
+<h2 id="planned-value">Planned Value<a class="headerlink" href="#planned-value" title="Permanent link">&para;</a></h2>
+<p>A task planned for one day adds its whole budget to planned value (PV) only once
+that UTC day has ended. A task over several days accrues from the start of its
+first UTC day to the end of its last. PV and SPI are <code>unavailable</code> when a task
+has no dates.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20How%20Costs%20Are%20Computed&amp;body=Page%3A%20https%3A//openalr.org/concepts/costing/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
 </html>

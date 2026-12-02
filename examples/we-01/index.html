@@ -1,0 +1,2193 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="WE 01: a three-task plan, the agent work, acceptance, and earned value for a small web app, all from real records.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/examples/we-01/">
+      
+      
+        <link rel="prev" href="../we-00/">
+      
+      
+        <link rel="next" href="../../how-to/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>WE 01: Hello World - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="WE 01: Hello World - OpenALR">
+  <meta property="og:description" content="WE 01: a three-task plan, the agent work, acceptance, and earned value for a small web app, all from real records.">
+  <meta property="og:url" content="https://openalr.org/examples/we-01/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WE 01: Hello World - OpenALR">
+  <meta name="twitter:description" content="WE 01: a three-task plan, the agent work, acceptance, and earned value for a small web app, all from real records.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hello-world-the-meeting-timer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WE 01: Hello World
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-lantern-studio-case-before-the-first-prompt-a-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Lantern Studio Case: Before the First Prompt, a Price
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youll-build-and-what-youll-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      What You'll Build and What You'll Learn
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Before You Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Build
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tag-the-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tag the Planning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-make-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Make the Plan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-task-1-the-page-and-the-timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Task 1: The Page and the Timer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-task-2-people-rate-and-the-running-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Task 2: People, Rate, and the Running Cost
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-task-3-the-summary-and-the-finish" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Task 3: The Summary and the Finish
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-accept-the-finished-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Accept the Finished Work
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-read-the-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Read the Records
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-records-said" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Records Said
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Decision
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-your-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      For Your Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-lantern-studio-case-before-the-first-prompt-a-price" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Lantern Studio Case: Before the First Prompt, a Price
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youll-build-and-what-youll-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      What You'll Build and What You'll Learn
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Before You Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Build
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-tag-the-planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Tag the Planning
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-make-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Make the Plan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-task-1-the-page-and-the-timer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Task 1: The Page and the Timer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-task-2-people-rate-and-the-running-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Task 2: People, Rate, and the Running Cost
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-task-3-the-summary-and-the-finish" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Task 3: The Summary and the Finish
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-accept-the-finished-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Accept the Finished Work
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-read-the-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Read the Records
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-records-said" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Records Said
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Decision
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-your-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      For Your Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="hello-world-the-meeting-timer">Hello World: The Meeting Timer<a class="headerlink" href="#hello-world-the-meeting-timer" title="Permanent link">&para;</a></h1>
+<p><em>What did one small piece of agent work cost, and was it worth it?</em></p>
+<p><strong>Audience:</strong> Developers and Managers, with figures for Finance and Executives.</p>
+<h2 id="the-lantern-studio-case-before-the-first-prompt-a-price">The Lantern Studio Case: Before the First Prompt, a Price<a class="headerlink" href="#the-lantern-studio-case-before-the-first-prompt-a-price" title="Permanent link">&para;</a></h2>
+<p><img class="lantern-mark lm-light" src="../../assets/lantern-studio-mark.svg" alt="Lantern Studio logo (illustrative)"><img class="lantern-mark lm-dark" src="../../assets/lantern-studio-mark-dark.svg" alt="Lantern Studio logo (illustrative)"></p>
+<p>Tom's question from the quarterly review, "Was that worth it?", is still waiting, and he has a second one. At Lantern Studio, the agent tool's bill arrives once a month as a single line. Earlier this month Tom, the owner, circled it and wrote two words in the margin: "For what?" Nobody could tell him. The money had gone into a dozen pieces of work, and the bill did not say which. Since WE 00, Sam's machine records every turn, so this time the answer can be on file.</p>
+<p>Priya, the team lead, decides the next piece of agent work will be able to answer him. She picks something small on purpose: the meeting timer from her one-line brief, "show what a meeting costs while it runs." The studio's Monday status meeting is eight people for an hour. At an average of $75 an hour that is $600, or $10 a minute, and when it runs a quarter of an hour over, nobody sees the extra $150.</p>
+<p>Sam will build it with an agent. Before the first prompt, Priya writes down what each part should cost and what it would take by hand, so that afterwards there is something to hold the bill against. The timer will show what people cost in a meeting; OpenALR will show what the agent cost building it.</p>
+<p><em>The team and its people are illustrative. The work, the commands, and the records are real.</em></p>
+<h2 id="what-youll-build-and-what-youll-learn">What You'll Build and What You'll Learn<a class="headerlink" href="#what-youll-build-and-what-youll-learn" title="Permanent link">&para;</a></h2>
+<p><strong>The meeting timer gets the live meter:</strong></p>
+<ul>
+<li>A start-and-stop button.</li>
+<li>A head count and an average hourly rate.</li>
+<li>A cost that climbs in real time while the meeting runs.</li>
+<li>A layout made for a phone, the thing already on the table in a meeting.</li>
+</ul>
+<p>It is a static page of HTML, CSS, and JavaScript: no server, no accounts, and no meeting data leaves the device.</p>
+<p><strong>OpenALR shows:</strong></p>
+<ul>
+<li>A first plan, with three tasks, a budget for each, and a by-hand estimate.</li>
+<li>Tags, which tie each turn of agent work to a task in that plan.</li>
+<li>The cost of each task, read from the records.</li>
+<li>Two kinds of grade: a quick one on a reply, and a considered one on a finished task.</li>
+<li>Acceptance, where a named person signs off on the work.</li>
+<li>The dashboard, and the comparison with doing it by hand.</li>
+</ul>
+<p>This page uses a plan but does not teach planning. WE 02 does that.</p>
+<h2 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong><a href="../we-00/"><em>WE 00: Install</em></a>, finished.</strong> OpenALR 0.1.0 is installed, Claude Code is wired, and the proof turn is on record, so <code>alr check</code> comes back clean.</p>
+</li>
+<li>
+<p><strong>Claude Code only:</strong> <code>alr otel start</code> is running before Claude Code starts (WE 00 sets it up). With it, every turn carries its own figure. Without it, each turn gets an allocated share of the session total, and the page you read will say so. Grok Build reports a cost per turn on its own. Hermes reports none, so its turns read <code>?</code>, and <code>est.</code> prices them.</p>
+</li>
+<li><strong>The project folder from WE 00</strong>, holding only the README with Priya's brief, and no <code>plan.json</code> yet. The project name used throughout is <code>meeting-cost-meter</code>.</li>
+<li><strong>The code and records</strong>, if you want to follow along: this example's snapshot is the <a href="https://github.com/openalr/meeting-cost-meter/tree/main/we-01"><code>we-01</code> folder</a> of openalr/meeting-cost-meter.</li>
+<li><strong>Three settings, made in the shell after the receiver and before Claude Code starts</strong>, as in WE 00. They name the agent, name the person, and say what kind of dollars the records hold. Make them again in every new shell.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nv">$env:ALR_EMIT_AGENT_ID</span> <span class="p">=</span> <span class="s2">"agent-sam"</span>
+<span class="nv">$env:ALR_PRINCIPAL</span> <span class="p">=</span> <span class="s2">"sam"</span>
+<span class="nv">$env:ALR_EMIT_COST_BASIS</span> <span class="p">=</span> <span class="s2">"metered"</span>
+<span class="nv">$env:ALR_GRADER</span> <span class="p">=</span> <span class="s2">"sam"</span>
+</code></pre></div>
+<p><code>$env:</code> settings last for that PowerShell window only, so start the harness from the same window.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ALR_EMIT_AGENT_ID</span><span class="o">=</span>agent-sam
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_PRINCIPAL</span><span class="o">=</span>sam
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_EMIT_COST_BASIS</span><span class="o">=</span>metered
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_GRADER</span><span class="o">=</span>sam
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>ALR_EMIT_AGENT_ID</code> is the agent's name in every record; unset, it falls back to the OS user name. <code>ALR_PRINCIPAL</code> is the person who issues and accepts plans, and <code>alr accept</code> uses it when <code>--by</code> is left out. A grade's grader is <code>ALR_GRADER</code>, else the OS user name, so Sam sets it too: without it, your own login name lands in every quick grade.</p>
+<p>The cost basis is the one that catches people. If <code>ALR_EMIT_COST_BASIS=metered</code> is not set before the harness starts, spend lands under "unstated", and <code>alr ev</code> shows AC $0.00 and "CPI n/a (no spend yet)" against a metered plan.</p>
+<p>The examples share one set of records. Sam's machine has recorded every turn since the install in WE 00, and nothing in them has been edited or removed.</p>
+<h2 id="the-build">The Build<a class="headerlink" href="#the-build" title="Permanent link">&para;</a></h2>
+<p>The work falls into three parts, which are OpenALR's three jobs: plan it (steps 1 and 2), track it (steps 3 to 5), and prove it (steps 6 and 7).</p>
+<p>Here is the plan Priya brings to the table. The by-hand column is her estimate for a web developer at $120 an hour.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>What it covers</th>
+<th>By hand</th>
+<th>By-hand cost</th>
+<th>Agent budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>layout-timer</code></td>
+<td>the page and the start/stop timer</td>
+<td>3 h</td>
+<td>$360</td>
+<td>$5.00</td>
+</tr>
+<tr>
+<td><code>rates-total</code></td>
+<td>head count, rate, running cost</td>
+<td>3 h</td>
+<td>$360</td>
+<td>$5.00</td>
+</tr>
+<tr>
+<td><code>summary-polish</code></td>
+<td>the stop summary and the finish</td>
+<td>2 h</td>
+<td>$240</td>
+<td>$4.00</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>8 h</strong></td>
+<td><strong>$960</strong></td>
+<td><strong>$14.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The by-hand method is <code>estimate</code>: a person's judgment, written down before the work, and labelled as one.</p>
+<h3 id="1-tag-the-planning">1. Tag the Planning<a class="headerlink" href="#1-tag-the-planning" title="Permanent link">&para;</a></h3>
+<p>Planning with an agent costs agent time, so it gets counted too. In a new session in the project folder:</p>
+<div class="highlight"><pre><span></span><code>/alr-tag add project:meeting-cost-meter work_type:plan
+</code></pre></div>
+<p>From here, every turn carries both tags until Sam changes them.</p>
+<h3 id="2-make-the-plan">2. Make the Plan<a class="headerlink" href="#2-make-the-plan" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/alr-plan
+</code></pre></div>
+<p>The interview asks for the project, the basis (<code>metered</code>), the three tasks, their budgets, the planned days, and the by-hand baseline. Priya sits beside Sam for this, because the numbers are hers. Here is what they answered:</p>
+<ul>
+<li>Project <code>meeting-cost-meter</code>, basis <code>metered</code>.</li>
+<li>The three tasks, with budgets of $5.00, $5.00, and $4.00.</li>
+<li>Every task planned for one day, December 1 (UTC), since planned days are UTC days.</li>
+<li>A by-hand baseline for each task: a web developer at $120 an hour for 3, 3, and 2 hours, method <code>estimate</code>.</li>
+</ul>
+<p>The last question is whether to issue the plan. A plan is issued in someone's name, and in this shell <code>ALR_PRINCIPAL</code> is <code>sam</code>, so the interview would issue it as Sam's. Sam answers for Priya instead: "Issue it, with Priya as the issuer: add --by priya." The plan is saved as <code>plan.json</code> and issued. Read it back:</p>
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>plan<span class="w"> </span>show<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr plan show --project meeting-cost-meter
+plan meeting-cost-meter (metered): version 1 (the files hold version 1), issued 2026-12-01T04:05:54Z by priya
+  task                               budget                   planned            human baseline  change
+  ---------------------------------  ------  ------------------------  ------------------------  ------
+  meeting-cost-meter:layout-timer     $5.00  2026-12-01 to 2026-12-01  $360.00 estimate, 1 role       -
+  meeting-cost-meter:rates-total      $5.00  2026-12-01 to 2026-12-01  $360.00 estimate, 1 role       -
+  meeting-cost-meter:summary-polish   $4.00  2026-12-01 to 2026-12-01  $240.00 estimate, 1 role       -
+  budget: $14.00 metered
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<p>You see each task's baseline and the budget. There is no baseline total in the output; the $960 is this page's own sum of the three.</p>
+<h3 id="3-task-1-the-page-and-the-timer">3. Task 1: The Page and the Timer<a class="headerlink" href="#3-task-1-the-page-and-the-timer" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/alr-tag add work_type:build task:meeting-cost-meter:layout-timer
+</code></pre></div>
+<p><code>work_type</code> holds one value, so <code>build</code> replaces <code>plan</code>. There is nothing to remove first.</p>
+<p>Sam asks for a mobile-first page with one large start/stop button and a clock that counts. The agent puts the button within thumb reach without being asked, and says plainly what it could not check: it had no way to test the page below 500 pixels wide. So Sam checks it himself, in a phone-size browser at 390 pixels, and finds it right. The only other thing he asks for is a commit of <code>plan.json</code>, so the plan lives in the repository beside the code.</p>
+<p><img alt="The meeting timer after task 1, at phone width: a large clock and one start/stop button." src="../img/we-01/task1-phone.png" /></p>
+<p>When a reply is worth remarking on, good or bad, Sam grades it on the spot, from 1 to 5. This one earned a 4:</p>
+<div class="highlight"><pre><span></span><code>/alr-grade 4 Clean layout, button already in thumb reach, and it said what it could not test
+</code></pre></div>
+<p>That is the first kind of grade: one person's quick view of one reply. As in WE 00, each turn's own cost figure arrives with the next turn, or when the session ends.</p>
+<h3 id="4-task-2-people-rate-and-the-running-cost">4. Task 2: People, Rate, and the Running Cost<a class="headerlink" href="#4-task-2-people-rate-and-the-running-cost" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/alr-tag add task:meeting-cost-meter:rates-total
+</code></pre></div>
+<p><code>task</code> holds one value too, so this replaces <code>layout-timer</code>. The single-valued keys are <code>project</code>, <code>task</code>, <code>client</code>, <code>cost_center</code>, <code>work_type</code>, and <code>effort</code>; other keys hold several values.</p>
+<p>Now the page takes a head count and a rate, and the cost starts to climb. The check is simple arithmetic: 8 people at $75 an hour should add $10 every minute. Sam runs it for three minutes and looks for $30.</p>
+<p><img alt="The timer after task 2: 8 people at $75 an hour, $30.00 at 03:00, and a Stop button." src="../img/we-01/task2-phone-3min.png" /></p>
+<p>The agent flagged one limit on its own: change the head count or the rate mid-meeting, and the whole meeting is recomputed at the new figures from the start. Priya notes it for later.</p>
+<p>It is easy to start a task's work before changing its tag. When a turn lands under the wrong task, move it, with a reason:</p>
+<div class="highlight"><pre><span></span><code>/alr-tag move &lt;old&gt; &lt;new&gt; turn N-M &lt;reason&gt;
+</code></pre></div>
+<h3 id="5-task-3-the-summary-and-the-finish">5. Task 3: The Summary and the Finish<a class="headerlink" href="#5-task-3-the-summary-and-the-finish" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>/alr-tag add task:meeting-cost-meter:summary-polish
+</code></pre></div>
+<p>Pressing stop now shows how long the meeting ran and what it cost, and the agent tidies the layout.</p>
+<p><img alt="The timer's stop summary after task 3: a 15-minute meeting of 8 people at $75 an hour, $150.00." src="../img/we-01/task3-summary.png" /></p>
+<h3 id="6-accept-the-finished-work">6. Accept the Finished Work<a class="headerlink" href="#6-accept-the-finished-work" title="Permanent link">&para;</a></h3>
+<p>The second kind of grade belongs to a finished task, and it is given by the person who answers for it. Priya opens the timer in a phone-size browser, runs it through a pretend standup, and accepts the first task in her own name:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">accept</span> <span class="p">-</span><span class="n">-project</span> <span class="n">meeting-cost-meter</span> <span class="p">-</span><span class="n">-task</span> <span class="n">meeting-cost-meter</span><span class="p">:</span><span class="n">layout-timer</span> <span class="p">-</span><span class="n">-grade</span> <span class="n">4</span> <span class="p">-</span><span class="n">-by</span> <span class="n">priya</span> <span class="p">-</span><span class="n">-evidence</span> <span class="s1">'&lt;where you checked it&gt;'</span> <span class="p">-</span><span class="n">-reason</span> <span class="s1">'&lt;why&gt;'</span>
+</code></pre></div>
+<p>In PowerShell, use single quotes for <code>--evidence</code> and <code>--reason</code>, and double any <code>'</code> inside the text. Double quotes would expand <code>$name</code> and <code>$(...)</code>, and a backtick escapes. Avoid <code>"</code> in the text: Windows PowerShell 5.1 and 7.0 to 7.2 lose it unless it is written <code>\"</code>.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>accept<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter<span class="w"> </span>--task<span class="w"> </span>meeting-cost-meter:layout-timer<span class="w"> </span>--grade<span class="w"> </span><span class="m">4</span><span class="w"> </span>--by<span class="w"> </span>priya<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"&lt;where you checked it&gt;"</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">"&lt;why&gt;"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p><code>--by priya</code> names her even though <code>ALR_PRINCIPAL</code> is <code>sam</code> in this window. Leave <code>--by</code> out and <code>alr accept</code> uses <code>ALR_PRINCIPAL</code>; with neither set, it exits 2 and tells you to give <code>--by</code> or set <code>ALR_PRINCIPAL</code>. It does not ask. <code>--evidence</code> says where she looked and <code>--reason</code> says why she accepted; each is capped at 1,000 characters, and a value cannot start with <code>-</code> (<code>alr</code> fails with "expected one argument"; reword it, or write <code>--reason=-x</code>). The 4 is only an example. The grade is whatever the person accepting thinks the work deserves.</p>
+<p>She accepts all three tasks. These are the commands from the take, with her evidence and her reasons:</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr accept --project meeting-cost-meter --task meeting-cost-meter:layout-timer --grade 4 --by priya --evidence "Ran it in a phone-size browser (390 px) through a pretend standup; the button is in thumb reach" --reason "Big clock, one button, works one-handed"
+accepted meeting-cost-meter:layout-timer: seq 1, by priya, grade 4, to &lt;home&gt;/records.jsonl
+sam@studio:meeting-cost-meter$ alr accept --project meeting-cost-meter --task meeting-cost-meter:rates-total --grade 5 --by priya --evidence "In a phone-size browser, 8 people at 75 dollars an hour read 30.00 at 3 minutes" --reason "The arithmetic is right and the fields can change mid-meeting"
+accepted meeting-cost-meter:rates-total: seq 1, by priya, grade 5, to &lt;home&gt;/records.jsonl
+sam@studio:meeting-cost-meter$ alr accept --project meeting-cost-meter --task meeting-cost-meter:summary-polish --grade 4 --by priya --evidence "In a phone-size browser, stopped a 15-minute standup; the summary read 150.00, 15 min, 8 people at 75" --reason "The summary is what I would show Tom"
+accepted meeting-cost-meter:summary-polish: seq 1, by priya, grade 4, to &lt;home&gt;/records.jsonl
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<h3 id="7-read-the-records">7. Read the Records<a class="headerlink" href="#7-read-the-records" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>check
+alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>task
+alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>work_type
+alr<span class="w"> </span>ev<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter
+</code></pre></div>
+<p>Then the dashboard, a set of files on your machine built from the same records:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label><label for="__tabbed_3_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">dashboard</span> <span class="p">-</span><span class="n">-out</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">alr-dashboard</span> <span class="p">-</span><span class="n">-open</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>dashboard<span class="w"> </span>--out<span class="w"> </span>~/alr-dashboard<span class="w"> </span>--open
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>One timing rule matters for <code>alr ev</code> and the dashboard. Planned days are UTC days. A one-day task adds its whole budget to planned value only after that UTC day has ended; a multi-day task accrues from the start of its first UTC day to the end of its last. Read on the planned day, the text output reads "PV $0.00" and "SPI n/a (nothing planned yet)". A task with no dates reads "PV unavailable" and "SPI unavailable". 00:00 UTC is 18:00 CST but 19:00 CDT, so in the US an evening read can still be the same UTC day. <code>--as-of</code> takes an RFC 3339 time with an offset, and the report is shown in UTC.</p>
+<h2 id="what-the-records-said">What the Records Said<a class="headerlink" href="#what-the-records-said" title="Permanent link">&para;</a></h2>
+<p>Everything below came out of one file on Sam's laptop. None of it is written in advance.</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr check
+22 records (12 current), 1 grades, 0 cost corrections, 0 tag events
+1 plan versions and 3 acceptances (1 project); they change no total
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<p>Twenty-two lines are in the file, and twelve are current: a line that was written again for the same request (as in WE 00) replaces the older one, which stays in the file. The check also counts one grade, one plan version, and three acceptances, which add to no cost total.</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr summary --by task
+task                               records  input  output  cache rd  cache wr  metered  est.
+---------------------------------  -------  -----  ------  --------  --------  -------  ----
+meeting-cost-meter:summary-polish        2     28   15.9k      890k     26.0k  $0.6532
+meeting-cost-meter:rates-total           1     22    8.5k      476k     11.7k  $0.3430
+meeting-cost-meter:layout-timer          2     30    8.0k      473k     10.1k  $0.3309
+(none)                                   7     46    5.2k      486k     21.0k  $0.3573
+---------------------------------  -------  -----  ------  --------  --------  -------  ----
+total                                   12    126   37.6k      2.3M     68.7k    $1.68
+12 current records, 12 requests.
+Reported cost is the figure on each record, kept per cost basis and never added across bases. '+' marks a lower bound (a figure in it is unknown or partial).
+est.: ESTIMATE from price book alr-prices/0.3 as of 2026-12-01 (estimate at public API list prices as of 2026-12-01; not a bill); only for records with no reported cost; never added to reported cost.
+Each record counts once, in the row of its task value: '(ambiguous)' holds records with two different values, '(none)' records with none, so the rows add up to the total.
+Split by turn shares: a turn's share of its session's cost is booked under the turn's own task value and taken off the session's, which keeps the remainder; a session with no turn shares is booked whole.
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<p>Each task row is that task's tokens and dollars, and every figure here is metered: Claude Code's own figure for each turn, not an allocated share.<sup id="fnref:read-again"><a class="footnote-ref" href="#fn:read-again">1</a></sup> The <code>(none)</code> row is real spend that belongs to none of the three tasks: the planning turns from steps 1 and 2 ($0.30), and WE 00's proof turn ($0.0571), because these examples keep one continuous set of records. Keep it out of any three-task sum.</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr summary --by work_type
+work_type  records  input  output  cache rd  cache wr  metered  est.
+---------  -------  -----  ------  --------  --------  -------  ----
+build            5     80   32.4k      1.8M     47.7k    $1.33
+plan             5     42    4.9k      449k     13.6k  $0.3002
+(none)           2      4     281     37.8k      7.4k  $0.0571
+---------  -------  -----  ------  --------  --------  -------  ----
+total           12    126   37.6k      2.3M     68.7k    $1.68
+12 current records, 12 requests.
+Reported cost is the figure on each record, kept per cost basis and never added across bases. '+' marks a lower bound (a figure in it is unknown or partial).
+est.: ESTIMATE from price book alr-prices/0.3 as of 2026-12-01 (estimate at public API list prices as of 2026-12-01; not a bill); only for records with no reported cost; never added to reported cost.
+Each record counts once, in the row of its work_type value: '(ambiguous)' holds records with two different values, '(none)' records with none, so the rows add up to the total.
+Split by turn shares: a turn's share of its session's cost is booked under the turn's own work_type value and taken off the session's, which keeps the remainder; a session with no turn shares is booked whole.
+Planned budget beside actual cost by work_type, per plan in force (AC joined to each plan's tasks by their task: tag; each basis its own plan, never added):
+  plan meeting-cost-meter (metered) version 1:
+    planned work_type  tasks  budget  actual (AC)
+    -----------------  -----  ------  -----------
+    build                  3  $14.00        $1.33
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<p>The same spend, cut by kind of work. It answers the question Ruth, the finance lead, will ask next: how much went into deciding what to build ($0.30), and how much into building it ($1.33). Here <code>(none)</code> is WE 00's proof turn, which had no <code>work_type</code> yet. The note at the bottom sets the plan's $14.00 build budget beside the $1.33 actually spent.</p>
+<p>Four lines from the record file, cut down to the fields worth reading (the plan line shows one of its three tasks):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alr/0.1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"199e0561-4f0d-4e97-a476-aa081774f182:t0008"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"agent-sam"</span><span class="p">,</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"project:meeting-cost-meter"</span><span class="p">,</span><span class="w"> </span><span class="s2">"work_type:build"</span><span class="p">,</span><span class="w"> </span><span class="s2">"task:meeting-cost-meter:rates-total"</span><span class="p">],</span><span class="w"> </span><span class="nt">"attempt"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"supersedes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6f70136e-57b3-53ea-ba36-5f6d7e4867e5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_usd"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_share_usd"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3430478</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metered"</span><span class="p">,</span><span class="w"> </span><span class="nt">"pricing_source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"harness_reported"</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alr-plan/0.1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meeting-cost-meter"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metered"</span><span class="p">,</span><span class="w"> </span><span class="nt">"plan_version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"issued_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01T04:05:54Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"issued_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"priya"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meeting-cost-meter:rates-total"</span><span class="p">,</span><span class="w"> </span><span class="nt">"budget_usd"</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"planned_start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"planned_finish"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01"</span><span class="p">,</span><span class="w"> </span><span class="nt">"human_baseline"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"web developer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate_usd"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">}],</span><span class="w"> </span><span class="nt">"baseline_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"estimate"</span><span class="p">},</span><span class="w"> </span><span class="s2">"..."</span><span class="p">]}</span>
+<span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alr-grade/0.1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"199e0561-4f0d-4e97-a476-aa081774f182:t0007"</span><span class="p">,</span><span class="w"> </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"grader"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sam"</span><span class="p">,</span><span class="w"> </span><span class="nt">"graded_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01T04:09:20.300986+00:00"</span><span class="p">,</span><span class="w"> </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Clean layout, button already in thumb reach, and it said what it could not test"</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"alr_schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alr-acceptance/0.1"</span><span class="p">,</span><span class="w"> </span><span class="nt">"project"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meeting-cost-meter"</span><span class="p">,</span><span class="w"> </span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meeting-cost-meter:rates-total"</span><span class="p">,</span><span class="w"> </span><span class="nt">"accepted_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-01T04:15:16Z"</span><span class="p">,</span><span class="w"> </span><span class="nt">"accepted_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"priya"</span><span class="p">,</span><span class="w"> </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"In a phone-size browser, 8 people at 75 dollars an hour read 30.00 at 3 minutes"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reason"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The arithmetic is right and the fields can change mid-meeting"</span><span class="p">}</span>
+</code></pre></div>
+<p>The turn record is where the join happens. Its <code>tags</code> tie that turn's cost to a task in the plan, <code>agent_id</code> says which agent did it, and <code>cost_basis</code> says what kind of dollars it carries. The plan record holds Priya's budgets and her by-hand estimate, issued in her name. The grade record carries Sam's name, because <code>ALR_GRADER</code> was set. The acceptance record says which person judged the result, and on what evidence.</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr ev --project meeting-cost-meter
+earned value as of 2026-12-01 04:15:51 UTC (SPEC section 9.3)
+plan meeting-cost-meter (metered): version 1 in force, issued 2026-12-01T04:05:54Z by priya
+  BAC $14.00  EV $14.00  AC $1.63  PV $0.00
+  CPI 8.60  SPI n/a (nothing planned yet)
+  task                               budget                   planned     PV       accepted     AC
+  ---------------------------------  ------  ------------------------  -----  -------------  -----
+  meeting-cost-meter:layout-timer     $5.00  2026-12-01 to 2026-12-01  $0.00  yes, by priya  $0.33
+  meeting-cost-meter:rates-total      $5.00  2026-12-01 to 2026-12-01  $0.00  yes, by priya  $0.34
+  meeting-cost-meter:summary-polish   $4.00  2026-12-01 to 2026-12-01  $0.00  yes, by priya  $0.65
+  AC in no task: unassigned $0.30, ambiguous $0.00
+  against version 1: EV $14.00  CPI 8.60
+  worth it: meeting-cost-meter:layout-timer: baseline $360.00 estimate beside AC $0.33
+  worth it: meeting-cost-meter:rates-total: baseline $360.00 estimate beside AC $0.34
+  worth it: meeting-cost-meter:summary-polish: baseline $240.00 estimate beside AC $0.65
+  worth it, accepted tasks: baseline $960.00 (estimate) beside AC $1.33
+in no plan (no project: tag), metered: $0.06, 2 records
+sam@studio:meeting-cost-meter$
+</code></pre></div>
+<p>Earned value in one sentence: what you got for what you planned and what you spent. Here "what you got" is the budget of each accepted task, so with all three accepted, EV is the whole $14.00. AC, the actual cost, is $1.63: the three tasks' $1.33 plus the $0.30 of planning, which is tagged to the project but to no task. WE 00's $0.06 sits in no plan at all.</p>
+<p>Two ratios come out of it:</p>
+<ul>
+<li><strong>CPI 8.60</strong> compares the work done with the money spent: $14.00 of planned work for $1.63. Above 1 means the work cost less than its budget allowed. A CPI this high says more about the budgets than about the agent: Priya set them before there was a single record to set them from, and they were generous. The next plan can be tighter, because now there is history.</li>
+<li><strong>SPI reads "n/a (nothing planned yet)"</strong> because every task was planned for December 1 UTC, and planned value counts a one-day task only after its day ends, at 6 pm Central. Read the next day, PV is $14.00, and SPI is 1.00.</li>
+</ul>
+<p>The dashboard shows the same figures:</p>
+<p><img alt="The dashboard's Earned Value group for meeting-cost-meter: BAC 14.00, EV 14.00, AC 1.63, PV 0.00, CPI 8.60, SPI n/a (nothing planned yet), and all three tasks accepted by priya." src="../img/we-01/dash-earned-value.png" /></p>
+<p><img alt="The dashboard's Breakdown grouped by task: layout-timer $0.33, rates-total $0.34, summary-polish $0.65, untagged $0.36, total $1.68, all metered." src="../img/we-01/dash-breakdown-by-task.png" /></p>
+<p><img alt="The dashboard's Quality section: one reply graded 4 of 5 ($0.04 metered); the other eleven records ungraded." src="../img/we-01/dash-quality.png" /></p>
+<p>And the line Tom wanted: the three tasks cost <strong>$1.33</strong>, metered, beside Priya's by-hand estimate of <strong>$960</strong>.</p>
+<p>Two cautions. First, the figures sit side by side and are never netted: one comes from the records, the other is Priya's estimate. A metered figure is what the tool reported being charged; an API-equivalent figure is an estimate, tokens priced at list API rates, and the two are never added together. Second, the records hold the agent's work, not Sam's. His hours prompting and checking the page are not in the file. He did not keep count, so that cost is unknown, not zero.</p>
+<h2 id="the-decision">The Decision<a class="headerlink" href="#the-decision" title="Permanent link">&para;</a></h2>
+<p>Priya now has what Tom's margin note asked for, at the size of one feature: what each task cost, the budget it was held to, a grade with a name on it, a timer she has used on her own phone, and a by-hand estimate to stand it all against.</p>
+<p>The records inform the call; they do not make it. Whether this was worth it is Priya's judgment. Her answer to Tom is short: the timer works, she has used it, and the agent work behind it cost $1.33 against a $14.00 budget and her own $960 estimate for doing it by hand, with Sam's time on top and not yet counted. She would do it again. The next feature gets a real plan, written in a spreadsheet, with budgets set from what this one actually cost.</p>
+<h2 id="for-your-role">For Your Role<a class="headerlink" href="#for-your-role" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">For Developers</p>
+<p>Tag at the start of each task, before the first prompt; it is one line. If you forget, <code>/alr-tag move</code> fixes it with a reason, so there is no need to redo work. The records are a file on your machine that you can read line by line.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Managers</p>
+<p>The budgets and the by-hand estimate were written before the work, which is what makes the result worth reading. Accept a task only after you have used the thing yourself. Your name, your evidence, and your reason go on the record; nothing is accepted for you.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Finance</p>
+<p>Every dollar figure names its basis. Charged figures and API-equivalent estimates are kept apart, and the by-hand baseline is labelled an estimate. Planning spend shows up separately in <code>--by work_type</code>, so it is not hidden inside the tasks.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Executives</p>
+<p>The bill now has lines: three tasks, each with a cost, a budget, and a person who signed off on it. "Worth it" is still a judgment, made by someone you can ask. It is now made with figures in front of them.</p>
+</div>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>This plan came from a short interview and never changed. Real plans do. In <em>WE 02: Plan It</em> (coming December 8), the timer gets rates by role, a declared purpose for the meeting, and an agenda whose items turn red when they run over. Priya writes that plan in a spreadsheet. Midweek the feature grows, with sidebar notes for when talk leaves the agenda, and she revises the plan with a reason while the first version stays on file.</p>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:read-again">
+<p>This summary and the next were read again later on December 1, from the same records, after the December 1 price book was published, so they name the <code>alr-prices/0.3 as of 2026-12-01</code> book (see <a href="../we-00/#2-install-openalr">WE 00, step 2</a>). Every figure is unchanged.&#160;<a class="footnote-backref" href="#fnref:read-again" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20WE%2001%3A%20Hello%20World&amp;body=Page%3A%20https%3A//openalr.org/examples/we-01/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

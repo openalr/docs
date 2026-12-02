@@ -1,84 +1,2160 @@
+
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenALR</title>
-<meta name="description" content="OpenALR is an open format for Agent Labor Records. The documentation site opens on Tuesday, December 1, 2026.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="/openalr-logo.svg" type="image/svg+xml">
-<style>
-  :root {
-    --orange: #FF6200;
-    --orange-dark: #CC4E00;
-    --bg: #FFFFFF;
-    --fg: #1F2328;
-    --muted: #59636E;
-    --rule: #E5E7EB;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1E2129;
-      --fg: #E6E8EB;
-      --muted: #A3ABB5;
-      --rule: #343944;
-    }
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  header { height: 0.5rem; background: var(--orange); }
-  main {
-    flex: 1;
-    width: 100%;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding: 4rem 1rem 3rem;
-    text-align: center;
-  }
-  main img { width: 9rem; height: auto; }
-  h1 { font-size: 2.4rem; margin: 1.25rem 0 0.5rem; letter-spacing: -0.01em; }
-  .pitch { font-size: 1.2rem; font-weight: 600; margin: 0 0 1.5rem; }
-  .about { color: var(--muted); text-align: left; margin: 0 0 2rem; }
-  .soon {
-    display: inline-block;
-    border: 2px solid var(--orange);
-    color: var(--fg);
-    border-radius: 999px;
-    padding: 0.5rem 1.4rem;
-    font-weight: 600;
-  }
-  footer a { color: inherit; }
-  footer {
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: 0.85rem;
-    text-align: center;
-    padding: 1rem;
-  }
-  @media (max-width: 30em) {
-    main { padding-top: 2.5rem; }
-    h1 { font-size: 2rem; }
-  }
-</style>
-</head>
-<body>
-<header></header>
-<main>
-  <img src="/openalr-logo.svg" alt="OpenALR logo">
-  <h1>OpenALR</h1>
-  <p class="pitch">A record of the work your AI agents do, in the terms your accountants and managers already use.</p>
-  <p class="about">OpenALR is an open format for Agent Labor Records: one small record for every turn an agent takes, holding the tokens, the cost, the models, and the outcome, tagged with the project, task, client, cost center, and type of work it was for. The records stay on your machine, in a file you own, unless you send them to a destination you choose; they never hold a prompt or a reply.</p>
-  <p class="soon">The documentation site opens here on Tuesday, December 1, 2026.</p>
-</main>
-<footer>OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> &middot; &copy; 2026 Kochab Agentics LLC</footer>
-</body>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Write a project's budget and schedule task by task, with a by-hand baseline, so OpenALR can report plan against actual and earned value.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/how-to/plan-a-project/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../tag-your-work/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>Plan a Project - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="Plan a Project - OpenALR">
+  <meta property="og:description" content="Write a project's budget and schedule task by task, with a by-hand baseline, so OpenALR can report plan against actual and earned value.">
+  <meta property="og:url" content="https://openalr.org/how-to/plan-a-project/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plan a Project - OpenALR">
+  <meta name="twitter:description" content="Write a project's budget and schedule task by task, with a by-hand baseline, so OpenALR can report plan against actual and earned value.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#plan-a-project" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Plan a Project
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-plan-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      What a Plan Holds
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-rates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Finding Rates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-ways-to-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Four Ways to Write It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Columns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revise-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Revise It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-client-cost-center-and-type-of-work-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Client, Cost Center, and Type of Work Do
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-your-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set Your Lists
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grouping-beyond-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grouping Beyond Tasks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-plan-holds" class="md-nav__link">
+    <span class="md-ellipsis">
+      What a Plan Holds
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finding-rates" class="md-nav__link">
+    <span class="md-ellipsis">
+      Finding Rates
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-ways-to-write-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Four Ways to Write It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Columns
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#issue-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Issue It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#revise-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      Revise It
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-client-cost-center-and-type-of-work-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Client, Cost Center, and Type of Work Do
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-your-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Set Your Lists
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#grouping-beyond-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Grouping Beyond Tasks
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="plan-a-project">Plan a Project<a class="headerlink" href="#plan-a-project" title="Permanent link">&para;</a></h1>
+<p>A plan is a project's budget and schedule, task by task. Once a project has a
+plan, OpenALR can say whether the work is on budget and on schedule, and what
+it would have cost people to do the same work. This page builds one small plan
+four ways and then issues it.</p>
+<h2 id="what-a-plan-holds">What a Plan Holds<a class="headerlink" href="#what-a-plan-holds" title="Permanent link">&para;</a></h2>
+<p>Every plan has a <strong>project</strong>, a <strong>cost basis</strong>, and a list of <strong>tasks</strong>.</p>
+<ul>
+<li><strong>The project</strong> is the value of the <code>project:</code> tag your turns carry, for
+  example <code>ACME-2026-14</code>.</li>
+<li><strong>The cost basis</strong> is <code>metered</code> (money charged) or <code>api-equivalent</code> (a
+  valuation, for example under a subscription). A project can have one plan in
+  each basis, and their budgets are never added together.</li>
+<li><strong>Each task</strong> has a name, which is the value of the <code>task:</code> tag, for example
+  <code>ACME-2026-14:design</code>. It also has a budget in US dollars and, optionally,
+  planned start and finish dates. It can carry its client, cost center, and
+  type of work, and a <strong>human baseline</strong>: the hours, role, and hourly rate of
+  the people who would otherwise do it.</li>
+</ul>
+<p>The examples below all build the same two-task plan:</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Budget</th>
+<th>Dates</th>
+<th>Client</th>
+<th>Cost Center</th>
+<th>Type of Work</th>
+<th>Human Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ACME-2026-14:design</code></td>
+<td>$6.00</td>
+<td>2026-10-23 to 2026-10-24</td>
+<td><code>acme</code></td>
+<td><code>eng-310</code></td>
+<td><code>plan</code></td>
+<td>Software developer, 8 hours at $93.40</td>
+</tr>
+<tr>
+<td><code>ACME-2026-14:build</code></td>
+<td>$12.00</td>
+<td>2026-10-26 to 2026-10-30</td>
+<td><code>acme</code></td>
+<td><code>eng-310</code></td>
+<td><code>build</code></td>
+<td>Software developer, 16 hours at $93.40; QA tester, 8 hours at $71.63</td>
+</tr>
+</tbody>
+</table>
+<h2 id="finding-rates">Finding Rates<a class="headerlink" href="#finding-rates" title="Permanent link">&para;</a></h2>
+<p>A human baseline needs an hourly rate for each role. Use your own when you
+have them: your payroll's loaded cost, or a contractor's quote. If you have
+none, the US Bureau of Labor Statistics publishes wages by occupation:</p>
+<ul>
+<li><a href="https://www.bls.gov/oes/">Occupational Employment and Wage Statistics</a>
+  (OEWS) gives hourly wages for each occupation, nationally and by area. Look
+  an occupation up with the <a href="https://data.bls.gov/oes/">occupation search</a>.</li>
+<li>For example, the May 2025 national median hourly wage is $65.38 for
+  <a href="https://www.bls.gov/oes/2025/may/oes151252.htm">software developers</a> and
+  $50.14 for
+  <a href="https://www.bls.gov/oes/2025/may/oes151253.htm">software quality assurance analysts and testers</a>.</li>
+</ul>
+<p>A wage is not what the work costs an employer. In private industry, wages and
+salaries are 70.0 percent of compensation; the rest is benefits
+(<a href="https://www.bls.gov/news.release/ecec.t04.htm">Employer Costs for Employee Compensation, Table 4</a>,
+June 2026). The example divides each median wage by 0.70: $65.38 / 0.70 =
+$93.40 an hour for a software developer, and $50.14 / 0.70 = $71.63 for a QA
+tester. Say where each rate came from in the task's <code>baseline_note</code>.</p>
+<h2 id="four-ways-to-write-it">Four Ways to Write It<a class="headerlink" href="#four-ways-to-write-it" title="Permanent link">&para;</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Planning Workbook</label><label for="__tabbed_1_2">In Your Harness</label><label for="__tabbed_1_3">In a Terminal</label><label for="__tabbed_1_4">A File You Write</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>The workbook is an Excel file with a <strong>Plan</strong> tab and a <strong>Lists</strong> tab. On
+the Plan tab, the client, cost center, type of work, baseline method,
+change, and dropped columns have drop-down lists. They come from the Lists
+tab, so a value you add there appears in the drop-down.</p>
+<p><strong>Download the blank workbook:</strong>
+<a href="../../downloads/openalr-plan-0.1.0.xlsx">openalr-plan-0.1.0.xlsx</a>. Its Lists
+tab holds the starter types of work, and you add your own clients and cost
+centers there.</p>
+<p>To make a workbook with your own lists already filled in, run this on a
+machine that has OpenALR. It never overwrites a file:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr plan workbook --out acme-plan.xlsx</span>
+</code></pre></div>
+<p>Fill in the Plan tab and save it. Issuing the plan still needs OpenALR:
+whoever issues it runs <code>alr plan new --from acme-plan.xlsx</code> (see
+<a href="#issue-it">Issue It</a>), so that person needs <code>alr</code> installed (see
+<a href="../../get-started/quickstart/">Quickstart</a>). "Save As CSV" also works if you
+would rather keep a CSV file.</p>
+<p>The workbook is a plain <code>.xlsx</code> file with no macros. OpenALR reads only its
+Plan tab, as text, and refuses, naming the cause, a file outside its limits:
+at most 8 MiB on disk and 20,000 rows on the Plan tab, parts that are stored
+or deflated (never another zip compression method), and no encrypted parts.
+It checks the file's size first, and each part's size, compression, and
+encryption before it opens the part. A refused workbook writes nothing.</p>
+</div>
+<div class="tabbed-block">
+<p>Inside a session, run:</p>
+<div class="highlight"><pre><span></span><code>/alr-plan
+</code></pre></div>
+<p>The agent interviews you: the project, the cost basis, then each task's
+budget, dates, client, cost center, type of work, and human baseline. It
+offers the values from your configuration as choices. It shows you the
+plan file and asks before it writes anything.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="go">alr plan</span>
+</code></pre></div>
+<p><code>alr plan</code> asks the same questions, one at a time. Each answer is checked as
+you give it, and asked again with the reason if it is not valid. At the end
+it prints the plan and its total, asks where to save it, and asks whether
+to issue it now. Nothing is written until you answer the last question;
+Ctrl-C writes nothing.</p>
+</div>
+<div class="tabbed-block">
+<p><code>alr plan template</code> prints a starting file in any of the three formats:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">plan</span> <span class="n">template</span> <span class="p">-</span><span class="n">-format</span> <span class="n">csv</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-Encoding</span> <span class="n">utf8</span> <span class="n">plan</span><span class="p">.</span><span class="n">csv</span>
+<span class="n">alr</span> <span class="n">plan</span> <span class="n">template</span> <span class="p">-</span><span class="n">-format</span> <span class="n">json</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-Encoding</span> <span class="n">utf8</span> <span class="n">plan</span><span class="p">.</span><span class="n">json</span>
+<span class="n">alr</span> <span class="n">plan</span> <span class="n">template</span> <span class="p">-</span><span class="n">-format</span> <span class="n">toml</span> <span class="p">|</span> <span class="nb">Out-File</span> <span class="n">-Encoding</span> <span class="n">utf8</span> <span class="n">plan</span><span class="p">.</span><span class="n">toml</span>
+</code></pre></div>
+<p>Use <code>Out-File -Encoding utf8</code>. In Windows PowerShell, <code>&gt;</code> writes UTF-16,
+which OpenALR refuses.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="go">alr plan template --format csv &gt; plan.csv</span>
+<span class="go">alr plan template --format json &gt; plan.json</span>
+<span class="go">alr plan template --format toml &gt; plan.toml</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>TOML needs Python 3.11 or later. The CSV form of the plan above:</p>
+<div class="highlight"><pre><span></span><code>project,task,budget_usd,planned_start,planned_finish,client,cost_center,work_type,baseline_method,baseline_note,role,hours,rate_usd
+ACME-2026-14,ACME-2026-14:design,6.00,2026-10-23,2026-10-24,acme,eng-310,plan,estimate,BLS OEWS May 2025 median wage / 0.70,software developer,8,93.40
+ACME-2026-14,ACME-2026-14:build,12.00,2026-10-26,2026-10-30,acme,eng-310,build,estimate,BLS OEWS May 2025 median wage / 0.70,software developer,16,93.40
+,ACME-2026-14:build,,,,,,,,,QA tester,8,71.63
+</code></pre></div>
+<p>The same plan in JSON:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME-2026-14:design"</span><span class="p">,</span><span class="w"> </span><span class="nt">"budget_usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"6.00"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"planned_start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-10-23"</span><span class="p">,</span><span class="w"> </span><span class="nt">"planned_finish"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-10-24"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"client"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_center"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eng-310"</span><span class="p">,</span><span class="w"> </span><span class="nt">"work_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"plan"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"human_baseline"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"software developer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate_usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"93.40"</span><span class="p">}],</span>
+<span class="w">   </span><span class="nt">"baseline_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"estimate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"baseline_note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BLS OEWS May 2025 median wage / 0.70"</span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ACME-2026-14:build"</span><span class="p">,</span><span class="w"> </span><span class="nt">"budget_usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"12.00"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"planned_start"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-10-26"</span><span class="p">,</span><span class="w"> </span><span class="nt">"planned_finish"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-10-30"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"client"</span><span class="p">:</span><span class="w"> </span><span class="s2">"acme"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_center"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eng-310"</span><span class="p">,</span><span class="w"> </span><span class="nt">"work_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"human_baseline"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"software developer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate_usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"93.40"</span><span class="p">},</span>
+<span class="w">                      </span><span class="p">{</span><span class="nt">"role"</span><span class="p">:</span><span class="w"> </span><span class="s2">"QA tester"</span><span class="p">,</span><span class="w"> </span><span class="nt">"hours"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="nt">"rate_usd"</span><span class="p">:</span><span class="w"> </span><span class="s2">"71.63"</span><span class="p">}],</span>
+<span class="w">   </span><span class="nt">"baseline_method"</span><span class="p">:</span><span class="w"> </span><span class="s2">"estimate"</span><span class="p">,</span><span class="w"> </span><span class="nt">"baseline_note"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BLS OEWS May 2025 median wage / 0.70"</span><span class="p">}</span>
+<span class="p">]}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="the-columns">The Columns<a class="headerlink" href="#the-columns" title="Permanent link">&para;</a></h2>
+<p>A CSV file or the workbook's Plan tab has one row for each task and role. A
+task with two baseline roles has two rows, and its other cells are filled in on
+its <strong>first row</strong> only. That way a task's budget is written once and can
+never be counted twice.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Level</th>
+<th>What It Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project</code></td>
+<td>Plan</td>
+<td>The project. Every filled cell must match <code>--project</code>, or it stands in for <code>--project</code> when you leave the flag out.</td>
+</tr>
+<tr>
+<td><code>task</code></td>
+<td>Task</td>
+<td>The task's name, the value of its <code>task:</code> tag. Required.</td>
+</tr>
+<tr>
+<td><code>budget_usd</code></td>
+<td>Task, first row</td>
+<td>The budget in US dollars. Required. The digits you type are kept: <code>6.00</code> stays <code>6.00</code>.</td>
+</tr>
+<tr>
+<td><code>planned_start</code>, <code>planned_finish</code></td>
+<td>Task, first row</td>
+<td>A date or a date and time with an offset. Give both or neither.</td>
+</tr>
+<tr>
+<td><code>client</code>, <code>cost_center</code>, <code>work_type</code></td>
+<td>Task, first row</td>
+<td>Who the task is for, which cost center books it, and its type of work. A blank client or cost center takes the project's default from the <a href="#set-your-lists">project list</a>.</td>
+</tr>
+<tr>
+<td><code>baseline_method</code></td>
+<td>Task, first row</td>
+<td>How the human baseline was set: <code>estimate</code>, <code>historical</code>, <code>quote</code>, or <code>measured</code>.</td>
+</tr>
+<tr>
+<td><code>baseline_note</code></td>
+<td>Task, first row</td>
+<td>A note on the baseline. Required when the task has no roles.</td>
+</tr>
+<tr>
+<td><code>change</code></td>
+<td>Task, first row</td>
+<td>On a revision, why the task changed. See <a href="#revise-it">Revise It</a>.</td>
+</tr>
+<tr>
+<td><code>role</code>, <code>hours</code>, <code>rate_usd</code></td>
+<td>Each row</td>
+<td>One role of the human baseline. Give all three or none.</td>
+</tr>
+<tr>
+<td><code>dropped</code></td>
+<td>Task, first row</td>
+<td>On a revision, marks a task the plan no longer holds. Needs <code>change</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The first row of the file names the columns, in any order. A blank cell is a
+value left out, and a blank row is skipped. A task with no roles states that it
+has no human effort of its own, and needs a <code>baseline_method</code> and a
+<code>baseline_note</code>.</p>
+<p>A planned date is a UTC day: it starts at midnight UTC, which can differ from
+your local midnight.</p>
+<h2 id="issue-it">Issue It<a class="headerlink" href="#issue-it" title="Permanent link">&para;</a></h2>
+<p>Issuing a plan writes it to your record file as version 1:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr plan new --project ACME-2026-14 --basis api-equivalent --from plan.csv --by owner-1</span>
+</code></pre></div>
+<p><code>--from</code> takes a <code>.csv</code>, <code>.json</code>, <code>.toml</code>, or <code>.xlsx</code> file. <code>--by</code> names who
+issues the plan; without it, OpenALR uses the <code>ALR_PRINCIPAL</code> variable, and
+refuses if that is not set. Only the <code>alr plan</code> interview asks. If the
+project already has a plan in that basis, <code>plan new</code> refuses, and you revise
+the plan instead.</p>
+<p>Read it back:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr plan show --project ACME-2026-14</span>
+</code></pre></div>
+<h2 id="revise-it">Revise It<a class="headerlink" href="#revise-it" title="Permanent link">&para;</a></h2>
+<p>Plans change. A revision issues the next version and keeps every earlier one,
+so the original plan can always be compared with the latest:</p>
+<div class="highlight"><pre><span></span><code><span class="go">alr plan revise --project ACME-2026-14 --basis api-equivalent --from plan.csv --reason "build starts a day late" --by owner-1</span>
+</code></pre></div>
+<p>Each task that differs from the previous version needs a <code>change</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope</code></td>
+<td>The work itself changed.</td>
+</tr>
+<tr>
+<td><code>re_estimate</code></td>
+<td>The work is the same, but the estimate changed.</td>
+</tr>
+<tr>
+<td><code>basis</code></td>
+<td>The same work and the same estimate, priced again: the rates, the price book, or the kind of worker changed.</td>
+</tr>
+<tr>
+<td><code>schedule</code></td>
+<td>Only the dates moved; no money moved.</td>
+</tr>
+</tbody>
+</table>
+<p>A task the file no longer holds is dropped, and the revision lists it with its
+<code>change</code>. A revision that changes nothing is refused.</p>
+<h2 id="what-the-client-cost-center-and-type-of-work-do">What the Client, Cost Center, and Type of Work Do<a class="headerlink" href="#what-the-client-cost-center-and-type-of-work-do" title="Permanent link">&para;</a></h2>
+<p>The client, cost center, and type of work in a plan are for <strong>reporting and
+checking</strong>:</p>
+<ul>
+<li><code>alr summary</code> and the dashboard show planned against actual by client, cost
+  center, and type of work. Actual spend is matched to the plan by the
+  <code>task:</code> tag.</li>
+<li><code>alr check</code> warns when turns on a task carry a different value from the
+  plan, for example: "3 turns on task ACME-2026-14:build carry client:globex;
+  the plan says acme". Nothing is changed. To fix the turns, move the tag (see
+  <a href="../tag-your-work/">Tag Your Work</a>).</li>
+</ul>
+<p>A plan <strong>never tags your turns for you</strong>. A record holds only the tags someone
+gave it, so every tag in it can be traced to a person or a command.</p>
+<h2 id="set-your-lists">Set Your Lists<a class="headerlink" href="#set-your-lists" title="Permanent link">&para;</a></h2>
+<p>The drop-down lists, the interview's choices, and the checks come from three
+CSV files that a controller or project manager keeps in a spreadsheet:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Columns</th>
+<th>What It Gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr-projects.csv</code></td>
+<td><code>project</code>, <code>name</code>, <code>client</code>, <code>cost_center</code>, <code>owner</code>, <code>status</code>, <code>opened</code>, <code>closed</code></td>
+<td>Each project's name, and its default client and cost center</td>
+</tr>
+<tr>
+<td><code>alr-clients.csv</code></td>
+<td><code>client</code>, <code>name</code></td>
+<td>The clients, and the name reports show for each</td>
+</tr>
+<tr>
+<td><code>alr-cost-centers.csv</code></td>
+<td><code>cost_center</code>, <code>name</code></td>
+<td>The cost centers, and the name reports show for each</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>client,name
+acme,Acme Corporation
+globex,Globex Inc.
+</code></pre></div>
+<p>OpenALR finds each file in the OpenALR home (<code>~/.alr-emit</code>, or
+<code>%USERPROFILE%\.alr-emit</code> on Windows), unless an option or an environment
+variable points elsewhere, so an organization can keep one shared copy:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Option</th>
+<th>Environment Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alr-projects.csv</code></td>
+<td><code>--projects FILE</code></td>
+<td><code>ALR_PROJECTS</code></td>
+</tr>
+<tr>
+<td><code>alr-clients.csv</code></td>
+<td><code>--clients FILE</code></td>
+<td><code>ALR_CLIENTS</code></td>
+</tr>
+<tr>
+<td><code>alr-cost-centers.csv</code></td>
+<td><code>--cost-centers FILE</code></td>
+<td><code>ALR_COST_CENTERS</code></td>
+</tr>
+</tbody>
+</table>
+<p>A record holds
+only the code; the names come from these files, never from records or
+repositories.</p>
+<p>Types of work start from a built-in list (<code>plan</code>, <code>build</code>, <code>test</code>, <code>review</code>,
+<code>docs</code>, <code>support</code>, and <code>research</code>). Your configuration file can add to it, and
+can add client and cost center codes that have no name yet:</p>
+<div class="highlight"><pre><span></span><code><span class="n">work_types</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pairing"</span><span class="p">]</span>
+<span class="n">clients</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"initech"</span><span class="p">]</span>
+<span class="n">cost_centers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"rd-200"</span><span class="p">]</span>
+<span class="n">tag_checks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"warn"</span>
+</code></pre></div>
+<p><code>tag_checks</code> sets what happens when a tag or a plan uses a value that is on no
+list: <code>warn</code> (the default) or <code>refuse</code>. Every way of adding a tag is checked:
+<code>/alr-tag add</code>, <code>/alr-tag move</code>, <code>alr tag</code>, and <code>alr tag --move</code>. Removing a
+tag never is.</p>
+<p>A repository's own <code>.alr/config.toml</code>, once you trust it, can add to
+<code>work_types</code>, <code>clients</code>, and <code>cost_centers</code>, and can raise <code>tag_checks</code> from
+<code>warn</code> to <code>refuse</code>. It can never remove a value, lower the checks, or rename
+anything. Under the managed profile, the organization's own configuration
+decides these, and a repository cannot change them.
+<a href="../../concepts/configuration/">Configuration</a> has every setting.</p>
+<h2 id="grouping-beyond-tasks">Grouping Beyond Tasks<a class="headerlink" href="#grouping-beyond-tasks" title="Permanent link">&para;</a></h2>
+<p>To group tasks further, for example into the phases of a project, tag the
+work with <code>phase:</code>. A turn can carry several <code>phase:</code> tags.</p>
+<p><code>effort:</code> is also an accepted tag, for tools that already write it, but plans
+do not use it: in project accounting, "effort" means hours of labor.</p>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<ul>
+<li>When a task is done, accept it with <a href="../../reference/generated/cli/#alr-accept"><code>alr accept</code></a>,
+  then compare the plan to the actuals with <a href="../../reference/generated/cli/#alr-ev"><code>alr ev</code></a>
+  or the dashboard's Earned Value screen.</li>
+<li><a href="../tag-your-work/">Tag your work</a> so each turn's cost lands on its task.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20Plan%20a%20Project&amp;body=Page%3A%20https%3A//openalr.org/how-to/plan-a-project/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
 </html>
