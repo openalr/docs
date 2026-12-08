@@ -757,6 +757,27 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/we-02/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 02: Plan It
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1420,6 +1441,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v012" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.1.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v011" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.1.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v010" class="md-nav__link">
     <span class="md-ellipsis">
       v0.1.0
@@ -1483,6 +1522,24 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v012" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.1.2
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#v011" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.1.1
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v010" class="md-nav__link">
     <span class="md-ellipsis">
       v0.1.0
@@ -1508,6 +1565,43 @@
 
 
 <h1 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h1>
+<h2 id="v012">v0.1.2<a class="headerlink" href="#v012" title="Permanent link">&para;</a></h2>
+<p>One fix: a false warning. Your records, your configuration, and every figure
+are as in 0.1.1.</p>
+<div class="highlight"><pre><span></span><code><span class="go">uv tool upgrade alr-emit</span>
+</code></pre></div>
+<ul>
+<li><strong>No false "turn shares exceed a session's cost".</strong> Claude Code writes a
+  session's cost with a rounding error far below a cent, and 0.1.1 could take
+  that for an overrun. The warning is now given only when the turns' shares
+  exceed the session's cost by more than one nano-dollar (0.000000001 USD), in
+  <code>alr ev</code>, <code>alr summary</code> and the dashboard alike.</li>
+<li><strong>Real overruns are still flagged.</strong> Shares that exceed a session's cost by
+  more than that are flagged as before.</li>
+<li><strong>No figure changed.</strong> The limit decides only the warning; a remainder is
+  shown as computed, never rounded or clamped.</li>
+<li><strong>Build the dashboard again.</strong> A dashboard built by 0.1.1 has data version 8,
+  which the 0.1.2 page does not read: run <code>alr dashboard</code> again.</li>
+</ul>
+<h2 id="v011">v0.1.1<a class="headerlink" href="#v011" title="Permanent link">&para;</a></h2>
+<p>Text and package metadata only. No behavior changed: your records, your
+configuration, and every command work exactly as in 0.1.0.</p>
+<div class="highlight"><pre><span></span><code><span class="go">uv tool install --reinstall alr-emit</span>
+</code></pre></div>
+<ul>
+<li><strong>A short front page.</strong> The package's page on
+  <a href="https://pypi.org/project/alr-emit/">PyPI</a> is now a short introduction: what
+  <code>alr-emit</code> does, how to install it, a first record with Claude Code, and
+  where the documentation is.</li>
+<li><strong>The manual moved to <code>MANUAL.md</code>.</strong> It is the 0.1.0 manual, with its title
+  and version number updated. Its "Known limitations" section lists the known
+  limits, per harness; they are the same as in 0.1.0.</li>
+<li><strong>Package metadata.</strong> A new summary, more keywords and classifiers, and
+  links to the source, the issue tracker, and the specification.</li>
+<li><strong>One help line.</strong> <code>alr projects check --help</code> now says the project list
+  <code>alr-projects.csv</code> is found in the OpenALR home (<code>ALR_EMIT_HOME</code>, else
+  <code>~/.alr-emit</code>).</li>
+</ul>
 <h2 id="v010">v0.1.0<a class="headerlink" href="#v010" title="Permanent link">&para;</a></h2>
 <p>The first release of OpenALR's emitter, <code>alr-emit</code>, and of the OpenALR 0.1
 record format.</p>
@@ -1591,7 +1685,7 @@ README, which is the package's page on
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.1.0 and specification 0.1 · <a href="../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.08 · covers alr-emit 0.1.1 and specification 0.1 · <a href="../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

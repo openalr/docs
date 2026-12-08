@@ -2,162 +2,166 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://openalr.org/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/about/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/releases/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/configuration/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/costing/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/privacy/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/records/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/concepts/tags/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/examples/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/examples/we-00/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/examples/we-01/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
+    </url>
+    <url>
+         <loc>https://openalr.org/examples/we-02/</loc>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/for/accounting/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/for/developers/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/for/executives/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/for/finance/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/for/managers/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/quickstart/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/install/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/install/claude-code/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/install/claude-sdk/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/install/grok/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/get-started/install/hermes/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/command-examples/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/exact-cost-claude-code/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/grade-and-accept-work/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/plan-a-project/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/see-what-it-cost/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/set-up-a-repository/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/tag-your-work/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/how-to/use-the-dashboard/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/environment-guide/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/record-format/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/generated/cli/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/generated/config-keys/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/generated/environment/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
     <url>
          <loc>https://openalr.org/reference/generated/slash-commands/</loc>
-         <lastmod>2026-12-02</lastmod>
+         <lastmod>2026-12-08</lastmod>
     </url>
 </urlset>
