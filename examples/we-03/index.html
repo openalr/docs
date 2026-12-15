@@ -1,0 +1,2349 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="WE 03: a second developer joins on Windows; two machines' records read together from one folder, with no server, and what happens when one file arrives twice.">
+      
+      
+      
+        <link rel="canonical" href="https://openalr.org/examples/we-03/">
+      
+      
+        <link rel="prev" href="../we-02/">
+      
+      
+        <link rel="next" href="../../how-to/">
+      
+      
+      <link rel="icon" href="../../assets/openalr-logo-disc.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.39">
+    
+    
+      
+        <title>WE 03: A Second Developer - OpenALR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.8c3ca2c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenALR">
+  <meta property="og:title" content="WE 03: A Second Developer - OpenALR">
+  <meta property="og:description" content="WE 03: a second developer joins on Windows; two machines' records read together from one folder, with no server, and what happens when one file arrives twice.">
+  <meta property="og:url" content="https://openalr.org/examples/we-03/">
+  <meta property="og:image" content="https://openalr.org/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenALR: a record of the work your AI agents do">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WE 03: A Second Developer - OpenALR">
+  <meta name="twitter:description" content="WE 03: a second developer joins on Windows; two machines' records read together from one folder, with no server, and what happens when one file arrives twice.">
+  <meta name="twitter:image" content="https://openalr.org/assets/social-card.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-second-developer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="OpenALR" class="md-header__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenALR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              WE 03: A Second Developer
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="OpenALR" class="md-nav__button md-logo" aria-label="OpenALR" data-md-component="logo">
+      
+  <img src="../../assets/openalr-logo-disc.svg" alt="logo">
+
+    </a>
+    OpenALR
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Get Started
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Get Started
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/quickstart/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quickstart
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Install
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            Install
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/grok/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grok Build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/hermes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hermes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../get-started/install/claude-sdk/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Anthropic SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    For Your Role
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            For Your Role
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/developers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Developers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/managers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Managers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/finance/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Finance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/accounting/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Accounting
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../for/executives/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    For Executives
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Worked Examples
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Worked Examples
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../we-00/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 00: Install
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../we-01/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 01: Hello World
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../we-02/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    WE 02: Plan It
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    WE 03: A Second Developer
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    WE 03: A Second Developer
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-lantern-studio-case-one-file-too-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Lantern Studio Case: One File Too Many
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youll-build-and-what-youll-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      What You'll Build and What You'll Learn
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Before You Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Build
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-diego-sets-up-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Diego Sets Up, in Order
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-priya-adds-the-receipt-to-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Priya Adds the Receipt to the Plan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-two-desks-one-task-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Two Desks, One Task List
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Two Desks, One Task List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-forget-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      If you forget project:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-collect-the-files-once-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Collect the Files, Once Each
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-read-who-did-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Read Who Did What
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-accept-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Accept the Work
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-one-file-too-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. One File Too Many
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-records-said" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Records Said
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Decision
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-your-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      For Your Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    How-To
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            How-To
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/plan-a-project/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Plan a Project
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/tag-your-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tag Your Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/see-what-it-cost/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    See What Your Work Cost
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/use-the-dashboard/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Use the Dashboard
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/exact-cost-claude-code/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Exact Per-Turn Cost in Claude Code
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/grade-and-accept-work/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Grade and Accept Work
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/set-up-a-repository/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/command-examples/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Command Examples
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Concepts
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            Concepts
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Overview
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/costing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    How Costs Are Computed
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/configuration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/records/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Records and the Audit Trail
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tags/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Tags
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/privacy/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Where Records Go, and What Stays Private
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            Reference
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/record-format/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Record Format
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/cli/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CLI Reference
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/slash-commands/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Slash Commands
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/config-keys/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configuration Keys
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/environment-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables: A Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/generated/environment/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Environment Variables
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../releases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Releases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-lantern-studio-case-one-file-too-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Lantern Studio Case: One File Too Many
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-youll-build-and-what-youll-learn" class="md-nav__link">
+    <span class="md-ellipsis">
+      What You'll Build and What You'll Learn
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      Before You Start
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Build
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-diego-sets-up-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Diego Sets Up, in Order
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-priya-adds-the-receipt-to-the-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Priya Adds the Receipt to the Plan
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-two-desks-one-task-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Two Desks, One Task List
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Two Desks, One Task List">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#if-you-forget-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      If you forget project:
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-collect-the-files-once-each" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Collect the Files, Once Each
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-read-who-did-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Read Who Did What
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-accept-the-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Accept the Work
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-one-file-too-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. One File Too Many
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-records-said" class="md-nav__link">
+    <span class="md-ellipsis">
+      What the Records Said
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-decision" class="md-nav__link">
+    <span class="md-ellipsis">
+      The Decision
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#for-your-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      For Your Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#next" class="md-nav__link">
+    <span class="md-ellipsis">
+      Next
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+  
+                  
+
+
+<h1 id="a-second-developer">A Second Developer<a class="headerlink" href="#a-second-developer" title="Permanent link">&para;</a></h1>
+<p><em>What changes when two people share one project?</em></p>
+<p><strong>Audience:</strong> Developers and Managers, with figures for Finance and Executives.</p>
+<h2 id="the-lantern-studio-case-one-file-too-many">The Lantern Studio Case: One File Too Many<a class="headerlink" href="#the-lantern-studio-case-one-file-too-many" title="Permanent link">&para;</a></h2>
+<p><img class="lantern-mark lm-light" src="../../assets/lantern-studio-mark.svg" alt="Lantern Studio logo (illustrative)"><img class="lantern-mark lm-dark" src="../../assets/lantern-studio-mark-dark.svg" alt="Lantern Studio logo (illustrative)"></p>
+<p>Last Wednesday's review at Lantern Studio produced a line everyone remembered: ten minutes on a client's launch date, six designers at $50 an hour, $50, and worth it. The timer knew all of that by the end of the meeting. It just had nowhere to say it. So the next feature is the meeting receipt: when the meeting ends, a card with its purpose and the cost of each agenda item, each role and each sidebar with its note, ready to paste into the team's chat.</p>
+<p>Sam has built every part of the timer so far, on Linux, and has no week to spare. Diego joins the project on a Windows laptop, and the receipt is split between them.</p>
+<p>That leaves Priya, the team lead, with three questions: who did what, what each task cost with both machines' work counted, and whether the receipt is done. Nobody wants a server or a new account to answer them. She wants two files and a folder, and she will find out what happens when one file arrives twice.</p>
+<p><em>The team and its people are illustrative. The work, the commands and the records are real.</em></p>
+<h2 id="what-youll-build-and-what-youll-learn">What You'll Build and What You'll Learn<a class="headerlink" href="#what-youll-build-and-what-youll-learn" title="Permanent link">&para;</a></h2>
+<p><strong>The meeting timer gets the receipt:</strong></p>
+<ul>
+<li>a card shown when the meeting ends: the purpose, then the cost of each agenda item, each role and each sidebar with its note;</li>
+<li>a copy button, so the card can go into a chat or an email as text;</li>
+<li>all of it worked out on the device, like the rest of the timer.</li>
+</ul>
+<blockquote>
+<p><strong>The code and records</strong>, if you want to follow along: this example's snapshot is the <a href="https://github.com/openalr/meeting-cost-meter/tree/main/we-03"><code>we-03</code> folder</a> of openalr/meeting-cost-meter.</p>
+</blockquote>
+<p><strong>OpenALR shows:</strong></p>
+<ul>
+<li>the agent, named in each record, and the principal, the person who plans, grades and accepts;</li>
+<li>setting both on a second machine, on Windows;</li>
+<li>reading two machines' record files together from one folder, with no server;</li>
+<li>what happens when the same record reaches the folder twice, and how to catch it;</li>
+<li>the lead grading and accepting work she did not build.</li>
+</ul>
+<p><img alt="The dashboard's Breakdown by agent over one folder holding both machines' record files: agent-sam, 29 records, $4.77 metered; agent-diego, 2 records, $0.80; total 31 records, $5.57, grade mean 4.00." src="../img/we-03/by-agent-top.png" /></p>
+<p><em>Where this example ends up: Sam's and Diego's work read together from one folder, with no server. agent-sam $4.77, agent-diego $0.80, total $5.57.</em></p>
+<h2 id="before-you-start">Before You Start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><a href="../we-02/"><em>WE 02: Plan It</em></a>, finished.</strong> The project <code>meeting-cost-meter</code> has a plan with a reason on every version. WE 02 issued version 3.</li>
+<li><strong>OpenALR 0.1.2 on each machine.</strong> Diego runs WE 00 on Windows, which installs it; Sam's Linux machine already has it. Priya installs OpenALR on her own laptop too, only to read: reading records needs no harness.</li>
+<li><strong>One shared code repository.</strong> The code is shared. The records stay on the machine where the work happened until someone copies them.</li>
+<li><strong>A way to pass files around</strong>: a shared drive, a message, a USB stick. How the files travel is up to you.</li>
+</ul>
+<h2 id="the-build">The Build<a class="headerlink" href="#the-build" title="Permanent link">&para;</a></h2>
+<h3 id="1-diego-sets-up-in-order">1. Diego Sets Up, in Order<a class="headerlink" href="#1-diego-sets-up-in-order" title="Permanent link">&para;</a></h3>
+<p>Diego follows WE 00 on Windows. What is new is the order of the last few lines, and two names. For Claude Code the order is: start the telemetry receiver, make the three settings, then start Claude Code. Settings made after the harness starts do not reach the turns it records, and no setting rewrites a turn already recorded.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Windows</label><label for="__tabbed_1_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">otel</span> <span class="nb">start</span>
+<span class="nv">$env:ALR_EMIT_AGENT_ID</span> <span class="p">=</span> <span class="s2">"agent-diego"</span>
+<span class="nv">$env:ALR_PRINCIPAL</span> <span class="p">=</span> <span class="s2">"diego"</span>
+<span class="nv">$env:ALR_EMIT_COST_BASIS</span> <span class="p">=</span> <span class="s2">"metered"</span>
+<span class="n">claude</span>
+</code></pre></div>
+<p><code>$env:</code> settings last for that PowerShell window only, so start Claude Code from the same window.</p>
+</div>
+<div class="tabbed-block">
+<p>On Linux these are Sam's settings; use your own names.</p>
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>otel<span class="w"> </span>start
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_EMIT_AGENT_ID</span><span class="o">=</span>agent-sam
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_PRINCIPAL</span><span class="o">=</span>sam
+<span class="nb">export</span><span class="w"> </span><span class="nv">ALR_EMIT_COST_BASIS</span><span class="o">=</span>metered
+claude
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>The two names are two different ideas. <code>ALR_EMIT_AGENT_ID</code> names the agent that did a turn, and it goes into every turn record as <code>agent_id</code>. <code>ALR_PRINCIPAL</code> names the person who issues plans and accepts work. A grade's grader is <code>ALR_GRADER</code>, else the OS user name. An agent id is not a person: if Sam and Diego both used <code>agent-diego</code>, the records would show one agent and say nothing about the two people behind it.</p>
+<p>On Windows, <code>alr otel start</code> starts the receiver and writes its four telemetry settings into Claude Code's settings file, then reminds Diego that a running <code>claude</code> keeps its old settings until it is restarted. Before the first turn, he checks the install:</p>
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">check</span>
+</code></pre></div>
+<p>On a new machine there is no record file yet, and <code>alr check</code> says so on one line and exits 1. That is the expected result before any work, not a fault. On Windows the file lives under <code>%USERPROFILE%\.alr-emit</code> unless <code>ALR_EMIT_HOME</code> is set. Here is the whole sequence as Diego saw it:</p>
+<div class="highlight"><pre><span></span><code>PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; alr otel start
+alr otel start: started the sink at http://127.0.0.1:4318/&lt;token&gt;/v1/logs (pid 19396; log C:\Users\dv1919\.local\state\o
+penalr\otel\sink.log)
+alr otel start: set CLAUDE_CODE_ENABLE_TELEMETRY, OTEL_LOGS_EXPORTER, OTEL_EXPORTER_OTLP_LOGS_PROTOCOL, OTEL_EXPORTER_OT
+LP_LOGS_ENDPOINT in C:\Users\dv1919\.claude\settings.json
+alr otel start: restart claude: a running claude keeps its old settings until it is restarted
+PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; $env:ALR_EMIT_AGENT_ID = "agent-diego"
+PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; $env:ALR_PRINCIPAL = "diego"
+PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; $env:ALR_EMIT_COST_BASIS = "metered"
+PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; alr check
+alr: no records yet: C:\Users\dv1919\.alr-emit\records.jsonl does not exist (set $ALR_EMIT_SINK or name a file)
+</code></pre></div>
+<p>This page uses Claude Code on both machines.</p>
+<h3 id="2-priya-adds-the-receipt-to-the-plan">2. Priya Adds the Receipt to the Plan<a class="headerlink" href="#2-priya-adds-the-receipt-to-the-plan" title="Permanent link">&para;</a></h3>
+<p>The receipt is new work, so it gets a revision with a reason, exactly as in WE 02. WE 02 already issued version 3, so this one is version 4. Priya issues it at Sam's machine, where the plan has lived since WE 02. It adds two tasks: <code>receipt-card</code> for Diego and <code>receipt-copy</code> for Sam. The file <code>plan-v4.csv</code> is version 3's seven tasks plus the two new ones.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Windows</label><label for="__tabbed_2_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">plan</span> <span class="n">revise</span> <span class="p">-</span><span class="n">-project</span> <span class="n">meeting-cost-meter</span> <span class="p">-</span><span class="n">-basis</span> <span class="n">metered</span> <span class="p">-</span><span class="n">-from</span> <span class="n">plan-v4</span><span class="p">.</span><span class="n">csv</span> <span class="p">-</span><span class="n">-by</span> <span class="n">priya</span> <span class="p">-</span><span class="n">-reason</span> <span class="s1">'Meeting receipt, split between two developers'</span>
+</code></pre></div>
+<p>In PowerShell, use single quotes for <code>--reason</code> and double any <code>'</code> inside the text. Double quotes expand <code>$name</code> and <code>$(...)</code>, and a backtick escapes. Avoid <code>"</code> in the text: Windows PowerShell 5.1 and 7.0 to 7.2 lose it unless it is written <code>\"</code>. The <a href="../we-01/#6-accept-the-finished-work">Windows and macOS quoting</a> is the same as in WE 01.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>plan<span class="w"> </span>revise<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter<span class="w"> </span>--basis<span class="w"> </span>metered<span class="w"> </span>--from<span class="w"> </span>plan-v4.csv<span class="w"> </span>--by<span class="w"> </span>priya<span class="w"> </span>--reason<span class="w"> </span><span class="s2">"Meeting receipt, split between two developers"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr plan revise --project meeting-cost-meter --basis metered --from plan-v4.csv --by priy
+a --reason "Meeting receipt, split between two developers"
+wrote plan meeting-cost-meter (metered) version 4: 9 tasks, budget $36.00 metered, issued by priya at 2026-12-12T20:39:3
+0Z, to ~/.alr-emit/records.jsonl
+</code></pre></div>
+<p>The first attempt was refused, and rightly. The new file carried the sidebar-notes row over from version 3 with its old <code>scope</code> change still in the <code>change</code> column, and OpenALR said so: <code>task meeting-cost-meter:sidebar-notes does not differ from version 3: remove its change</code>, and nothing was written. A task carried forward unchanged has an empty <code>change</code>.</p>
+<h3 id="3-two-desks-one-task-list">3. Two Desks, One Task List<a class="headerlink" href="#3-two-desks-one-task-list" title="Permanent link">&para;</a></h3>
+<p>Each developer tags a session before its first prompt. Diego, on Windows:</p>
+<div class="highlight"><pre><span></span><code>/alr-tag add project:meeting-cost-meter work_type:build task:meeting-cost-meter:receipt-card
+</code></pre></div>
+<p>Sam, on Linux:</p>
+<div class="highlight"><pre><span></span><code>/alr-tag add project:meeting-cost-meter work_type:build task:meeting-cost-meter:receipt-copy
+</code></pre></div>
+<p>Diego's tag confirmation, as Claude Code shows it:</p>
+<div class="highlight"><pre><span></span><code>∷ UserPromptSubmit operation blocked by hook:
+  alr tags: (none) → project:meeting-cost-meter work_type:build task:meeting-cost-meter:receipt-card (from turn
+  1)
+  (alr: "UserPromptSubmit operation blocked by hook" above this reply is Claude Code's wording for a command alr
+  answered itself; it is not an error. Said once per session.)
+</code></pre></div>
+<p>The wording "operation blocked by hook" is Claude Code's. OpenALR answered the command itself, and nothing went wrong.</p>
+<p>Sam starts from Diego's card, because the copy button needs it. Diego builds the card first: the purpose at the top, a line per agenda item, a line per role, and a line per sidebar with its note. Sam pulls Diego's commit from the shared repository and builds the copy button, which turns the card into plain text. The test is a meeting both of them sit in, run on a phone.</p>
+<p><img alt="The meeting receipt on a phone" src="../img/we-03/receipt.png" /></p>
+<p>The receipt shows the purpose "Agree the client's launch date", three agenda lines, the roles Designer and Lead, one sidebar marked "Didn't earn its time", a total of $119.58 for 17 min 30 s, and the Copy button.</p>
+<p>Priya reads the receipt on Diego's screen and grades the reply that produced it, there and then:</p>
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">grade</span> <span class="n">last</span> <span class="n">4</span> <span class="p">-</span><span class="n">-grader</span> <span class="n">priya</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>PS dv1919@KCB-DT208 C:\Users\dv1919\meeting-cost-meter&gt; alr grade last 4 --grader priya
+graded 3e8cc988-97fe-48dd-8990-c8cd57b3415d:t0001: 4/5 by priya
+</code></pre></div>
+<p>In the harness, <code>/alr-grade</code> does the same. The 4 is an example; the grade is hers to give.</p>
+<h4 id="if-you-forget-project">If you forget <code>project:</code><a class="headerlink" href="#if-you-forget-project" title="Permanent link">&para;</a></h4>
+<p>Sam's tag line needs <code>project:meeting-cost-meter</code>, as Diego's has. Without it, his turns belong to a task but to no project. In the take, Sam left it off, and <code>alr ev</code> showed it:</p>
+<div class="highlight"><pre><span></span><code>  meeting-cost-meter:receipt-copy     $3.00  2026-12-12 to 2026-12-12  $0.00             no  $0.00
+...
+in no plan (no project: tag), metered: $0.40, 4 records
+</code></pre></div>
+<p><code>receipt-copy</code> shows AC $0.00 and the cost sits under "in no plan (no project: tag)". <code>alr summary --by task</code> still counted it, because it only needs the task. The fix is to tag the session afterwards, on Sam's machine:</p>
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>tag<span class="w"> </span>--session<span class="w"> </span>last<span class="w"> </span>project:meeting-cost-meter<span class="w"> </span>--by<span class="w"> </span>sam
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr tag --session last project:meeting-cost-meter --by sam
+tagged project:meeting-cost-meter on 2 requests: a2f23598-9bbf-4f52-9181-27b10c7914c5:t0001, a2f23598-9bbf-4f52-9181-27b
+10c7914c5
+</code></pre></div>
+<p>Sam ran it after he had sent Priya his first copy, so the fix reaches her folder with his next copy, in step 7.</p>
+<h3 id="4-collect-the-files-once-each">4. Collect the Files, Once Each<a class="headerlink" href="#4-collect-the-files-once-each" title="Permanent link">&para;</a></h3>
+<p>Every turn is written to the record file on the machine where it ran. Nothing is sent anywhere.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Windows</label><label for="__tabbed_3_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><code>%USERPROFILE%\.alr-emit\records.jsonl</code>, unless <code>ALR_EMIT_HOME</code> is set. If <code>HOME</code> is set, as under Git Bash, it wins over <code>USERPROFILE</code>.</p>
+</div>
+<div class="tabbed-block">
+<p><code>~/.alr-emit/records.jsonl</code>, unless <code>ALR_EMIT_HOME</code> is set.</p>
+</div>
+</div>
+</div>
+<p>At the end of the day each developer sends Priya a copy of their file, and she puts both in one folder under names that say whose they are:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Windows</label><label for="__tabbed_4_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">New-Item</span> <span class="n">-ItemType</span> <span class="n">Directory</span> <span class="n">team-records</span>
+<span class="nb">Copy-Item</span> <span class="p">&lt;</span><span class="n">sam</span><span class="s1">'s file&gt; team-records\sam.jsonl</span>
+<span class="s1">Copy-Item &lt;diego'</span><span class="n">s</span> <span class="n">file</span><span class="p">&gt;</span> <span class="n">team-records</span><span class="p">\</span><span class="n">diego</span><span class="p">.</span><span class="n">jsonl</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>team-records
+cp<span class="w"> </span>&lt;sam<span class="s1">'s file&gt; team-records/sam.jsonl</span>
+<span class="s1">cp &lt;diego'</span>s<span class="w"> </span>file&gt;<span class="w"> </span>team-records/diego.jsonl
+</code></pre></div>
+</div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ ls team-records
+diego.jsonl  sam.jsonl
+</code></pre></div>
+<p>A folder read takes every file in it whose name ends in <code>.jsonl</code>, and nothing else: other files and subfolders are left alone. So a note or a spreadsheet can sit beside the records, but any <code>.jsonl</code> file in the folder is read as records.</p>
+<p>OpenALR writes LF line endings on Windows too, not CRLF, so Diego's copied file reads the same on any platform and gave <code>alr check</code> no trouble.</p>
+<h3 id="5-read-who-did-what">5. Read Who Did What<a class="headerlink" href="#5-read-who-did-what" title="Permanent link">&para;</a></h3>
+<p>Every reading command takes a file or a folder, and reads a folder as one set of records.</p>
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>check<span class="w"> </span>team-records
+alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>agent<span class="w"> </span>team-records
+alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>task<span class="w"> </span>team-records
+alr<span class="w"> </span>ev<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter<span class="w"> </span>team-records
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ alr check team-records
+56 records (31 current), 2 grades, 0 cost corrections, 15 tag events
+4 plan versions and 7 acceptances (1 project); they change no total
+warning: 5 turns on task meeting-cost-meter:sidebar-notes carry work_type:plan; the plan says build
+</code></pre></div>
+<p>The check finds no problem. Its one warning is about an earlier task, from WE 02, not about the receipt.</p>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ alr summary --by agent team-records
+agent        records  input  output  cache rd  cache wr  metered  est.
+-----------  -------  -----  ------  --------  --------  -------  ----
+agent-sam         29    308    101k      6.6M      213k    $4.77
+agent-diego        2     40   17.6k      976k     46.1k  $0.7978
+-----------  -------  -----  ------  --------  --------  -------  ----
+total             31    348    119k      7.6M      260k    $5.57
+
+31 current records, 31 requests.
+Reported cost is the figure on each record, kept per cost basis and never added across bases. '+' marks a lower bound (a
+ figure in it is unknown or partial).
+est.: ESTIMATE from price book alr-prices/0.3 as of 2026-11-20 (estimate at public API list prices as of 2026-11-20; not
+ a bill); only for records with no reported cost; never added to reported cost.
+</code></pre></div>
+<p>The same folder in the dashboard (<code>alr dashboard --out team-dashboard team-records</code>), its Breakdown set to tasks down the side and agents across, metered cost in each cell. The receipt card sits in Diego's column and the copy button in Sam's; every earlier task is Sam's:</p>
+<p><img alt="The dashboard's Breakdown: tasks as rows, agent-diego and agent-sam as columns, metered cost. receipt-card $0.80 under agent-diego, receipt-copy $0.34 under agent-sam, totals $0.80, $4.77 and $5.57." src="../img/we-03/dash-task-by-agent.png" /></p>
+<p>Its Sessions view lists each Claude Code session with the agent that ran it: five of Sam's on Linux across the project's life, and Diego's one session on Windows, all from one folder and no server.</p>
+<p><img alt="The dashboard's Sessions table: six sessions, five by agent-sam and one by agent-diego, each with harness claude-code, model claude-opus-5-5, records, turns and metered cost; total 31 records, $5.57." src="../img/we-03/dash-sessions.png" /></p>
+<p><code>alr ev</code> reads the plan against the same folder. The top of it, and the two receipt rows:</p>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ alr ev --project meeting-cost-meter team-records
+earned value as of 2026-12-12 20:47:57 UTC (SPEC section 9.3)
+
+plan meeting-cost-meter (metered): version 4 in force, issued 2026-12-12T20:39:30Z by priya
+  BAC $36.00  EV $29.00  AC $5.17  PV $29.00
+  CPI 5.61  SPI 1.00
+  ...
+  meeting-cost-meter:receipt-card     $4.00  2026-12-12 to 2026-12-12  $0.00             no  $0.80
+  meeting-cost-meter:receipt-copy     $3.00  2026-12-12 to 2026-12-12  $0.00             no  $0.00
+  ...
+in no plan (no project: tag), metered: $0.40, 4 records
+</code></pre></div>
+<p>Neither receipt task is accepted yet, so it earns nothing. And receipt-copy shows no cost at all: Sam's turns carried no <code>project:</code> tag, so the plan could not see them (the fix is in step 3's aside; it reaches this folder in step 7). The full read comes after Priya accepts, in step 7.</p>
+<h3 id="6-accept-the-work">6. Accept the Work<a class="headerlink" href="#6-accept-the-work" title="Permanent link">&para;</a></h3>
+<p>The receipt works on her phone, so Priya accepts both tasks. She does it at Sam's machine, beside the plan, with her own name:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Windows</label><label for="__tabbed_5_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="n">alr</span> <span class="n">accept</span> <span class="p">-</span><span class="n">-project</span> <span class="n">meeting-cost-meter</span> <span class="p">-</span><span class="n">-task</span> <span class="n">meeting-cost-meter</span><span class="p">:</span><span class="n">receipt-card</span> <span class="p">-</span><span class="n">-grade</span> <span class="n">4</span> <span class="p">-</span><span class="n">-by</span> <span class="n">priya</span> <span class="p">-</span><span class="n">-evidence</span> <span class="s1">'&lt;where she checked it&gt;'</span> <span class="p">-</span><span class="n">-reason</span> <span class="s1">'&lt;why it passes&gt;'</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>alr<span class="w"> </span>accept<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter<span class="w"> </span>--task<span class="w"> </span>meeting-cost-meter:receipt-card<span class="w"> </span>--grade<span class="w"> </span><span class="m">4</span><span class="w"> </span>--by<span class="w"> </span>priya<span class="w"> </span>--evidence<span class="w"> </span><span class="s2">"&lt;where she checked it&gt;"</span><span class="w"> </span>--reason<span class="w"> </span><span class="s2">"&lt;why it passes&gt;"</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>She repeats it for <code>meeting-cost-meter:receipt-copy</code>. <code>--by</code> overrides <code>ALR_PRINCIPAL</code>, which is <code>sam</code> in that window. <code>--evidence</code> and <code>--reason</code> are capped at 1,000 characters each, and a value cannot start with <code>-</code>. The take ran both acceptances at Sam's machine, where the plan lives. It did not try <code>alr accept</code> from a machine that holds no plan.</p>
+<div class="highlight"><pre><span></span><code>sam@studio:meeting-cost-meter$ alr accept --project meeting-cost-meter --task meeting-cost-meter:receipt-card --grade 4
+--by priya --evidence "The receipt at phone width after a test meeting; the agenda and role lines each add up to the tot
+al" --reason "Purpose, agenda items, roles and sidebars each costed, as the brief asked"
+accepted meeting-cost-meter:receipt-card: seq 1, by priya, grade 4, to ~/.alr-emit/records.jsonl
+sam@studio:meeting-cost-meter$ alr accept --project meeting-cost-meter --task meeting-cost-meter:receipt-copy --grade 3
+--by priya --evidence "Sam's session: Copy tested in a headless browser, text checked line by line" --reason "Copies the
+ card as plain text; a paste on a real phone is still to be tried"
+accepted meeting-cost-meter:receipt-copy: seq 1, by priya, grade 3, to ~/.alr-emit/records.jsonl
+</code></pre></div>
+<p>She grades the card 4 and the copy button 3: the copy was tested in a headless browser, and a paste on a real phone is still to be tried.</p>
+<h3 id="7-one-file-too-many">7. One File Too Many<a class="headerlink" href="#7-one-file-too-many" title="Permanent link">&para;</a></h3>
+<p>The acceptances are records too, and they are in Sam's file now, so Priya asks Sam for a fresh copy. A record file only grows: the new copy holds everything the old one did, plus the two acceptances. She saves it next to the first one, as <code>sam-2.jsonl</code>, and reads again.</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>&lt;sam<span class="err">'</span>s<span class="w"> </span>new<span class="w"> </span>file&gt;<span class="w"> </span>team-records/sam-2.jsonl
+alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>agent<span class="w"> </span>team-records
+</code></pre></div>
+<p>Every record from Sam's first copy is now in the folder twice. OpenALR does not guess which copy to keep, and it does not add them twice. It leaves out every copy of a repeated <code>alr_id</code> and sums what is left. It does not refuse the set, and it does not stop. Look at what the table says:</p>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ ls team-records
+diego.jsonl  sam-2.jsonl  sam.jsonl
+priya@studio:priya$ alr summary --by agent team-records
+agent        records  input  output  cache rd  cache wr  metered  est.
+-----------  -------  -----  ------  --------  --------  -------  ----
+agent-diego        2     40   17.6k      976k     46.1k  $0.7978
+-----------  -------  -----  ------  --------  --------  -------  ----
+total              2     40   17.6k      976k     46.1k  $0.7978
+
+2 current records, 2 requests.
+Reported cost is the figure on each record, kept per cost basis and never added across bases. '+' marks a lower bound (a
+ figure in it is unknown or partial).
+est.: ESTIMATE from price book alr-prices/0.3 as of 2026-11-20 (estimate at public API list prices as of 2026-11-20; not
+ a bill); only for records with no reported cost; never added to reported cost.
+17 tag events match no record held; 'alr check' lists them.
+53 lines or records could not be used; 'alr check' lists them.
+</code></pre></div>
+<p>The table is wrong, and only its last lines say so: all of Sam's work is gone, and only Diego's two records, $0.7978, are left. The last lines are the warning. They say how many lines could not be used and point at <code>alr check</code>, which names each repeat, with both files and lines, and says "every copy left out". There are 144 lines in all; these are the first:</p>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ alr check team-records
+3 records (2 current), 3 grades, 0 cost corrections, 32 tag events
+4 plan versions and 9 acceptances (1 project); they change no total
+problem: alr_id 6141d755-2f81-5b50-b153-cdeb3d5543c6: repeated 2 times (team-records/sam-2.jsonl:1, team-records/sam.jso
+nl:1); every copy left out
+problem: alr_id 7bcc6218-88ac-52c4-8c6e-ddd08d10f353: repeated 2 times (team-records/sam-2.jsonl:2, team-records/sam.jso
+nl:2); every copy left out
+problem: alr_id 50310b1d-09ff-50f6-8c6e-381a6b8d7d10: repeated 2 times (team-records/sam-2.jsonl:3, team-records/sam.jso
+nl:3); every copy left out
+...
+</code></pre></div>
+<p>The dashboard says the same thing in its Data Health section, built over the same folder: 53 problem lines from loading, and only 2 records current.</p>
+<p><img alt="The dashboard's Data Health section over the folder with Sam's file twice: Problem lines from loading 53; checks below show records_read 3, records_current 2, problems 53." src="../img/we-03/dash-dup-health.png" /></p>
+<p>The lesson is to watch the "could not be used" line, and to run <code>alr check</code> after collecting. Each record carries an id that must be unique in a set, so a repeat means the collecting went wrong, not the work. The fix is to replace the old copy rather than add a new one:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Windows</label><label for="__tabbed_6_2">macOS and Linux</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="nb">Move-Item</span> <span class="n">-Force</span> <span class="n">team-records</span><span class="p">\</span><span class="n">sam</span><span class="p">-</span><span class="n">2</span><span class="p">.</span><span class="n">jsonl</span> <span class="n">team-records</span><span class="p">\</span><span class="n">sam</span><span class="p">.</span><span class="n">jsonl</span>
+<span class="n">alr</span> <span class="n">ev</span> <span class="p">-</span><span class="n">-project</span> <span class="n">meeting-cost-meter</span> <span class="n">team-records</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>mv<span class="w"> </span>team-records/sam-2.jsonl<span class="w"> </span>team-records/sam.jsonl
+alr<span class="w"> </span>ev<span class="w"> </span>--project<span class="w"> </span>meeting-cost-meter<span class="w"> </span>team-records
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>With the old copy replaced, both receipt tasks show as accepted. Priya reads it once the planned day has ended in UTC, so PV is the full budget:</p>
+<div class="highlight"><pre><span></span><code>priya@studio:priya$ alr ev --project meeting-cost-meter team-records
+earned value as of 2026-12-13 00:01:21 UTC (SPEC section 9.3)
+
+plan meeting-cost-meter (metered): version 4 in force, issued 2026-12-12T20:39:30Z by priya
+  BAC $36.00  EV $36.00  AC $5.51  PV $36.00
+  CPI 6.53  SPI 1.00
+  task                               budget                   planned     PV       accepted     AC
+  ---------------------------------  ------  ------------------------  -----  -------------  -----
+  meeting-cost-meter:layout-timer     $5.00  2026-12-01 to 2026-12-01  $5.00  yes, by priya  $0.33
+  meeting-cost-meter:rates-total      $5.00  2026-12-01 to 2026-12-01  $5.00  yes, by priya  $0.34
+  meeting-cost-meter:summary-polish   $4.00  2026-12-01 to 2026-12-01  $4.00  yes, by priya  $0.65
+  meeting-cost-meter:role-rates       $4.00  2026-12-05 to 2026-12-05  $4.00  yes, by priya  $0.59
+  meeting-cost-meter:purpose-line     $2.00  2026-12-05 to 2026-12-05  $2.00  yes, by priya  $0.48
+  meeting-cost-meter:agenda-limits    $5.00  2026-12-05 to 2026-12-05  $5.00  yes, by priya  $0.88
+  meeting-cost-meter:sidebar-notes    $4.00  2026-12-06 to 2026-12-06  $4.00  yes, by priya  $0.78
+  meeting-cost-meter:receipt-card     $4.00  2026-12-12 to 2026-12-12  $4.00  yes, by priya  $0.80
+  meeting-cost-meter:receipt-copy     $3.00  2026-12-12 to 2026-12-12  $3.00  yes, by priya  $0.34
+  AC in no task: unassigned $0.30, ambiguous $0.00
+  against version 1: EV $14.00  CPI 2.54
+    meeting-cost-meter:role-rates: - to $4.00 (scope in version 2)
+    meeting-cost-meter:purpose-line: - to $2.00 (scope in version 2)
+    meeting-cost-meter:agenda-limits: - to $5.00 (scope in version 2)
+    meeting-cost-meter:sidebar-notes: - to $4.00 (scope in version 3)
+    meeting-cost-meter:receipt-card: - to $4.00 (scope in version 4)
+    meeting-cost-meter:receipt-copy: - to $3.00 (scope in version 4)
+  worth it: meeting-cost-meter:layout-timer: baseline $360.00 estimate beside AC $0.33
+  worth it: meeting-cost-meter:rates-total: baseline $360.00 estimate beside AC $0.34
+  worth it: meeting-cost-meter:summary-polish: baseline $240.00 estimate beside AC $0.65
+  worth it: meeting-cost-meter:role-rates: baseline $360.00 estimate beside AC $0.59
+  worth it: meeting-cost-meter:purpose-line: baseline $120.00 estimate beside AC $0.48
+  worth it: meeting-cost-meter:agenda-limits: baseline $360.00 estimate beside AC $0.88
+  worth it: meeting-cost-meter:sidebar-notes: baseline $240.00 estimate beside AC $0.78
+  worth it: meeting-cost-meter:receipt-card: baseline $240.00 estimate beside AC $0.80
+  worth it: meeting-cost-meter:receipt-copy: baseline $120.00 estimate beside AC $0.34
+  worth it, accepted tasks: baseline $2,400.00 (estimate) beside AC $5.21
+in no plan (no project: tag), metered: $0.06, 2 records
+</code></pre></div>
+<h2 id="what-the-records-said">What the Records Said<a class="headerlink" href="#what-the-records-said" title="Permanent link">&para;</a></h2>
+<p>One turn from each machine, the tag Sam added afterwards, and Priya's acceptance of the card. Fields are cut down to the ones that matter here; each line is otherwise as written.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3e8cc988-97fe-48dd-8990-c8cd57b3415d:t0001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"agent-diego"</span><span class="p">,</span><span class="w"> </span><span class="nt">"harness"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-code"</span><span class="p">,</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metered"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_share_usd"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7412</span><span class="p">,</span><span class="w"> </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"project:meeting-cost-meter"</span><span class="p">,</span><span class="w"> </span><span class="s2">"work_type:build"</span><span class="p">,</span><span class="w"> </span><span class="s2">"task:meeting-cost-meter:receipt-card"</span><span class="p">]}</span>
+<span class="p">{</span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a2f23598-9bbf-4f52-9181-27b10c7914c5:t0001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"agent_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"agent-sam"</span><span class="p">,</span><span class="w"> </span><span class="nt">"harness"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-code"</span><span class="p">,</span><span class="w"> </span><span class="nt">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"claude-opus-5-5"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_basis"</span><span class="p">:</span><span class="w"> </span><span class="s2">"metered"</span><span class="p">,</span><span class="w"> </span><span class="nt">"cost_share_usd"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3083</span><span class="p">,</span><span class="w"> </span><span class="nt">"tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"work_type:build"</span><span class="p">,</span><span class="w"> </span><span class="s2">"task:meeting-cost-meter:receipt-copy"</span><span class="p">]}</span>
+<span class="p">{</span><span class="nt">"tag"</span><span class="p">:</span><span class="w"> </span><span class="s2">"project:meeting-cost-meter"</span><span class="p">,</span><span class="w"> </span><span class="nt">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"add"</span><span class="p">,</span><span class="w"> </span><span class="nt">"request_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"a2f23598-9bbf-4f52-9181-27b10c7914c5:t0001"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tagged_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sam"</span><span class="p">}</span>
+<span class="p">{</span><span class="nt">"task"</span><span class="p">:</span><span class="w"> </span><span class="s2">"meeting-cost-meter:receipt-card"</span><span class="p">,</span><span class="w"> </span><span class="nt">"accepted_by"</span><span class="p">:</span><span class="w"> </span><span class="s2">"priya"</span><span class="p">,</span><span class="w"> </span><span class="nt">"grade"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="nt">"evidence"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The receipt at phone width after a test meeting; the agenda and role lines each add up to the total"</span><span class="p">}</span>
+</code></pre></div>
+<p>This excerpt is the lesson of the page in four lines. The turns carry an <code>agent_id</code>, the agent that did the work. The acceptance carries a person, the one who answers for it. They are joined only by the task tag. Sam's turn line still says what it said when it was written; the project tag he forgot is a separate line that adds it, written later and signed by him.</p>
+<div class="highlight"><pre><span></span><code>agent        records  input  output  cache rd  cache wr  metered  est.
+-----------  -------  -----  ------  --------  --------  -------  ----
+agent-sam         29    308    101k      6.6M      213k    $4.77
+agent-diego        2     40   17.6k      976k     46.1k  $0.7978
+-----------  -------  -----  ------  --------  --------  -------  ----
+total             31    348    119k      7.6M      260k    $5.57
+</code></pre></div>
+<p>Two rows, one per agent. Sam's row is all of his work on the project since WE 00; Diego's is the receipt card alone. The figures are what each agent's turns cost on their basis. They are not a ranking of Sam and Diego, who built different halves of the receipt.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Who</th>
+<th>Budget (version 4)</th>
+<th>Cost, metered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>meeting-cost-meter:receipt-card</code></td>
+<td>Diego, Windows</td>
+<td>$4.00</td>
+<td>$0.7978</td>
+</tr>
+<tr>
+<td><code>meeting-cost-meter:receipt-copy</code></td>
+<td>Sam, Linux</td>
+<td>$3.00</td>
+<td>$0.3439</td>
+</tr>
+</tbody>
+</table>
+<p>From <code>alr summary --by task team-records</code>; the budgets are plan version 4's.</p>
+<p>The receipt's two tasks come from two machines into one table, because both developers tagged to the same task list. Without the tags, the folder would still add up, but not to anything in the plan.</p>
+<p><strong>CPI 6.53, SPI 1.00.</strong> The whole plan, $36.00 of budget, is earned for $5.51 of metered agent cost. SPI is 1.00 because every task in the plan, the receipt included, is accepted as of the read.</p>
+<p>Charged and API-equivalent figures stay in separate columns, and a cost nobody reported shows as <code>?</code> in <code>alr summary</code>, with <code>+</code> for a lower bound. A folder is a way to read records together; it never merges two bases into one total.</p>
+<p><code>alr dashboard</code> takes the folder too (<code>alr dashboard --out team-dashboard team-records</code>); its Breakdown grouped by agent is the table at the top of this page.</p>
+<p>The timer's receipt and OpenALR's summary are doing the same job this week. One says what each role cost in a meeting. The other says what each agent cost building it.</p>
+<h2 id="the-decision">The Decision<a class="headerlink" href="#the-decision" title="Permanent link">&para;</a></h2>
+<p>Priya has the receipt on her phone, the two tasks against their budgets, and her own grade and acceptance on each. She accepted both. The question she still has to answer is whether splitting the receipt between two people made it sooner, cheaper or neither. The records show what each agent's work cost and when it happened. They do not say whether two desks beat one.</p>
+<div class="admonition note">
+<p class="admonition-title">Priya's call</p>
+<p>"Splitting it didn't save time or money on a two-hour job, but I'd split again when the pieces are bigger and really separate."</p>
+</div>
+<h2 id="for-your-role">For Your Role<a class="headerlink" href="#for-your-role" title="Permanent link">&para;</a></h2>
+<div class="admonition note">
+<p class="admonition-title">For Developers</p>
+<p>Make the three settings before the harness starts, in the window that starts it. Tag each session with the shared project and task before the first prompt, and your work joins the team's with nothing else to do. Leave off <code>project:</code> and your cost lands in no plan. Your agent id names your agent, not you.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Managers</p>
+<p>You can read the whole project from a folder: by agent, by task and as earned value. Copy each machine's file once, and replace it rather than add a second copy. After collecting, run <code>alr check</code>. Accept in your own name, because the acceptance is your judgment on the record.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Finance</p>
+<p>Two machines are still one ledger when their files are read together, and costs keep their basis: charged figures and API-equivalent estimates are never added. No cost is counted twice: every copy of a repeated record is left out, and <code>alr check</code> names them. A folder with a repeat reads low, not high, until the extra copy is removed.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">For Executives</p>
+<p>Ask what the second developer changed in the records, not who is faster. Two agents, one task list and one person accepting is how the work stays readable as the team grows. The receipt itself cost $1.14 in agent work against a $7.00 budget.</p>
+</div>
+<h2 id="next">Next<a class="headerlink" href="#next" title="Permanent link">&para;</a></h2>
+<p>Copying files by hand works for two people and a few weeks. In <em>WE 04: Month-End Close</em> (coming Tuesday, January 5), December is over: Mei, the bookkeeper, takes the month's records from both machines, ties them to a summary and turns them into a journal for QuickBooks Online, while the timer gets a meeting history and a monthly total of its own.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+  
+  <p class="page-feedback">
+    <a href="https://github.com/openalr/openalr/issues/new?title=Docs%3A%20WE%2003%3A%20A%20Second%20Developer&amp;body=Page%3A%20https%3A//openalr.org/examples/we-03/%0A%0AWhat%20is%20wrong%20or%20missing%3A%0A&amp;labels=docs" target="_blank" rel="noopener">Report a problem with this page</a>
+  </p>
+  
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  <div class="md-copyright__highlight">
+    OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
+  </div>
+  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://bsky.app/profile/openalr.org" target="_blank" rel="noopener" title="OpenALR on Bluesky" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3M288 227.1c-26.1-50.7-97.1-145.2-163.1-191.8C61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3.5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9C220.6 589.1 265.1 437.8 288 361.1c22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4.4 6.7.9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7C566.9 194 576 75 576 58.4s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8C385.1 81.9 314.1 176.4 288 227.1"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://www.linkedin.com/company/openalr/" target="_blank" rel="noopener" title="OpenALR on LinkedIn" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.top", "search.suggest", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.525ec568.min.js"></script>
+      
+        <script src="../../javascripts/tworow.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+    
+  </body>
+</html>

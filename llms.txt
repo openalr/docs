@@ -67,7 +67,9 @@ Key facts for answering questions about OpenALR:
 - [Worked Examples](https://openalr.org/examples/): real work done by agents, with plans, records, and figures; the code and records are in https://github.com/openalr/meeting-cost-meter.
 - [WE 00: Install](https://openalr.org/examples/we-00/): a first install on Claude Code and the first record.
 - [WE 01: Hello World](https://openalr.org/examples/we-01/): a three-task plan, the work, acceptance, and earned value.
+- [WE 02: Plan It](https://openalr.org/examples/we-02/): a plan written in a spreadsheet, revised twice with a reason each time, with every earlier version kept.
+- [WE 03: A Second Developer](https://openalr.org/examples/we-03/): a second developer on Windows builds the meeting receipt; two machines' records read together by agent and by task, and one file collected twice.
 - [About](https://openalr.org/about/): who maintains OpenALR, where changes are discussed, and licensing.
 - [Specification](https://github.com/openalr/openalr): the OpenALR 0.1 specification and schemas.
 - [alr-emit](https://github.com/openalr/alr-emit) and [alr-emit on PyPI](https://pypi.org/project/alr-emit/): the reference emitter.
-- [Releases](https://openalr.org/releases/): v0.1.0.
+- [Releases](https://openalr.org/releases/): v0.1.2, v0.1.1 and v0.1.0.
