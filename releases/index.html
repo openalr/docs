@@ -1021,6 +1021,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../how-to/export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../how-to/command-examples/" class="md-nav__link">
         
   
@@ -1462,6 +1483,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v020" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.2.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v012" class="md-nav__link">
     <span class="md-ellipsis">
       v0.1.2
@@ -1543,6 +1573,15 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v020" class="md-nav__link">
+    <span class="md-ellipsis">
+      v0.2.0
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v012" class="md-nav__link">
     <span class="md-ellipsis">
       v0.1.2
@@ -1586,6 +1625,85 @@
 
 
 <h1 id="releases">Releases<a class="headerlink" href="#releases" title="Permanent link">&para;</a></h1>
+<h2 id="v020">v0.2.0<a class="headerlink" href="#v020" title="Permanent link">&para;</a></h2>
+<p>Two new commands, <code>alr export</code> and <code>alr send</code>; exact copies of a record are read
+as one; and a set of fixes to the dashboard, the tag commands, and <code>alr otel</code>.
+Your records and your configuration are as in 0.1.2, with one change to how a
+repeated record is read (the first item below). No record or field changed:
+the record schemas are as in 0.1.2.</p>
+<div class="highlight"><pre><span></span><code><span class="go">uv tool upgrade alr-emit</span>
+</code></pre></div>
+<ul>
+<li><strong>Exact copies of a record are read as one record, with a warning.</strong> A record
+  set that repeats an <code>alr_id</code> is still invalid. When every copy is the same
+  record, <code>alr summary</code>, <code>alr turns</code>, <code>alr ev</code>, <code>alr report</code>, the dashboard, and
+  <code>alr check</code> read the copies as one, and every figure is the one the set
+  without the copies gives. <code>alr check</code> warns, naming the id and the <code>file:line</code>
+  of each copy; a warning does not change the exit status. Before, all the
+  copies were left out.</li>
+<li><strong>Conflicting copies are still refused.</strong> Two different records under one
+  <code>alr_id</code> are a problem as before: every copy is left out and <code>alr check</code> names
+  the id.</li>
+<li><strong><code>alr export</code> writes your usable record documents to one stream.</strong> It writes
+  every document <code>alr summary</code> can use (records, tag events, grades, cost
+  corrections, plans, and acceptances) as its own line, in file order.
+  <code>--since</code>, <code>--until</code>, and <code>--project</code> filter it, <code>--out FILE</code> writes the
+  result to a file, and <code>--redact</code> replaces names with keyed-hash tokens.
+  <code>alr export --state FILE</code> prints only the lines added since the last run. See
+  <a href="../how-to/export-and-send/">Export and Send Your Records</a>.</li>
+<li><strong><code>alr send</code> posts your records to an ingest endpoint over HTTPS.</strong> It sends
+  every complete line added since the last send, byte for byte, in batches of at
+  most 1,000 lines and 1 MiB, to the destination you configure. The token comes
+  from <code>ALR_SEND_TOKEN</code> or the <code>send.token</code> file in the OpenALR home, never from
+  the command line, and is never printed. TLS always verifies. <code>--dry-run</code>
+  prints the batches a send would make and opens no connection. <code>alr send</code>
+  connects only to the destination you configure, and only when you run it.</li>
+<li><strong>A line over the size cap is skipped, never sent.</strong> A line may be at most
+  1 MiB, or less when the service says so. <code>alr send</code> reports a longer line
+  locally, with its size and its hash and never its content, and does not report
+  it again on the next run. The lines around it go as usual.</li>
+<li><strong>A running session's tags can be changed from a shell.</strong> <code>alr tag --session
+  SESSION_ID --from-now TAG -TAG --reason TEXT</code> changes the tags in force for a
+  session that is still running, with nobody at the harness. The change takes
+  effect from the session's next turn and writes nothing to past records.
+  <code>/alr-tag undo</code> reverts it.</li>
+<li><strong>The dashboard's Turns counts turn records only.</strong> The Turns figures of the
+  Breakdown and of the Sessions screen counted every turn twice (32 shown for 16
+  turns). They now match the number of turns <code>alr turns</code> lists, except that a
+  child turn whose parent is a synthetic record left out of the page is no longer
+  counted, so the page's Turns can be lower than the count <code>alr turns</code> gives when
+  that command includes synthetic records.</li>
+<li><strong>The Earned Value Status column no longer breaks a word.</strong> "accepted" was
+  split across two lines in a narrow window; the column now stays on one line.</li>
+<li><strong><code>/alr-plan</code> says who it will issue the plan as.</strong> Before it asks whether to
+  issue, the interview names the issuer: the name given with <code>--by</code>, else
+  <code>ALR_PRINCIPAL</code>.</li>
+<li><strong><code>alr uninstall --help</code> names the right home.</strong> The <code>--home</code> option now reads
+  "the home to remove from".</li>
+<li><strong>Fixes to <code>alr otel</code>.</strong> <code>alr otel stop</code> ends only the sink it started, and
+  refuses a pid that another process has taken since. <code>alr otel start</code> ends a
+  sink that does not answer in time by its own pid file. <code>alr otel stop</code> says so
+  when another <code>alr otel</code> command is checking the sink. Several Claude Code
+  settings files can now share one sink.</li>
+<li><strong>Tag checks.</strong> A plain <code>alr tag</code> checks what it writes after it takes the
+  record file's lock. The session tag file refuses what <code>/alr-tag add</code> refuses.
+  The <code>alr trust</code> question shows only the tags it would apply, and a trusted
+  project config's refused default tag is named by its entry number in one
+  stderr note.</li>
+<li><strong>Upgrade notes.</strong> Your records and your configuration are read as before.
+  Nothing is sent anywhere until you configure a destination and run <code>alr send</code>.
+  Two environment variables belong to it: <code>ALR_SEND_TOKEN</code> (the bearer token;
+  else the <code>send.token</code> file in the OpenALR home) and <code>ALR_DESTINATION</code> (the
+  https destination; else the <code>destination</code> key of your user config, or
+  <code>--destination</code>). A dashboard built by 0.1.2 has data version 9, which the
+  0.2.0 page does not read: run <code>alr dashboard</code> again.</li>
+<li><strong>Known limits.</strong> The "Known limitations" section of the manual lists them,
+  per harness. They are the same as in 0.1.2, except the line on <code>transmit</code> and
+  <code>destination</code>: a routed <code>transmit</code> or <code>destination</code> is recorded and shown
+  only, and <code>alr send</code> is the one command that sends, only when you run it, to
+  the destination you give it (<code>--destination</code>, <code>ALR_DESTINATION</code> or your user
+  config).</li>
+</ul>
 <h2 id="v012">v0.1.2<a class="headerlink" href="#v012" title="Permanent link">&para;</a></h2>
 <p>One fix: a false warning. Your records, your configuration, and every figure
 are as in 0.1.1.</p>
@@ -1706,7 +1824,7 @@ README, which is the package's page on
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

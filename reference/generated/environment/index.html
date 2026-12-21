@@ -1021,6 +1021,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../how-to/export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../how-to/command-examples/" class="md-nav__link">
         
   
@@ -1752,6 +1773,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#alr_send_token" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_SEND_TOKEN
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#alr_tagger" class="md-nav__link">
     <span class="md-ellipsis">
       ALR_TAGGER
@@ -2383,6 +2413,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#alr_send_token" class="md-nav__link">
+    <span class="md-ellipsis">
+      ALR_SEND_TOKEN
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#alr_tagger" class="md-nav__link">
     <span class="md-ellipsis">
       ALR_TAGGER
@@ -2679,6 +2718,7 @@
 <li><a href="#env-alr-rates-sha256"><code>ALR_RATES_SHA256</code></a></li>
 <li><a href="#env-alr-record-file-mode"><code>ALR_RECORD_FILE_MODE</code></a></li>
 <li><a href="#env-alr-repo-settings"><code>ALR_REPO_SETTINGS</code></a></li>
+<li><a href="#env-alr-send-token"><code>ALR_SEND_TOKEN</code></a></li>
 <li><a href="#env-alr-tagger"><code>ALR_TAGGER</code></a></li>
 <li><a href="#env-alr-tags"><code>ALR_TAGS</code></a></li>
 <li><a href="#env-alr-tag-checks"><code>ALR_TAG_CHECKS</code></a></li>
@@ -2883,6 +2923,12 @@
 <ul>
 <li>Read by: <code>alr_emit.config</code></li>
 </ul>
+<p><a id="env-alr-send-token"></a></p>
+<h3 id="alr_send_token"><code>ALR_SEND_TOKEN</code><a class="headerlink" href="#alr_send_token" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Read by: <code>alr_emit.send_plan</code></li>
+<li>From the code: The bearer token alr send presents to the ingest endpoint; it wins over the token file.</li>
+</ul>
 <p><a id="env-alr-tagger"></a></p>
 <h3 id="alr_tagger"><code>ALR_TAGGER</code><a class="headerlink" href="#alr_tagger" title="Permanent link">&para;</a></h3>
 <ul>
@@ -3068,7 +3114,7 @@
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

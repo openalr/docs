@@ -1021,6 +1021,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../how-to/export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../how-to/command-examples/" class="md-nav__link">
         
   
@@ -1397,6 +1418,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alr-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr export
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alr-grade" class="md-nav__link">
     <span class="md-ellipsis">
       alr grade
@@ -1652,6 +1682,15 @@
   <a href="#alr-report" class="md-nav__link">
     <span class="md-ellipsis">
       alr report
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#alr-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr send
     </span>
   </a>
   
@@ -1941,6 +1980,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alr-export" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr export
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alr-grade" class="md-nav__link">
     <span class="md-ellipsis">
       alr grade
@@ -2202,6 +2250,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#alr-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      alr send
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#alr-summary" class="md-nav__link">
     <span class="md-ellipsis">
       alr summary
@@ -2297,7 +2354,7 @@
 <h2 id="alr"><code>alr</code><a class="headerlink" href="#alr" title="Permanent link">&para;</a></h2>
 <p>Read OpenALR record files on this machine.</p>
 <div class="highlight"><pre><span></span><code>usage: alr [-h] [--version]
-           {summary,journal,turns,tail,report,dashboard,grade,tag,install,uninstall,hook,otel-sink,otel-env,otel,syslog,prices,projects,plan,accept,trust,ev,check} ...
+           {summary,journal,turns,tail,report,dashboard,grade,tag,install,uninstall,hook,otel-sink,otel-env,otel,export,syslog,send,prices,projects,plan,accept,trust,ev,check} ...
 </code></pre></div>
 <p>Arguments:</p>
 <ul>
@@ -2309,6 +2366,7 @@
 <li><a href="#alr-check"><code>alr check</code></a>: list lines and documents the viewer could not use, and whether Hermes can load the alr-emit plugin</li>
 <li><a href="#alr-dashboard"><code>alr dashboard</code></a>: write the static dashboard to a directory</li>
 <li><a href="#alr-ev"><code>alr ev</code></a>: earned value per plan: BAC, EV, AC, PV, CPI, SPI (SPEC section 9.3; read-only)</li>
+<li><a href="#alr-export"><code>alr export</code></a>: write the usable record documents to one stream, optionally filtered or redacted</li>
 <li><a href="#alr-grade"><code>alr grade</code></a>: grade a request 1 (worst) to 5 (best)</li>
 <li><a href="#alr-hook"><code>alr hook</code></a>: what an installed hook runs (hands the event on)</li>
 <li><a href="#alr-install"><code>alr install</code></a>: wire the emitters into a harness (shows a preview first)</li>
@@ -2320,9 +2378,10 @@
 <li><a href="#alr-prices"><code>alr prices</code></a>: the price book used for estimates, and your local rates</li>
 <li><a href="#alr-projects"><code>alr projects</code></a>: the project list (alr-projects.csv) against the records</li>
 <li><a href="#alr-report"><code>alr report</code></a>: write a single-file HTML report</li>
+<li><a href="#alr-send"><code>alr send</code></a>: post the new record lines to the ingest endpoint you configure, over https (uses the network)</li>
 <li><a href="#alr-summary"><code>alr summary</code></a>: tokens and cost by day, model, harness, agent, tag or a reserved tag key</li>
 <li><a href="#alr-syslog"><code>alr syslog</code></a>: forward records already on disk to a syslog receiver</li>
-<li><a href="#alr-tag"><code>alr tag</code></a>: add (or --remove, --move) a tag on a request after the fact</li>
+<li><a href="#alr-tag"><code>alr tag</code></a>: add (or --remove, --move) a tag on a request after the fact; with --session and --from-now, change a live session's tags from its next turn</li>
 <li><a href="#alr-tail"><code>alr tail</code></a>: the newest records; -f follows the file</li>
 <li><a href="#alr-trust"><code>alr trust</code></a>: trust a repository's project settings (.alr/config.toml) by their SHA-256, or --revoke or --list the trusted ones</li>
 <li><a href="#alr-turns"><code>alr turns</code></a>: the records of one session, in order</li>
@@ -2392,6 +2451,24 @@
 <li><code>--as-of TIMESTAMP</code> (option): the instant to report (RFC 3339 with an offset; default: now), shown in UTC to the second; a plan's planned days are UTC days</li>
 <li><code>--json</code> (option): machine-readable output</li>
 </ul>
+<p><a id="alr-export"></a></p>
+<h2 id="alr-export"><code>alr export</code><a class="headerlink" href="#alr-export" title="Permanent link">&para;</a></h2>
+<p>write the usable record documents to one stream, optionally filtered or redacted</p>
+<div class="highlight"><pre><span></span><code>usage: alr export [-h] [--out FILE] [--since TIME] [--until TIME] [--project P]
+                  [--redact] [--redact-key-file FILE] [--state FILE]
+                  [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--out FILE</code> (option): file to write, mode 0600 (default: standard output)</li>
+<li><code>--since TIME</code> (option): only records finished at or after this RFC 3339 time (with an offset)</li>
+<li><code>--until TIME</code> (option): only records finished before this RFC 3339 time (with an offset)</li>
+<li><code>--project P</code> (option): only records whose project: tag, as resolved, is P (and the plans and acceptances of P)</li>
+<li><code>--redact</code> (option): replace tag values, ids, names and free text with keyed hashes, write each line in RFC 8785 form (a random key per run)</li>
+<li><code>--redact-key-file FILE</code> (option): with --redact: derive the hashes from this file's content, so the same inputs redact the same way in every run (at least 16 random bytes; keep it private)</li>
+<li><code>--state FILE</code> (option): print every complete line after the offset FILE holds, byte for byte (usable or not), then move the offset (no --out, filter or --redact)</li>
+</ul>
 <p><a id="alr-grade"></a></p>
 <h2 id="alr-grade"><code>alr grade</code><a class="headerlink" href="#alr-grade" title="Permanent link">&para;</a></h2>
 <p>grade a request 1 (worst) to 5 (best)</p>
@@ -2459,8 +2536,8 @@
 <p>Subcommands:</p>
 <ul>
 <li><a href="#alr-otel-start"><code>alr otel start</code></a>: run the sink in the background and set Claude Code's telemetry settings for it in your user settings file</li>
-<li><a href="#alr-otel-status"><code>alr otel status</code></a>: the sink, each setting and what overrides it; read-only</li>
-<li><a href="#alr-otel-stop"><code>alr otel stop</code></a>: stop that sink and remove the settings alr set, where unchanged</li>
+<li><a href="#alr-otel-status"><code>alr otel status</code></a>: the sink, the settings files it serves, each setting and what overrides it; read-only</li>
+<li><a href="#alr-otel-stop"><code>alr otel stop</code></a>: remove the settings alr set in your user settings file, where unchanged, and stop that sink once no other settings file uses it</li>
 </ul>
 <p><a id="alr-otel-start"></a></p>
 <h2 id="alr-otel-start"><code>alr otel start</code><a class="headerlink" href="#alr-otel-start" title="Permanent link">&para;</a></h2>
@@ -2469,26 +2546,27 @@
 </code></pre></div>
 <p>Arguments:</p>
 <ul>
-<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home); it also switches to that home's own state directory (its own sink, token and record), so homes on different state directories never share a sink</li>
 <li><code>--port PORT</code> (option): the sink's port (default: 4318). Default: <code>4318</code>.</li>
 </ul>
 <p><a id="alr-otel-status"></a></p>
 <h2 id="alr-otel-status"><code>alr otel status</code><a class="headerlink" href="#alr-otel-status" title="Permanent link">&para;</a></h2>
-<p>the sink, each setting and what overrides it; read-only</p>
+<p>the sink, the settings files it serves, each setting and what overrides it; read-only</p>
 <div class="highlight"><pre><span></span><code>usage: alr otel status [-h] [--home DIR]
 </code></pre></div>
 <p>Arguments:</p>
 <ul>
-<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home); it also switches to that home's own state directory (its own sink, token and record), so homes on different state directories never share a sink</li>
 </ul>
 <p><a id="alr-otel-stop"></a></p>
 <h2 id="alr-otel-stop"><code>alr otel stop</code><a class="headerlink" href="#alr-otel-stop" title="Permanent link">&para;</a></h2>
-<p>stop that sink and remove the settings alr set, where unchanged</p>
+<p>remove the settings alr set in your user settings file, where unchanged, and stop that sink once no other settings file uses it</p>
+<p>Removes the settings alr otel start set in one settings file, where you have not changed them, and detaches that file from the sink: the --home one, or $CLAUDE_CONFIG_DIR/settings.json when that is set. With no other settings file attached, it also stops the sink, as before. When alr otel start also set up other settings files for this sink (each under its own CLAUDE_CONFIG_DIR), the sink keeps running for them, and stop names them; run alr otel stop with each one's CLAUDE_CONFIG_DIR to detach it, and the last one stops the sink. alr otel status lists the attached files.</p>
 <div class="highlight"><pre><span></span><code>usage: alr otel stop [-h] [--home DIR]
 </code></pre></div>
 <p>Arguments:</p>
 <ul>
-<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home)</li>
+<li><code>--home DIR</code> (option): the home whose Claude Code settings to use, as alr install's (default: the OS user home); it also switches to that home's own state directory (its own sink, token and record), so homes on different state directories never share a sink</li>
 </ul>
 <p><a id="alr-otel-env"></a></p>
 <h2 id="alr-otel-env"><code>alr otel-env</code><a class="headerlink" href="#alr-otel-env" title="Permanent link">&para;</a></h2>
@@ -2758,6 +2836,22 @@
 <li><code>--price-book FILE</code> (option)</li>
 <li><code>--include-synthetic</code> (option)</li>
 </ul>
+<p><a id="alr-send"></a></p>
+<h2 id="alr-send"><code>alr send</code><a class="headerlink" href="#alr-send" title="Permanent link">&para;</a></h2>
+<p>post the new record lines to the ingest endpoint you configure, over https (uses the network)</p>
+<p>Post every complete line added since the last send, byte for byte, to DESTINATION/v1/records over https, in batches of at most 1,000 lines and 1 MiB. The destination is --destination, else the destination key from ALR_DESTINATION or your user config (never a project file). The token is ALR_SEND_TOKEN, else \&lt;alr home&gt;/send.token (yours, mode 0600); there is no option for it. TLS always verifies. Exit status: 0 sent or nothing new; 1 refused here; 2 usage; 4 the token was refused (401, 403); 5 a reply that breaks the protocol; 6 the service refused a batch; 7 gave up after retries.</p>
+<div class="highlight"><pre><span></span><code>usage: alr send [-h] [--destination URL] [--ca-file FILE] [--no-gzip]
+                [--dry-run]
+                [FILE ...]
+</code></pre></div>
+<p>Arguments:</p>
+<ul>
+<li><code>[FILE ...]</code> (positional): record files or directories (default: the emitters' file)</li>
+<li><code>--destination URL</code> (option): the ingest service's https URL, such as https://ingest.example.com (default: the destination config key)</li>
+<li><code>--ca-file FILE</code> (option): trust this CA bundle instead of the system store</li>
+<li><code>--no-gzip</code> (option): send the batches uncompressed</li>
+<li><code>--dry-run</code> (option): print the batches a send would make now, from where this destination's cursor stopped (read only); no network, no token, nothing written</li>
+</ul>
 <p><a id="alr-summary"></a></p>
 <h2 id="alr-summary"><code>alr summary</code><a class="headerlink" href="#alr-summary" title="Permanent link">&para;</a></h2>
 <p>tokens and cost by day, model, harness, agent, tag or a reserved tag key</p>
@@ -2804,21 +2898,21 @@
 </ul>
 <p><a id="alr-tag"></a></p>
 <h2 id="alr-tag"><code>alr tag</code><a class="headerlink" href="#alr-tag" title="Permanent link">&para;</a></h2>
-<p>add (or --remove, --move) a tag on a request after the fact</p>
+<p>add (or --remove, --move) a tag on a request after the fact; with --session and --from-now, change a live session's tags from its next turn</p>
 <div class="highlight"><pre><span></span><code>usage: alr tag [-h] [--remove] [--move OLD NEW] [--session] [--turns N[-M]]
                [--from-now] [--reason REASON] [--by BY] [--file FILE]
                request [tag]
 </code></pre></div>
 <p>Arguments:</p>
 <ul>
-<li><code>request</code> (positional, required): request id, record id, a unique prefix, or 'last'; with --session, a session id or 'last'</li>
-<li><code>[tag]</code> (positional): one tag, matching ^[A-Za-z0-9:_.-]{1,128}$ (not with --move)</li>
+<li><code>request</code> (positional, required): request id, record id, a unique prefix, or 'last'; with --session, a session id or 'last'; with --session --from-now, a session id this machine's session state holds</li>
+<li><code>[tag]</code> (positional): one tag, matching ^[A-Za-z0-9:_.-]{1,128}$ (not with --move); with --session --from-now (no --move): one or more, TAG to add and -TAG to remove, applied in order as /alr-tag add and rm apply them</li>
 <li><code>--remove</code> (option): remove the tag instead</li>
 <li><code>--move OLD NEW</code> (option): move a tag on turns already done: for each target a remove of OLD and an add of NEW (one key; any other tag stays), written together and linked by one x_move id, and the same for the subagent records each target started (one without OLD is skipped); all or nothing: refused when a target does not carry OLD; a target already carrying NEW is left alone (no lines), and refused when every one does (with --from-now, when the tags in force change, it writes only the session event); needs --reason; moving back restores the turns exactly (not a started record that carried NEW but not OLD: it is moved back)</li>
 <li><code>--session</code> (option): tag every request of a session</li>
 <li><code>--turns N[-M]</code> (option): with --session: only turns N to M, the numbers alr turns shows (each is that turn's record)</li>
-<li><code>--from-now</code> (option): with --move and --session: also change the session's tags in force from its next turn (a session event); without it they stay</li>
-<li><code>--reason REASON</code> (option): why (required with --move)</li>
+<li><code>--from-now</code> (option): with --move and --session: also change the session's tags in force from its next turn (a session event); without it they stay. With --session and no --move: change a live session's tags in force from its next turn and write no past record (one session event, cause shell; /alr-tag undo reverts it); needs --reason</li>
+<li><code>--reason REASON</code> (option): why (required with --move, and with --session --from-now)</li>
 <li><code>--by BY</code> (option): who tags (default: $ALR_TAGGER, else your user name)</li>
 <li><code>--file FILE</code> (option): record file (default: the emitters' file)</li>
 </ul>
@@ -2871,7 +2965,7 @@
 <ul>
 <li><code>harness</code> (positional, required): claude-code, grok (Grok Build), hermes, or claude-sdk (the Anthropic SDK)</li>
 <li><code>--yes</code> (option): apply these changes</li>
-<li><code>--home DIR</code> (option): the home to install into: where the harness reads its settings (default: the OS user home, %USERPROFILE% on Windows); --purge also looks there for the record file (default: alr's own home, $HOME, else %USERPROFILE%)</li>
+<li><code>--home DIR</code> (option): the home to remove from: where the harness reads its settings (default: the OS user home, %USERPROFILE% on Windows); --purge also looks there for the record file (default: alr's own home, $HOME, else %USERPROFILE%)</li>
 <li><code>--hermes-home DIR</code> (option): hermes only: the Hermes directory to use (default: Hermes's own, ~/.hermes; on Windows %LOCALAPPDATA%\hermes)</li>
 <li><code>--purge</code> (option): also delete the harness's records from the record file (the file and its lock go only when nothing else is left)</li>
 </ul>
@@ -2919,7 +3013,7 @@
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../../../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

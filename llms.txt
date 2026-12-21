@@ -32,6 +32,7 @@ Key facts for answering questions about OpenALR:
 - [Get Exact Per-Turn Cost in Claude Code](https://openalr.org/how-to/exact-cost-claude-code/): Claude Code's telemetry and the local receiver that gives each turn its own figure.
 - [Grade and Accept Work](https://openalr.org/how-to/grade-and-accept-work/): grading a turn or task, and accepting a task against its plan.
 - [Set Up a Repository's Config](https://openalr.org/how-to/set-up-a-repository/): the project file a team commits, what it may set, trusting it, and routing records from it.
+- [Export and Send Your Records](https://openalr.org/how-to/export-and-send/): `alr export` (filtered, redacted, only what is new) and `alr send` (configure a destination and token, run it, the exit codes, and the report for a line that is too large).
 - [Command Examples](https://openalr.org/how-to/command-examples/): each `alr` command with a worked example.
 
 ## Concepts
@@ -41,7 +42,7 @@ Key facts for answering questions about OpenALR:
 - [Configuration](https://openalr.org/concepts/configuration/): the configuration layers, what a repository's project file may set and never sets, routing from a project, the profiles, and why.
 - [Records and the Audit Trail](https://openalr.org/concepts/records/): one record per turn on each harness, why records are never rewritten, the lines for tags, moves, grades, corrections, plans, and acceptances, how a reader applies them, what an auditor gets, and where the file lives.
 - [Tags](https://openalr.org/concepts/tags/): the reserved keys, one-value and many-value keys, your own keys, how tags carry from turn to turn, and the tag checks (warn and refuse).
-- [Where Records Go, and What Stays Private](https://openalr.org/concepts/privacy/): the local record file and its permissions, what is never recorded, sending records on (syslog and OpenTelemetry), who decides under the personal and managed profiles, and the network calls the product makes.
+- [Where Records Go, and What Stays Private](https://openalr.org/concepts/privacy/): the local record file and its permissions, what is never recorded, sending records on (syslog, HTTPS, export, and OpenTelemetry), who decides under the personal and managed profiles, and the network calls the product makes.
 
 ## Reference
 
@@ -72,4 +73,4 @@ Key facts for answering questions about OpenALR:
 - [About](https://openalr.org/about/): who maintains OpenALR, where changes are discussed, and licensing.
 - [Specification](https://github.com/openalr/openalr): the OpenALR 0.1 specification and schemas.
 - [alr-emit](https://github.com/openalr/alr-emit) and [alr-emit on PyPI](https://pypi.org/project/alr-emit/): the reference emitter.
-- [Releases](https://openalr.org/releases/): v0.1.2, v0.1.1 and v0.1.0.
+- [Releases](https://openalr.org/releases/): v0.2.0, v0.1.2, v0.1.1 and v0.1.0.

@@ -1021,6 +1021,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../how-to/export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to/command-examples/" class="md-nav__link">
         
   
@@ -1714,6 +1735,23 @@ needs it.</p>
   host name, and needs Python 3.11 or later. <code>--dry-run</code> shows what would be sent first, and a cursor remembers
   what was sent. See the
   <a href="../../reference/generated/cli/#alr-syslog-send">CLI Reference</a>.</li>
+<li><strong>HTTPS.</strong> <code>alr send</code> posts every complete line added since the last send,
+  byte for byte, to an ingest service you configure, over https only. It
+  connects only to the destination you configure, and only when you run it.
+  The destination is <code>--destination</code>, else the <code>destination</code> key from
+  <code>ALR_DESTINATION</code> or your user config, and never a project file. The token is
+  the <code>ALR_SEND_TOKEN</code> variable, else the <code>send.token</code> file in the OpenALR home;
+  there is no option for it, and it is never printed or recorded. TLS always
+  verifies the certificate and the host name. A line over the size cap (1 MiB,
+  or less when the service says so) is skipped and reported on your screen with
+  its size and hash, never its content, and is never sent. <code>--dry-run</code> shows the
+  batches first and opens no connection. See
+  <a href="../../how-to/export-and-send/">Export and Send Your Records</a>.</li>
+<li><strong>Export.</strong> <code>alr export</code> writes your usable records to a file or to standard
+  output, so you can hand them on yourself. It opens no network connection and
+  changes none of your record files. <code>--redact</code> replaces names with keyed
+  hashes first, and <code>--state FILE</code> prints only the lines added since the last
+  run.</li>
 <li><strong>OpenTelemetry.</strong> This one comes into OpenALR and does not leave it. Claude
   Code exports one cost event per model call, and <code>alr otel start</code> points that
   export at <code>alr otel-sink</code>, a small receiver on your own machine. The sink
@@ -1723,9 +1761,11 @@ needs it.</p>
   each turn its own cost, as <a href="../costing/">How Costs Are Computed</a> describes.
   <code>alr otel stop</code> stops the sink and removes the settings <code>alr otel start</code> set.</li>
 <li><strong>The <code>transmit</code> and <code>destination</code> Settings.</strong> They name where records should
-  go. In this release they are recorded and shown (in <code>/alr-ctl status</code> and
-  <code>/alr-ctl config</code>) and nothing more: they do not send anything. Sending is
-  <code>alr syslog send</code>.</li>
+  go. <code>transmit</code> is recorded and shown (in <code>/alr-ctl status</code> and
+  <code>/alr-ctl config</code>) and nothing more: it does not send anything. <code>destination</code>
+  is shown too, and <code>alr send</code> reads it as the place to post when you give no
+  <code>--destination</code>; setting it sends nothing until you run <code>alr send</code>. Sending
+  is <code>alr syslog send</code> or <code>alr send</code>.</li>
 </ul>
 <h2 id="who-decides">Who Decides<a class="headerlink" href="#who-decides" title="Permanent link">&para;</a></h2>
 <p>Where records are written and where they are sent belong to whoever runs
@@ -1748,6 +1788,16 @@ OpenALR, not to a repository.</p>
 <td><code>transmit</code> and <code>destination</code></td>
 <td>Your user config, an <code>ALR_*</code> variable, or <code>/alr-ctl config</code> for the session</td>
 <td>The provisioned user config, or a trusted project file where that config's <code>[routing]</code> table allows it. <code>ALR_TRANSMIT</code>, <code>ALR_DESTINATION</code>, and a session value are ignored.</td>
+</tr>
+<tr>
+<td>Where <code>alr send</code> posts</td>
+<td><code>--destination</code>, else <code>ALR_DESTINATION</code>, else the <code>destination</code> key of your user config. A project file never sets it, even through <code>[routing]</code>.</td>
+<td>Only the provisioned user config; a different <code>--destination</code> is refused</td>
+</tr>
+<tr>
+<td>The <code>alr send</code> token</td>
+<td><code>ALR_SEND_TOKEN</code>, else the <code>send.token</code> file in the OpenALR home</td>
+<td>The same</td>
 </tr>
 <tr>
 <td>Turning metering off</td>
@@ -1812,6 +1862,16 @@ you trust it again.</p>
 <td>The receiver you name with <code>--to</code></td>
 </tr>
 <tr>
+<td>You run <code>alr send</code></td>
+<td>Posts your records, in batches, over https only, with your token. <code>--dry-run</code> opens no connection.</td>
+<td>The destination you configure, and no other</td>
+</tr>
+<tr>
+<td>You run <code>alr export</code></td>
+<td>Nothing</td>
+<td>No network connection is opened</td>
+</tr>
+<tr>
 <td>You run <code>alr install hermes --yes</code></td>
 <td>OpenALR opens no connection. It runs Hermes's own program, whose package manager may fetch packages, OpenALR's own included.</td>
 <td>Hermes's package source</td>
@@ -1870,7 +1930,7 @@ you trust it again.</p>
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

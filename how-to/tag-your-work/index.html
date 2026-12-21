@@ -958,6 +958,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Switch Tags as the Work Changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-a-running-sessions-tags-from-a-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change a Running Session's Tags From a Shell
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1125,6 +1140,27 @@
   
   <span class="md-ellipsis">
     Set Up a Repository
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
   </span>
   
 
@@ -1611,6 +1647,21 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Switch Tags as the Work Changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#change-a-running-sessions-tags-from-a-shell" class="md-nav__link">
+    <span class="md-ellipsis">
+      Change a Running Session's Tags From a Shell
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1763,10 +1814,46 @@ started, so tag before the work begins.</p>
 project tag stays on throughout.</p>
 <p><code>/alr-tag undo</code> puts back the tags in force before your last change. It does
 not undo a move of tags on past turns (below).</p>
+<h3 id="change-a-running-sessions-tags-from-a-shell">Change a Running Session's Tags From a Shell<a class="headerlink" href="#change-a-running-sessions-tags-from-a-shell" title="Permanent link">&para;</a></h3>
+<p>From 0.2.0, you can change the tags in force for a session that is still
+running without typing in its harness. In the harness, the way is
+<code>/alr-tag add</code> and <code>/alr-tag rm</code> in that session. In a terminal:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">In Your Harness</label><label for="__tabbed_1_2">In a Terminal</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>/alr-tag add work_type:build task:ACME-2026-14:build-api
+/alr-tag rm work_type:plan
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="go">alr tag --session SESSION_ID --from-now work_type:build task:ACME-2026-14:build-api -work_type:plan --reason "the work moved from planning to building"</span>
+</code></pre></div>
+<p>Give one or more <code>TAG</code> to add and <code>-TAG</code> to remove. They are applied in
+order, as <code>/alr-tag add</code> and <code>/alr-tag rm</code> apply them. Replace <code>SESSION_ID</code>
+with the id of the session. A tag to remove that starts with <code>h</code> goes after
+<code>--</code> (<code>-- -hotfix</code>), where every word is a tag. Without the <code>--</code>, <code>alr</code> reads
+it as the help option, prints the help and changes nothing.</p>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>The session must be one this machine's session state holds.</strong> An unknown
+  or ambiguous session id is refused by name.</li>
+<li><strong>A reason is required</strong> with <code>--reason</code>.</li>
+<li><strong>It takes effect from the session's next turn.</strong> The turn in progress and
+  the turns before it keep the tags they had.</li>
+<li><strong>It writes one session event and no past record.</strong> The event records the
+  cause <code>shell</code>, with <code>--by</code> and your reason.</li>
+<li><strong><code>/alr-tag undo</code> reverts it,</strong> in that session.</li>
+<li><strong>The checks apply.</strong> The new tags are checked as <code>/alr-tag add</code> checks them
+  (see <a href="../../concepts/tags/#tag-checks">Tags</a>).</li>
+</ul>
+<p>This is not the move below: with <code>--move</code> you change the tags of turns already
+done, and <code>--from-now</code> then also changes the session's tags from the next turn.</p>
 <h2 id="fix-the-tags-on-past-turns">Fix the Tags on Past Turns<a class="headerlink" href="#fix-the-tags-on-past-turns" title="Permanent link">&para;</a></h2>
 <p>Say you are on turn 10 and find that turns 3 to 7 were booked to the wrong
 task. Move the tag on those turns, in your harness or in a terminal:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">In Your Harness</label><label for="__tabbed_1_2">In a Terminal</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">In Your Harness</label><label for="__tabbed_2_2">In a Terminal</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <div class="highlight"><pre><span></span><code>/alr-tag move task:ACME-2026-14:design task:ACME-2026-14:build-api turn 3-7 booked to the wrong task
@@ -1915,7 +2002,7 @@ setting. See the
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">

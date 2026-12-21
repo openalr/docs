@@ -1219,6 +1219,27 @@
   
   
     <li class="md-nav__item">
+      <a href="../../how-to/export-and-send/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Export and Send Your Records
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../how-to/command-examples/" class="md-nav__link">
         
   
@@ -2093,7 +2114,7 @@ accepted meeting-cost-meter:receipt-copy: seq 1, by priya, grade 3, to ~/.alr-em
 <div class="highlight"><pre><span></span><code>cp<span class="w"> </span>&lt;sam<span class="err">'</span>s<span class="w"> </span>new<span class="w"> </span>file&gt;<span class="w"> </span>team-records/sam-2.jsonl
 alr<span class="w"> </span>summary<span class="w"> </span>--by<span class="w"> </span>agent<span class="w"> </span>team-records
 </code></pre></div>
-<p>Every record from Sam's first copy is now in the folder twice. OpenALR does not guess which copy to keep, and it does not add them twice. It leaves out every copy of a repeated <code>alr_id</code> and sums what is left. It does not refuse the set, and it does not stop. Look at what the table says:</p>
+<p>Every record from Sam's first copy is now in the folder twice. This run was made with OpenALR 0.1.2, which does not guess which copy to keep, and does not add them twice. It leaves out every copy of a repeated <code>alr_id</code> and sums what is left. It does not refuse the set, and it does not stop. (OpenALR 0.2.0 reads this folder differently; see below the dashboard picture.) Look at what the table says, as 0.1.2 printed it:</p>
 <div class="highlight"><pre><span></span><code>priya@studio:priya$ ls team-records
 diego.jsonl  sam-2.jsonl  sam.jsonl
 priya@studio:priya$ alr summary --by agent team-records
@@ -2125,7 +2146,16 @@ nl:3); every copy left out
 </code></pre></div>
 <p>The dashboard says the same thing in its Data Health section, built over the same folder: 53 problem lines from loading, and only 2 records current.</p>
 <p><img alt="The dashboard's Data Health section over the folder with Sam's file twice: Problem lines from loading 53; checks below show records_read 3, records_current 2, problems 53." src="../img/we-03/dash-dup-health.png" /></p>
-<p>The lesson is to watch the "could not be used" line, and to run <code>alr check</code> after collecting. Each record carries an id that must be unique in a set, so a repeat means the collecting went wrong, not the work. The fix is to replace the old copy rather than add a new one:</p>
+<p><strong>What 0.2.0 and later show instead.</strong> From 0.2.0, exact copies of a record (every copy the same record) are read as one record, and every figure is the one the set without the copies gives. <code>alr check</code> warns, naming the id and the <code>file:line</code> of each copy; a warning does not change the exit status. In this folder, Sam's second file repeats his first file's records exactly, plus the two acceptances, so 0.2.0 reads each repeated record once. The totals are right, and <code>alr check</code> warns about each repeat. The figures in the run above are not shown again for 0.2.0, because this page records the 0.1.2 run. Copies that differ under one <code>alr_id</code> are still a problem: every copy is left out, and <code>alr check</code> names the id.</p>
+<p>This is the form of those two lines, from 0.2.0, over a small folder made for this page (an illustration: two files, synthetic ids, not Sam's records). The first two records are repeated exactly, so each is a warning; the third has two different costs, so it is a problem:</p>
+<div class="highlight"><pre><span></span><code>$ alr check records
+2 records (2 current), 0 grades, 0 cost corrections, 0 tag events
+problem: alr_id 00000000-0000-4000-8000-000000000003: repeated 2 times (records/one.jsonl:3, records/two.jsonl:3); every copy left out
+warning: alr_id 00000000-0000-4000-8000-000000000001 repeated 2 times as exact copies (records/one.jsonl:1, records/two.jsonl:1); read as one record
+warning: alr_id 00000000-0000-4000-8000-000000000002 repeated 2 times as exact copies (records/one.jsonl:2, records/two.jsonl:2); read as one record
+</code></pre></div>
+<p>The exit status here is 1 because of the problem line; a folder with only warning lines exits as a clean one does.</p>
+<p>The lesson holds for both versions: run <code>alr check</code> after collecting, and watch the "could not be used" line in the summary: 0.1.2 prints it for every repeat, and 0.2.0 still prints it for copies that differ. Each record carries an id that must be unique in a set, so a repeat means the collecting went wrong, not the work. The fix is to replace the old copy rather than add a new one:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Windows</label><label for="__tabbed_6_2">macOS and Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2241,7 +2271,7 @@ total             31    348    119k      7.6M      260k    $5.57
 </div>
 <div class="admonition note">
 <p class="admonition-title">For Finance</p>
-<p>Two machines are still one ledger when their files are read together, and costs keep their basis: charged figures and API-equivalent estimates are never added. No cost is counted twice: every copy of a repeated record is left out, and <code>alr check</code> names them. A folder with a repeat reads low, not high, until the extra copy is removed.</p>
+<p>Two machines are still one ledger when their files are read together, and costs keep their basis: charged figures and API-equivalent estimates are never added. No cost is counted twice. In 0.1.2, the run on this page, every copy of a repeated record was left out and <code>alr check</code> named them, so a folder with a repeat read low, not high, until the extra copy was removed. In 0.2.0 and later, exact copies are read as one, so the totals are right and <code>alr check</code> warns; only copies that differ under one <code>alr_id</code> are left out, and a folder with those still reads low until the extra copy is removed.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">For Executives</p>
@@ -2296,7 +2326,7 @@ total             31    348    119k      7.6M      260k    $5.57
   <div class="md-copyright__highlight">
     OpenALR is maintained by <a href="https://kochabagentics.com/"><img src="../../assets/kochab-star.svg" alt="" width="14" height="14" style="vertical-align: -2px; margin-right: 0.3em;">Kochab Agentics</a> · <a href="../../about/">About</a> · CC BY 4.0 (docs) / Apache-2.0 (code) · © 2026 Kochab Agentics LLC
   </div>
-  <div class="md-copyright__highlight">Docs 2026.12.15 · covers alr-emit 0.1.2 and specification 0.1 · <a href="../../releases/">Releases</a></div>
+  <div class="md-copyright__highlight">Docs 2026.12.01 · covers alr-emit 0.2.0 and specification 0.1 · <a href="../../releases/">Releases</a></div>
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
